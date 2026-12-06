@@ -98,5 +98,25 @@
       "market": "~20 countries across North America, Europe, Asia, MENA, South America, and CIS",
       "summary": "Over 20 years and $10M+ in closed B2B, SaaS, robotics, and industrial deals across ~20 countries."
     }
-  }
+  },
+  "testimonials": [
+    {
+      "id": "olivier-guiard-schmid",
+      "initials": "OG",
+      "accent": "blue",
+      "context": "Powering · Sales & Marketing Effectiveness",
+      "quote": "Vlad embodies our practical, results-driven approach to business. He is a true specialist in building effective sales and marketing strategies, sales development programs, and implementing them with clients. He combines sharp thinking with strong pragmatism and a focus on outcomes, while building relationships in a way that genuinely gets operational teams engaged.",
+      "author": "Olivier Guiard-Schmid",
+      "role": "Managing Partner, Powering"
+    },
+    {
+      "id": "rizo-itakura",
+      "initials": "RI",
+      "accent": "amber",
+      "context": "LexxPluss · Zero-to-One US Market Entry",
+      "quote": "Vlad built our US market entry from scratch: the commercial structure, sales pipeline, and first customers. He runs the commercial side like an owner, because he thinks like an owner.",
+      "author": "Rizo Itakura",
+      "role": "COO, LexxPluss"
+    }
+  ]
 }

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ClosingCta from '../components/ClosingCta.astro';
+import Testimonials from '../components/Testimonials.astro';
 import Icons from '../components/Icons.astro';
 import Flags from '../components/Flags.astro';
 import { FACTS, SITE, UI } from '../config/site';
@@ -169,7 +170,9 @@ const clusterIcon = {
     </div>
   </section>
 
-  <section class="sec">
+  <Testimonials />
+
+  <section class="sec sec-surface">
     <div class="wrap">
       <div class="kicker">Business notes</div>
       <h2>Latest business notes.</h2>
