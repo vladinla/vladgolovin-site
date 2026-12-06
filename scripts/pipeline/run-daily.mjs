@@ -6,14 +6,44 @@ import { generateNextNote } from './generate-note.mjs';
 import { getPipelineConfig } from './env.mjs';
 
 const QUEUE_PATH = path.resolve('src/data/topics-queue.json');
+const SITE_URL = 'https://vladgolovin.com';
 const CLUSTERS = ['revenue', 'markets', 'systems'];
+
+function humanizeError(rawErr) {
+  const msg = String(rawErr || '');
+  if (/All configured LLM providers failed/i.test(msg)) {
+    return 'All three AI writing providers (PlusVibe, Refuseless, CloseRouter) failed or timed out. Check API balances or provider status.';
+  }
+  if (/HTTP 401|HTTP 403|Missing API key/i.test(msg)) {
+    return 'An AI provider rejected the API key (or a key is missing). Check the API keys on the server.';
+  }
+  if (/HTTP 402|insufficient|balance|credit|quota/i.test(msg)) {
+    return 'An AI provider ran out of credits or hit its spending limit. Top up the balance.';
+  }
+  if (/HTTP 429|rate limit/i.test(msg)) {
+    return 'Hit a temporary AI provider rate limit. The next scheduled run will retry automatically.';
+  }
+  if (/Build verification failed/i.test(msg)) {
+    return 'The draft failed automated quality checks after 3 automatic repair attempts, so it was safely skipped (live site untouched).';
+  }
+  if (/verify any live HTTP 200/i.test(msg)) {
+    return 'Could not verify live external reference sources (temporary network issue).';
+  }
+  if (/No pending topic found/i.test(msg)) {
+    return 'The topic queue ran empty and could not auto-refill.';
+  }
+  if (/Permission denied \(publickey\)|could not read Username|rejected/i.test(msg)) {
+    return 'GitHub rejected the push from Hetzner. Check the repository deploy key.';
+  }
+  return 'An unexpected issue stopped this step. Your live website was not affected.';
+}
 
 async function sendTelegramAlert(message) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) return;
   try {
-    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -23,6 +53,10 @@ async function sendTelegramAlert(message) {
       }),
       signal: AbortSignal.timeout(10000),
     });
+    if (!res.ok) {
+      const txt = await res.text().catch(() => '');
+      console.warn(`[telegram] HTTP ${res.status}: ${txt.slice(0, 200)}`);
+    }
   } catch (err) {
     console.warn(`[telegram] Could not send status alert: ${err.message}`);
   }
@@ -55,7 +89,7 @@ async function runDaily() {
   }
 
   const publishedSlugs = [];
-  const failures = [];
+  const humanFailures = [];
 
   for (let i = 0; i < targetCount; i++) {
     const cluster = CLUSTERS[i % CLUSTERS.length];
@@ -64,44 +98,64 @@ async function runDaily() {
       publishedSlugs.push(res.slug);
     } catch (err) {
       console.error(`[daily] Slot ${i + 1} (${cluster}) failed: ${err.message}`);
-      failures.push(`${cluster}: ${err.message.split('\n')[0].slice(0, 140)}`);
+      humanFailures.push(`- ${cluster} article: ${humanizeError(err.message)}`);
     }
   }
 
   console.log(`\n[daily] Completed batch: ${publishedSlugs.length}/${targetCount} articles passed build gate.`);
 
   let pushed = false;
+  let pushError = null;
   if (publishedSlugs.length > 0 && publish) {
-    console.log('[daily] Committing batch and pushing to origin main...');
-    execSync('git add src/content/notes src/data/slug-lock.json src/data/content-hashes.json src/data/topics-queue.json', {
-      stdio: 'inherit',
-    });
-    execSync(`git commit -m "Auto-publish ${publishedSlugs.length} notes: ${publishedSlugs.join(', ')}"`, {
-      stdio: 'inherit',
-    });
-    execSync('git push origin main', { stdio: 'inherit' });
-    pushed = true;
-    console.log('[daily] Live deploy triggered via Cloudflare Workers GitHub integration.');
+    try {
+      console.log('[daily] Committing batch and pushing to origin main...');
+      execSync('git add src/content/notes src/data/slug-lock.json src/data/content-hashes.json src/data/topics-queue.json', {
+        stdio: 'inherit',
+      });
+      execSync(`git commit -m "Auto-publish ${publishedSlugs.length} notes: ${publishedSlugs.join(', ')}"`, {
+        stdio: 'inherit',
+      });
+      execSync('git push origin main', { stdio: 'inherit' });
+      pushed = true;
+      console.log('[daily] Live deploy triggered via Cloudflare Workers GitHub integration.');
+    } catch (err) {
+      pushError = humanizeError(err.message);
+      console.error(`[daily] Push failed: ${err.message}`);
+    }
   }
 
-  const qAfter = fs.existsSync(QUEUE_PATH) ? JSON.parse(fs.readFileSync(QUEUE_PATH, 'utf8')) : { topics: [] };
-  const remaining = (qAfter.topics || []).filter((t) => t.status === 'pending').length;
+  const lines = [];
+  if (publishedSlugs.length > 0 && !pushError) {
+    lines.push(
+      `vladgolovin.com: ${publishedSlugs.length} new ${publishedSlugs.length === 1 ? 'article' : 'articles'} published${pushed ? ' live' : ' locally'}:`
+    );
+    for (const slug of publishedSlugs) {
+      lines.push(`${SITE_URL}/notes/${slug}/`);
+    }
+  } else if (pushError) {
+    lines.push(`vladgolovin.com needs attention: ${publishedSlugs.length} articles were written, but publishing to the live site failed.`);
+    lines.push(pushError);
+  } else {
+    lines.push('vladgolovin.com needs attention: 0 articles were published today.');
+  }
 
-  const statusLines = [
-    `vladgolovin.com daily pipeline: ${publishedSlugs.length}/${targetCount} passed${pushed ? ' (PUSHED LIVE)' : ' (local only)'}`,
-    ...(publishedSlugs.length ? [`Published: ${publishedSlugs.map((s) => `/notes/${s}/`).join(', ')}`] : []),
-    ...(failures.length ? [`ACTION NEEDED (${failures.length} failed): ${failures.join(' | ')}`] : []),
-    `Queue remaining: ${remaining} pending`,
-  ];
-  await sendTelegramAlert(statusLines.join('\n'));
+  if (humanFailures.length > 0) {
+    lines.push('');
+    lines.push('Issues detected:');
+    lines.push(...humanFailures);
+  }
 
-  if (publishedSlugs.length === 0 && targetCount > 0) {
+  await sendTelegramAlert(lines.join('\n'));
+
+  if ((publishedSlugs.length === 0 && targetCount > 0) || pushError) {
     process.exit(1);
   }
 }
 
 runDaily().catch(async (err) => {
   console.error('[daily] FATAL:', err.message);
-  await sendTelegramAlert(`vladgolovin.com pipeline FATAL ERROR (intervention needed): ${err.message.slice(0, 300)}`);
+  await sendTelegramAlert(
+    `vladgolovin.com publishing stopped today and needs your attention.\n\nReason: ${humanizeError(err.message)}`
+  );
   process.exit(1);
 });
