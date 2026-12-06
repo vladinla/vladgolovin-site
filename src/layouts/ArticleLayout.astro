@@ -1,0 +1,167 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import {
+  SITE,
+  UI,
+  PERSON_SCHEMA,
+  buildBreadcrumbSchema,
+  type ClusterKey,
+} from '../config/site';
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface RelatedItem {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  cluster: ClusterKey;
+  noteSlug: string;
+  articleType: 'answer' | 'standard' | 'pillar' | 'comparison';
+  seoTitle: string;
+  h1: string;
+  description: string;
+  answer: string;
+  datePublished: string;
+  dateModified?: string;
+  readingTime: number;
+  faqs?: FaqItem[];
+  related: RelatedItem[];
+}
+
+const {
+  cluster,
+  noteSlug,
+  articleType,
+  seoTitle,
+  h1,
+  description,
+  answer,
+  datePublished,
+  dateModified,
+  readingTime,
+  faqs = [],
+  related,
+} = Astro.props;
+
+const clusterInfo = UI.clusters[cluster];
+const articleUrl = `${SITE.domain}/notes/${noteSlug}/`;
+const ogImage = `/og/notes/${noteSlug}.png`;
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Business Notes', href: '/notes/' },
+  { name: clusterInfo.title, href: `/notes/${cluster}/` },
+  { name: h1, href: `/notes/${noteSlug}/` },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: h1,
+  name: seoTitle,
+  description,
+  url: articleUrl,
+  mainEntityOfPage: articleUrl,
+  image: `${SITE.domain}${ogImage}`,
+  author: PERSON_SCHEMA,
+  publisher: PERSON_SCHEMA,
+  datePublished,
+  dateModified: dateModified || datePublished,
+  inLanguage: 'en',
+};
+
+const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbs);
+
+const schemas: Record<string, unknown>[] = [articleSchema, PERSON_SCHEMA, breadcrumbSchema];
+
+if (faqs.length >= 3) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  });
+}
+---
+<BaseLayout
+  title={seoTitle}
+  description={description}
+  ogType="article"
+  ogImage={ogImage}
+  schemas={schemas}
+  pageType="article"
+  articleType={articleType}
+>
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+  <article class="article" data-date-published={datePublished}>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/notes/">Business Notes</a>
+      <span aria-hidden="true">/</span>
+      <a href={`/notes/${cluster}/`}>{clusterInfo.title}</a>
+    </nav>
+
+    <div class="meta">
+      <span>{UI.article.prefix} / {clusterInfo.label.toUpperCase()}</span>
+      <span>·</span>
+      <span>{readingTime} {UI.article.minSuffix}</span>
+    </div>
+
+    <h1>{h1}</h1>
+
+    <div class="byline">
+      By <a href="/about/" rel="author">{SITE.name}</a>
+      <span>·</span>
+      <time datetime={datePublished}>Published {datePublished}</time>
+      {dateModified && dateModified !== datePublished && (
+        <>
+          <span>·</span>
+          <time datetime={dateModified}>Updated {dateModified}</time>
+        </>
+      )}
+    </div>
+
+    <div class="answer">{answer}</div>
+
+    <div class="article-body">
+      <slot />
+    </div>
+
+    {faqs.length >= 3 && (
+      <div class="faq">
+        <h2>{UI.article.faqTitle}</h2>
+        {faqs.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    )}
+  </article>
+
+  <section class="related" aria-label={UI.article.relatedTitle}>
+    <h2>{UI.article.relatedTitle}</h2>
+    {related.map((item) => (
+      <a href={item.href}>{item.label}</a>
+    ))}
+  </section>
+
+  <ClosingCta
+    heading="Sound familiar?"
+    body="Tell me where the commercial machinery is stuck. Fast clarity, no proposal theatre."
+  />
+</BaseLayout>

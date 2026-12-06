@@ -1,0 +1,29 @@
+---
+import { SITE, UI } from '../config/site';
+
+interface Props {
+  heading: string;
+  body: string;
+  showLinkedin?: boolean;
+}
+
+const { heading, body, showLinkedin = true } = Astro.props;
+---
+<section>
+  <div class="wrap">
+    <div class="closing closing-dark">
+      <div>
+        <h2>{heading}</h2>
+        <p>{body}</p>
+      </div>
+      <div class="closing-actions">
+        <a class="btn btn-chat" href={SITE.ctaHref}>{UI.ctaLabel} ↗</a>
+        {showLinkedin && (
+          <a class="btn btn-ghost" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+            {UI.linkedinLabel} ↗
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

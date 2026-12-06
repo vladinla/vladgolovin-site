@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ClosingCta from '../../../components/ClosingCta.astro';
+import { SITE, UI, buildBreadcrumbSchema } from '../../../config/site';
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/work/' },
+  { name: 'Market Entry Engagement', href: '/work/markets/' },
+]);
+---
+<BaseLayout
+  title="B2B Market Entry Advisory: USA, Japan, and SE Asia Launches"
+  description="Open a new B2B geography without business tourism: validated entry thesis, partner shortlist, local pricing logic, and a 90-day first-revenue plan."
+  ogImage="/og/work/markets.png"
+  schemas={[breadcrumbSchema]}
+>
+  <section class="sec">
+    <div class="wrap narrow">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/work/">Services</a>
+        <span aria-hidden="true">/</span>
+        <span>Market Entry Engagement</span>
+      </nav>
+      <div class="kicker">02 / Market entry</div>
+      <h1 class="page-h1">A new country is not a new market until revenue proves it.</h1>
+      <p class="sec-sub">
+        I have opened the US, Japan, Southeast Asia, and CIS from zero across motor oil, robotics, engineering contracts, and industrial supply. The failures were more instructive than the wins, and they are what you are buying.
+      </p>
+
+      <div class="price-box">
+        <span class="mono" style="font-size:12px;color:var(--ink-3)">MARKET ENTRY ENGAGEMENT</span>
+        <div class="amount">Per market <span>/ scoped engagement</span></div>
+        <ul>
+          <li><b>Entry thesis &amp; local positioning:</b> why this market, why now, and what category proof local buyers actually trust</li>
+          <li><b>Distribution &amp; partner marketing:</b> direct, partners, or hybrid, with a partner shortlist and channel enablement</li>
+          <li><b>Pricing logic:</b> local price architecture, not a currency conversion</li>
+          <li><b>First-revenue plan:</b> the 90-day sequence to the first paid deal, not the first office</li>
+          <li><b>Failure pre-mortem:</b> the three ways this entry usually dies, priced in upfront</li>
+        </ul>
+        <a class="btn btn-primary" href={SITE.ctaHref}>{UI.ctaLabel} →</a>
+      </div>
+
+      <h2 class="sub-h2">Track record, briefly</h2>
+      <p class="sub-p">
+        ENEOS motor oil from zero into US channels (Nippon Oil). LexxPluss robots into America (sales, marketing, hiring, partnerships). Hilti energy business across six SE Asian countries. Multi-million engineering and training contracts across CIS (Petrofac).
+      </p>
+      <p class="sub-p" style="margin-top:28px">
+        <a href="/work/" style="color:var(--blue);font-weight:600">← All services</a>
+        &nbsp;·&nbsp;
+        <a href="/notes/markets/" style="color:var(--blue);font-weight:600">Read market entry notes →</a>
+      </p>
+    </div>
+  </section>
+
+  <ClosingCta
+    heading="Tourism is not expansion."
+    body="Let us build the entry theory before you book the flights."
+  />
+</BaseLayout>

@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { UI } from '../../config/site';
+
+export async function getStaticPaths() {
+  const allNotes = await getCollection('notes');
+  return allNotes.map((entry) => ({
+    params: { slug: entry.data.noteSlug },
+    props: { entry, allNotes },
+  }));
+}
+
+const { entry, allNotes } = Astro.props;
+const { Content } = await entry.render();
+const clusterInfo = UI.clusters[entry.data.cluster];
+
+const sameCluster = allNotes.filter(
+  (n) => n.data.cluster === entry.data.cluster && n.data.noteSlug !== entry.data.noteSlug
+);
+const otherNotes = allNotes.filter((n) => n.data.cluster !== entry.data.cluster);
+const siblings = [...sameCluster, ...otherNotes].slice(0, 2);
+
+const related = [
+  ...siblings.map((n) => ({
+    href: `/notes/${n.data.noteSlug}/`,
+    label: n.data.h1,
+  })),
+  {
+    href: `/notes/${entry.data.cluster}/`,
+    label: `${UI.article.clusterPrefix}: ${clusterInfo.label.toLowerCase()}`,
+  },
+  {
+    href: clusterInfo.serviceHref,
+    label: clusterInfo.serviceLabel,
+  },
+];
+---
+<ArticleLayout
+  cluster={entry.data.cluster}
+  noteSlug={entry.data.noteSlug}
+  articleType={entry.data.articleType}
+  seoTitle={entry.data.seoTitle}
+  h1={entry.data.h1}
+  description={entry.data.description}
+  answer={entry.data.answer}
+  datePublished={entry.data.datePublished}
+  dateModified={entry.data.dateModified}
+  readingTime={entry.data.readingTime}
+  faqs={entry.data.faqs}
+  related={related}
+>
+  <Content />
+</ArticleLayout>

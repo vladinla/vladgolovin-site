@@ -1,0 +1,200 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import Icons from '../components/Icons.astro';
+import Flags from '../components/Flags.astro';
+import { FACTS, SITE, UI } from '../config/site';
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.domain}/#website`,
+  url: `${SITE.domain}/`,
+  name: SITE.name,
+  alternateName: SITE.brand,
+  description: FACTS.entity.bio,
+  inLanguage: 'en',
+  publisher: {
+    '@id': FACTS.entity.id,
+  },
+};
+
+const notes = (await getCollection('notes'))
+  .sort((a, b) => b.data.datePublished.localeCompare(a.data.datePublished))
+  .slice(0, 3);
+
+const clusterIcon = {
+  revenue: 'chart',
+  markets: 'pin',
+  systems: 'wrench',
+} as const;
+---
+<BaseLayout
+  title="Vlad Golovin: B2B Commercial Operator for Revenue and Markets"
+  description="Vlad Golovin fixes stalled B2B pipelines, opens new geographies, and rebuilds sales systems. 20+ years and $10M+ closed across USA, Japan, and Europe."
+  ogImage="/og/home.png"
+  schemas={[websiteSchema]}
+>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">Commercial operator · global</div>
+          <h1>I fix stalled B2B sales and help companies <em>enter new markets.</em></h1>
+          <p class="lede">
+            I am Vlad Golovin. I open markets, close complex deals, and fix the machinery between
+            <b>"we have a product"</b> and <b>"we have revenue."</b>
+          </p>
+          <div class="hero-chips">
+            <span>$10M+ closed B2B deals</span>
+            <span>~20 countries operated</span>
+            <span>USA · Japan · UK · UAE · DACH · CIS</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href={SITE.ctaHref}>{UI.ctaLabel} →</a>
+            <a class="btn btn-ghost" href="/notes/">Read the business notes</a>
+          </div>
+        </div>
+        <div class="portrait-card">
+          <div class="portrait-frame">
+            <img
+              src="/assets/vlad-golovin.jpg"
+              alt="Vlad Golovin, commercial operator"
+              width="640"
+              height="640"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="portrait-cap">
+            <strong>Vlad Golovin</strong>
+            <span>Field-tested, not theoretical</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="kicker">Pick your door</div>
+      <h2>What brings you here?</h2>
+      <p class="sec-sub">Most leaders already know which one hurts. Three minutes here saves three months of guessing.</p>
+      <div class="doors">
+        <a class="door door-revenue" href="/work/revenue/">
+          <Icons name="gauge" />
+          <span class="num">01 / Stuck revenue</span>
+          <h3>Your pipeline is busy. Your bank account disagrees.</h3>
+          <p>Lots of activity, little movement. Positioning, offer clarity, pipeline diagnosis, and high-stakes deal negotiation around the real constraint.</p>
+          <span class="go">See how →</span>
+        </a>
+        <a class="door door-markets" href="/work/markets/">
+          <Icons name="globe" />
+          <span class="num">02 / New markets</span>
+          <h3>You entered a new geography. Geography is not a strategy.</h3>
+          <p>Market entry without a local theory of winning is tourism. Local positioning, distribution, partner marketing, pricing, and first revenue, in order.</p>
+          <span class="go">See how →</span>
+        </a>
+        <a class="door door-systems" href="/work/systems/">
+          <Icons name="gear" />
+          <span class="num">03 / Systems</span>
+          <h3>The team works hard. The system wastes the effort.</h3>
+          <p>Sales-marketing alignment, CRM, buyer enablement, automation, and live workshops. Fix the machine instead of motivating operators inside a broken one.</p>
+          <span class="go">See how →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-surface">
+    <div class="wrap">
+      <div class="kicker">The record</div>
+      <h2>Evidence over adjectives.</h2>
+      <div class="stats">
+        <div class="stat"><b>$10M+</b><span>closed B2B, SaaS, robotics, and industrial deals</span></div>
+        <div class="stat"><b>20+</b><span>years in sales, marketing, BD, and GTM</span></div>
+        <div class="stat"><b>~20</b><span>countries operated across: USA, Japan, UK, UAE, DACH, SE Asia, Brazil, and CIS</span></div>
+        <div class="stat"><b>3</b><span>working languages: English, Japanese, and Russian</span></div>
+      </div>
+      <div class="record-grid">
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">USA &amp; South America · Global LNG</div>
+            <Flags codes={['us', 'br', 'globe']} />
+          </div>
+          <h3>Nippon Oil USA · Shell LNG</h3>
+          <p>Launched ENEOS into the US and built distribution in Brazil. Commercial manager on a $20B LNG project.</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">Liechtenstein HQ · SE Asia</div>
+            <Flags codes={['li', 'sg', 'th']} />
+          </div>
+          <h3>Hilti</h3>
+          <p>Based at Liechtenstein HQ while owning the energy-sector business across six Southeast Asian countries.</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">United States &amp; Canada</div>
+            <Flags codes={['us', 'ca']} />
+          </div>
+          <h3>The Gap Partnership</h3>
+          <p>Senior consultant delivering high-intensity enterprise negotiation workshops across the US and Canada for global corporations.</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">USA · Japan · CIS</div>
+            <Flags codes={['us', 'jp', 'globe']} />
+          </div>
+          <h3>Powering</h3>
+          <p>Director, sales and marketing effectiveness. Interim sales leadership, commercial turnarounds, CRM, and enablement across multiple industries.</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">Japan → USA</div>
+            <Flags codes={['jp', 'us']} />
+          </div>
+          <h3>LexxPluss</h3>
+          <p>Built US market development from zero for industrial hybrid robotics: sales, marketing, hiring, and partnerships.</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">Global</div>
+            <Flags codes={['globe']} />
+          </div>
+          <h3>Independent practice</h3>
+          <p>Advisory, deal architecture, and executive workshops for B2B companies stuck between product and predictable revenue.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="kicker">Business notes</div>
+      <h2>Latest business notes.</h2>
+      <p class="sec-sub">Real deal mechanics, failure patterns, and the occasional quiet warning. Updated regularly.</p>
+      <div class="notes-grid">
+        {notes.map((note) => (
+          <a class={`note note-${note.data.cluster}`} href={`/notes/${note.data.noteSlug}/`}>
+            <Icons name={clusterIcon[note.data.cluster]} />
+            <span class="tag">{UI.clusters[note.data.cluster].label}</span>
+            <h3>{note.data.h1}</h3>
+            <p>{note.data.summary}</p>
+          </a>
+        ))}
+        <a class="note note-all" href="/notes/">
+          <Icons name="book" />
+          <span class="tag">Business notes</span>
+          <h3>Browse all business notes →</h3>
+          <p>Three clusters: revenue engines, market entry, and systems that run without you.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ClosingCta
+    heading="Bring the mess."
+    body="Stalled pipeline, a market that refuses to open, or a team that needs a system instead of another offsite. Fast clarity, no proposal theatre."
+  />
+</BaseLayout>

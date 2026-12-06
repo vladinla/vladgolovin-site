@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, UI, buildBreadcrumbSchema } from '../../config/site';
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'Home', href: '/' },
+  { name: 'Contact', href: '/contact/' },
+]);
+---
+<BaseLayout
+  title="Contact Vlad Golovin for B2B Revenue and Market Entry Work"
+  description="Start a direct conversation with Vlad Golovin about a stalled B2B pipeline, US or global market entry, or rebuilding a broken sales system today."
+  ogImage="/og/contact.png"
+  schemas={[breadcrumbSchema]}
+>
+  <section class="sec">
+    <div class="wrap narrow">
+      <div class="kicker">Contact</div>
+      <h1 class="page-h1">Bring the mess.</h1>
+      <p class="sec-sub">
+        Tell me where the commercial machine is stuck: a stalled pipeline, a market that refuses to open, or a team working inside a system that wastes effort.
+      </p>
+
+      <div class="price-box">
+        <h2>Start the conversation</h2>
+        <p class="sub-p" style="margin-bottom:22px">
+          Send a short note with what is stuck and what you have already tried. Direct email is fastest; LinkedIn works too.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-chat" href={SITE.ctaHref}>{UI.ctaLabel} ↗</a>
+          <a class="btn btn-ghost" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+            {UI.linkedinLabel} ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

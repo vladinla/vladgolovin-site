@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClosingCta from './ClosingCta.astro';
+import Icons from './Icons.astro';
+import { UI, buildBreadcrumbSchema, type ClusterKey } from '../config/site';
+
+interface Props {
+  cluster: ClusterKey;
+}
+
+const { cluster } = Astro.props;
+const info = UI.clusters[cluster];
+
+const notes = (await getCollection('notes', ({ data }) => data.cluster === cluster)).sort((a, b) =>
+  b.data.datePublished.localeCompare(a.data.datePublished)
+);
+
+const clusterIcon = {
+  revenue: 'chart',
+  markets: 'pin',
+  systems: 'wrench',
+} as const;
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'Home', href: '/' },
+  { name: 'Business Notes', href: '/notes/' },
+  { name: info.title, href: `/notes/${cluster}/` },
+]);
+---
+<BaseLayout
+  title={info.seoTitle}
+  description={info.description}
+  ogImage={`/og/notes/${cluster}.png`}
+  schemas={[breadcrumbSchema]}
+>
+  <section class="sec">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/notes/">Business Notes</a>
+        <span aria-hidden="true">/</span>
+        <span>{info.title}</span>
+      </nav>
+      <div class="kicker">Business notes · {info.kicker}</div>
+      <h1 class="page-h1">{info.title}</h1>
+      <p class="sec-sub">{info.description}</p>
+      <h2 class="sr-only">Published notes in {info.title}</h2>
+      <div class="notes-grid">
+        {notes.map((note) => (
+          <a class={`note note-${cluster}`} href={`/notes/${note.data.noteSlug}/`}>
+            <Icons name={clusterIcon[cluster]} />
+            <span class="tag">{info.label}</span>
+            <h3>{note.data.h1}</h3>
+            <p>{note.data.summary}</p>
+          </a>
+        ))}
+      </div>
+      <p class="sub-p" style="margin-top:28px">
+        <a href="/notes/" style="color:var(--blue);font-weight:600">← All business notes</a>
+        &nbsp;·&nbsp;
+        <a href={info.serviceHref} style="color:var(--blue);font-weight:600">{info.serviceLabel} →</a>
+      </p>
+    </div>
+  </section>
+
+  <ClosingCta
+    heading="Need a direct look at your numbers?"
+    body="Tell me where the process stalls. Two weeks to locate the real constraint, no proposal theatre."
+  />
+</BaseLayout>

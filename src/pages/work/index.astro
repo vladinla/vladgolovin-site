@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClosingCta from '../../components/ClosingCta.astro';
+import Icons from '../../components/Icons.astro';
+import { buildBreadcrumbSchema } from '../../config/site';
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/work/' },
+]);
+---
+<BaseLayout
+  title="B2B Commercial Services: Diagnostics, Market Entry, Systems"
+  description="Three fixed-scope ways to work with Vlad Golovin: revenue engine diagnostics, zero-to-one market entry execution, and commercial systems rebuilds."
+  ogImage="/og/work.png"
+  schemas={[breadcrumbSchema]}
+>
+  <section class="sec">
+    <div class="wrap">
+      <div class="kicker">Services</div>
+      <h1 class="page-h1">Three doors. One method.</h1>
+      <p class="sec-sub">
+        Diagnose the constraint first, rebuild second. No proposal theatre, no retainer fog. Every engagement starts with a clear, fixed-scope diagnosis.
+      </p>
+      <h2 class="sr-only">Commercial engagement types</h2>
+      <div class="doors">
+        <a class="door door-revenue" href="/work/revenue/">
+          <Icons name="gauge" />
+          <span class="num">01 / Revenue engine</span>
+          <h3>Diagnose the stalled pipeline</h3>
+          <p>Two weeks, fixed scope. You get the actual constraint, a rebuilt deal process, and a 90-day plan your team can execute.</p>
+          <span class="go">Open →</span>
+        </a>
+        <a class="door door-markets" href="/work/markets/">
+          <Icons name="globe" />
+          <span class="num">02 / Market entry</span>
+          <h3>Open a new geography properly</h3>
+          <p>Distribution theory, partner map, pricing logic, and first-revenue plan. Built from the US, Japan, and SE Asia trenches.</p>
+          <span class="go">Open →</span>
+        </a>
+        <a class="door door-systems" href="/work/systems/">
+          <Icons name="gear" />
+          <span class="num">03 / Systems</span>
+          <h3>Make the machine run without you</h3>
+          <p>Sales process, CRM, enablement, and automation. The founder stops being the bottleneck by design, not by heroism.</p>
+          <span class="go">Open →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ClosingCta
+    heading="Not sure which door?"
+    body="That is exactly what the diagnostic is for. Two weeks, one constraint, zero theatre."
+  />
+</BaseLayout>

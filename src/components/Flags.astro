@@ -1,0 +1,102 @@
+---
+export type FlagCode = 'us' | 'br' | 'jp' | 'ca' | 'li' | 'sg' | 'th' | 'ae' | 'globe';
+
+interface Props {
+  codes: FlagCode[];
+}
+
+const { codes } = Astro.props;
+---
+<div class="flag-row" aria-hidden="true">
+  {codes.map((code) => (
+    <span class={`flag-badge ${code === 'globe' ? 'flag-globe' : ''}`}>
+      {code === 'us' && (
+        <svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="16" fill="#FFFFFF" />
+          <rect y="0" width="24" height="1.23" fill="#B22234" />
+          <rect y="2.46" width="24" height="1.23" fill="#B22234" />
+          <rect y="4.92" width="24" height="1.23" fill="#B22234" />
+          <rect y="7.38" width="24" height="1.23" fill="#B22234" />
+          <rect y="9.84" width="24" height="1.23" fill="#B22234" />
+          <rect y="12.3" width="24" height="1.23" fill="#B22234" />
+          <rect y="14.77" width="24" height="1.23" fill="#B22234" />
+          <rect width="10.2" height="8.6" fill="#3C3B6E" />
+          <circle cx="2.2" cy="2.1" r="0.6" fill="#FFFFFF" />
+          <circle cx="5.1" cy="2.1" r="0.6" fill="#FFFFFF" />
+          <circle cx="8.0" cy="2.1" r="0.6" fill="#FFFFFF" />
+          <circle cx="3.6" cy="4.3" r="0.6" fill="#FFFFFF" />
+          <circle cx="6.6" cy="4.3" r="0.6" fill="#FFFFFF" />
+          <circle cx="2.2" cy="6.5" r="0.6" fill="#FFFFFF" />
+          <circle cx="5.1" cy="6.5" r="0.6" fill="#FFFFFF" />
+          <circle cx="8.0" cy="6.5" r="0.6" fill="#FFFFFF" />
+        </svg>
+      )}
+      {code === 'br' && (
+        <svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="16" fill="#009C3B" />
+          <polygon points="12,2 21.5,8 12,14 2.5,8" fill="#FFDF00" />
+          <circle cx="12" cy="8" r="3.4" fill="#002776" />
+          <path d="M9.1 7.6 Q12 6.6 15 8.5" stroke="#FFFFFF" stroke-width="0.7" fill="none" />
+        </svg>
+      )}
+      {code === 'jp' && (
+        <svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="16" fill="#FFFFFF" />
+          <circle cx="12" cy="8" r="4.5" fill="#BC002D" />
+        </svg>
+      )}
+      {code === 'ca' && (
+        <svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="16" fill="#FFFFFF" />
+          <rect width="6" height="16" fill="#D80621" />
+          <rect x="18" width="6" height="16" fill="#D80621" />
+          <path d="M12 3.6 L13.1 6.4 L15.4 5.9 L14.4 8.3 L16 9.3 L13.6 10 L13.8 11.4 L12.4 11.1 L12.4 13 L11.6 13 L11.6 11.1 L10.2 11.4 L10.4 10 L8 9.3 L9.6 8.3 L8.6 5.9 L10.9 6.4 Z" fill="#D80621" />
+        </svg>
+      )}
+      {code === 'li' && (
+        <svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="8" fill="#002B7F" />
+          <rect y="8" width="24" height="8" fill="#CE1126" />
+          <path d="M3.2 5.6 H7.8 V4.2 L6.8 4.6 L5.5 3.2 L4.2 4.6 L3.2 4.2 Z" fill="#FCD116" />
+        </svg>
+      )}
+      {code === 'sg' && (
+        <svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="8" fill="#EF3340" />
+          <rect y="8" width="24" height="8" fill="#FFFFFF" />
+          <circle cx="5.6" cy="4" r="2.4" fill="#FFFFFF" />
+          <circle cx="6.5" cy="4" r="2.1" fill="#EF3340" />
+          <circle cx="8.2" cy="2.9" r="0.45" fill="#FFFFFF" />
+          <circle cx="9.4" cy="3.8" r="0.45" fill="#FFFFFF" />
+          <circle cx="8.9" cy="5.1" r="0.45" fill="#FFFFFF" />
+          <circle cx="7.5" cy="5.1" r="0.45" fill="#FFFFFF" />
+          <circle cx="7.1" cy="3.8" r="0.45" fill="#FFFFFF" />
+        </svg>
+      )}
+      {code === 'th' && (
+        <svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="2.67" y="0" fill="#A51931" />
+          <rect width="24" height="2.67" y="2.67" fill="#FFFFFF" />
+          <rect width="24" height="5.33" y="5.33" fill="#2D2A4A" />
+          <rect width="24" height="2.67" y="10.67" fill="#FFFFFF" />
+          <rect width="24" height="2.67" y="13.33" fill="#A51931" />
+        </svg>
+      )}
+      {code === 'ae' && (
+        <svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="5.33" y="0" fill="#00732F" />
+          <rect width="24" height="5.33" y="5.33" fill="#FFFFFF" />
+          <rect width="24" height="5.34" y="10.66" fill="#000000" />
+          <rect width="6.2" height="16" x="0" y="0" fill="#FF0000" />
+        </svg>
+      )}
+      {code === 'globe' && (
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="9.5" fill="#EFF4FF" />
+          <path d="M2.5 12h19" />
+          <path d="M12 2.5a14 14 0 0 1 0 19 14 14 0 0 1 0-19" />
+        </svg>
+      )}
+    </span>
+  ))}
+</div>

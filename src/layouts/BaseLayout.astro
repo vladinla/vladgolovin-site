@@ -1,0 +1,134 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, PERSON_SCHEMA } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  schemas?: Record<string, unknown>[];
+  pageType?: 'article' | 'page';
+  articleType?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  ogType = 'website',
+  ogImage = SITE.defaultOgImage,
+  schemas = [],
+  pageType = 'page',
+  articleType,
+  noindex = false,
+} = Astro.props;
+
+const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonicalUrl = `${SITE.domain}${pathname}`;
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE.domain}${ogImage}`;
+
+const hasPersonSchema = schemas.some((s) => s['@type'] === 'Person');
+const allSchemas = hasPersonSchema ? schemas : [PERSON_SCHEMA, ...schemas];
+---
+<!doctype html>
+<html lang="en" data-page-type={pageType} data-article-type={articleType || undefined}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {noindex ? (
+    <meta name="robots" content="noindex, follow" />
+  ) : (
+    <link rel="canonical" href={canonicalUrl} />
+  )}
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="Vlad Golovin Business Notes" href="/rss.xml" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageUrl} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  {allSchemas.map((schema) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))}
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="3e57b38b-3ff8-45e3-891b-1a4dae46a065"></script>
+</head>
+<body>
+  <Nav />
+  <main>
+    <slot />
+  </main>
+  <Footer />
+  <script is:inline>
+    (function () {
+      var burger = document.querySelector('.burger');
+      var menu = document.getElementById('mobile-menu');
+      if (!burger || !menu) return;
+      function setOpen(open) {
+        burger.setAttribute('aria-expanded', String(open));
+        menu.hidden = !open;
+      }
+      burger.addEventListener('click', function () {
+        setOpen(menu.hidden);
+      });
+      menu.addEventListener('click', function (e) {
+        if (e.target && e.target.tagName === 'A') setOpen(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.hidden) {
+          setOpen(false);
+          burger.focus();
+        }
+      });
+    })();
+    (function () {
+      var bar = document.getElementById('read-progress');
+      if (bar) {
+        var updateBar = function () {
+          var doc = document.documentElement;
+          var max = doc.scrollHeight - doc.clientHeight;
+          var pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          bar.style.transform = 'scaleX(' + pct + ')';
+        };
+        window.addEventListener('scroll', updateBar, { passive: true });
+        updateBar();
+      }
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!('IntersectionObserver' in window)) return;
+      var targets = document.querySelectorAll('.door, .note, .record-card, .stat, .price-box');
+      if (!targets.length) return;
+      document.documentElement.classList.add('js-anim');
+      targets.forEach(function (el) { el.classList.add('reveal'); });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -40px 0px', threshold: 0.05 });
+      targets.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>

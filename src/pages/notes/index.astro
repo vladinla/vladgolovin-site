@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClosingCta from '../../components/ClosingCta.astro';
+import Icons from '../../components/Icons.astro';
+import { UI, buildBreadcrumbSchema } from '../../config/site';
+
+const notes = (await getCollection('notes')).sort((a, b) =>
+  b.data.datePublished.localeCompare(a.data.datePublished)
+);
+
+const clusterIcon = {
+  revenue: 'chart',
+  markets: 'pin',
+  systems: 'wrench',
+} as const;
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'Home', href: '/' },
+  { name: 'Business Notes', href: '/notes/' },
+]);
+---
+<BaseLayout
+  title="B2B Business Notes: Pipeline, Market Entry, and Sales Systems"
+  description="Field notes from 20+ years in B2B sales and GTM: pipeline diagnosis, US and global market entry, and commercial systems that run without heroics."
+  ogImage="/og/notes.png"
+  schemas={[breadcrumbSchema]}
+>
+  <section class="sec">
+    <div class="wrap">
+      <div class="kicker">Business notes</div>
+      <h1 class="page-h1">Business notes, from the field and from the deals.</h1>
+      <p class="sec-sub">
+        Twenty years of B2B produced one habit: writing things down while they still hurt. Every note here comes from an actual deal, an actual market, or an actual failure. If a pattern did not cost money somewhere, it does not get published.
+      </p>
+      <p class="sec-sub" style="margin-top:10px">
+        Three clusters, one method: find the constraint, explain the mechanism, and show what a sharp operator does differently on Monday.
+      </p>
+      <h2 class="sr-only">Topic clusters</h2>
+      <div class="doors">
+        <a class="door door-revenue" href="/notes/revenue/">
+          <Icons name="chart" />
+          <span class="num">{UI.clusters.revenue.kicker}</span>
+          <h3>{UI.clusters.revenue.title}</h3>
+          <p>{UI.clusters.revenue.description}</p>
+          <span class="go">Open cluster →</span>
+        </a>
+        <a class="door door-markets" href="/notes/markets/">
+          <Icons name="pin" />
+          <span class="num">{UI.clusters.markets.kicker}</span>
+          <h3>{UI.clusters.markets.title}</h3>
+          <p>{UI.clusters.markets.description}</p>
+          <span class="go">Open cluster →</span>
+        </a>
+        <a class="door door-systems" href="/notes/systems/">
+          <Icons name="wrench" />
+          <span class="num">{UI.clusters.systems.kicker}</span>
+          <h3>{UI.clusters.systems.title}</h3>
+          <p>{UI.clusters.systems.description}</p>
+          <span class="go">Open cluster →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-surface">
+    <div class="wrap">
+      <div class="kicker">All notes</div>
+      <h2>Published notes.</h2>
+      <div class="notes-grid">
+        {notes.map((note) => (
+          <a class={`note note-${note.data.cluster}`} href={`/notes/${note.data.noteSlug}/`}>
+            <Icons name={clusterIcon[note.data.cluster]} />
+            <span class="tag">{UI.clusters[note.data.cluster].label}</span>
+            <h3>{note.data.h1}</h3>
+            <p>{note.data.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ClosingCta
+    heading="Bring the mess."
+    body="Stalled pipeline, a market that refuses to open, or a team that needs a system instead of another offsite. Fast clarity, no proposal theatre."
+  />
+</BaseLayout>

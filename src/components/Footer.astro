@@ -1,0 +1,21 @@
+---
+import { SITE, UI } from '../config/site';
+---
+<footer>
+  <div class="wrap footer-row">
+    <span>
+      <a class="fbrand" href="/">{SITE.brand}</a>
+      <span class="ftag"> · {UI.tagline}</span>
+    </span>
+    <span>
+      <a href="/">{UI.nav.home}</a> ·
+      <a href="/work/">{UI.nav.work}</a> ·
+      <a href="/notes/">{UI.nav.notes}</a> ·
+      <a href="/about/">{UI.nav.about}</a> ·
+      <a href="/contact/">{UI.nav.contact}</a> ·
+      <a href="/rss.xml">RSS</a> ·
+      <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">{UI.linkedinLabel}</a>
+    </span>
+    <span>{SITE.copyright} {SITE.name}</span>
+  </div>
+</footer>

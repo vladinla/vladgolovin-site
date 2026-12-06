@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ClosingCta from '../../../components/ClosingCta.astro';
+import { SITE, UI, buildBreadcrumbSchema } from '../../../config/site';
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/work/' },
+  { name: 'Commercial Systems Rebuild', href: '/work/systems/' },
+]);
+---
+<BaseLayout
+  title="B2B Commercial Systems Rebuild: CRM, Process, and Automation"
+  description="Rebuild broken B2B sales systems, CRM stages, deal-review rituals, and workflow automation so revenue stops depending on founder or rep heroics."
+  ogImage="/og/work/systems.png"
+  schemas={[breadcrumbSchema]}
+>
+  <section class="sec">
+    <div class="wrap narrow">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/work/">Services</a>
+        <span aria-hidden="true">/</span>
+        <span>Commercial Systems Rebuild</span>
+      </nav>
+      <div class="kicker">03 / Systems</div>
+      <h1 class="page-h1">People are rational. Systems make them absurd.</h1>
+      <p class="sec-sub">
+        When a team underperforms, the honest question is not "who is lazy." It is "what is this system paying them to protect." Nine years of interim sales leadership produced one conclusion: rebuild the machine, and most people problems dissolve on their own.
+      </p>
+
+      <div class="price-box">
+        <span class="mono" style="font-size:12px;color:var(--ink-3)">SYSTEMS REBUILD &amp; WORKSHOPS</span>
+        <div class="amount">Scoped <span>/ per rebuild</span></div>
+        <ul>
+          <li><b>Commercial audit:</b> where marketing demand and sales effort enter the machine and where they evaporate</li>
+          <li><b>CRM &amp; marketing handoff:</b> stages, exit criteria, attribution, and fields your team will actually fill</li>
+          <li><b>Live workshops &amp; enablement:</b> enterprise negotiation and B2B sales workshops, buyer-enablement collateral, and deal-review rituals</li>
+          <li><b>Automation layer:</b> bots and scripts that remove the repetitive 30%</li>
+          <li><b>Handover:</b> the machine runs without me, which is the point</li>
+        </ul>
+        <a class="btn btn-primary" href={SITE.ctaHref}>{UI.ctaLabel} →</a>
+      </div>
+      <p class="sub-p" style="margin-top:28px">
+        <a href="/work/" style="color:var(--blue);font-weight:600">← All services</a>
+        &nbsp;·&nbsp;
+        <a href="/notes/systems/" style="color:var(--blue);font-weight:600">Read systems and automation notes →</a>
+      </p>
+    </div>
+  </section>
+
+  <ClosingCta
+    heading="Systems beat heroics."
+    body="Make the machine strong enough that heroes become optional."
+  />
+</BaseLayout>

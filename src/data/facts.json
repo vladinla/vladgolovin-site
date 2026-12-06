@@ -1,0 +1,102 @@
+{
+  "entity": {
+    "id": "https://vladgolovin.com/#person",
+    "name": "Vlad Golovin",
+    "brand": "VLAD/G",
+    "tagline": "fixing revenue leaks",
+    "jobTitle": "Commercial Operator",
+    "bio": "Commercial operator and GTM architect with 20+ years aligning B2B marketing, positioning, enterprise negotiation, and sales to close $10M+ across ~20 countries.",
+    "shortBio": "20+ years opening B2B markets, leading high-stakes negotiations, and fixing stalled revenue across ~20 countries.",
+    "url": "https://vladgolovin.com/about/",
+    "siteUrl": "https://vladgolovin.com",
+    "email": "golovin2011@gmail.com",
+    "ctaHref": "mailto:golovin2011@gmail.com",
+    "image": "https://vladgolovin.com/assets/vlad-golovin.jpg",
+    "knowsLanguage": ["en", "ru", "ja"],
+    "sameAs": [
+      "https://linkedin.com/in/golovin"
+    ],
+    "copyright": "© 2026-2027"
+  },
+  "metrics": {
+    "yearsExperience": "20+",
+    "closedDeals": "$10M+",
+    "countriesOperated": "~20",
+    "lngProjectValue": "$20B",
+    "seAsiaCountries": "6",
+    "poweringYears": "9",
+    "languagesCount": "3"
+  },
+  "verifiedFacts": {
+    "nippon-oil-eneos": {
+      "organization": "Nippon Oil USA",
+      "market": "USA (Chicago and Los Angeles)",
+      "summary": "Launched ENEOS Japanese motor oil from zero into US B2B and B2C distribution channels."
+    },
+    "nippon-oil-brazil": {
+      "organization": "Nippon Oil",
+      "market": "Brazil and South America",
+      "summary": "Built distribution channels and local marketing execution on the ground in Brazil and South America."
+    },
+    "shell-lng": {
+      "organization": "Shell",
+      "market": "Japan, Europe, and CIS",
+      "summary": "Commercial manager on Shell's $20B LNG project, bridging commercial and technical teams across global BD and contract negotiations."
+    },
+    "petrofac-cis": {
+      "organization": "Petrofac International",
+      "market": "Middle East (Dubai), Eastern Europe, and CIS",
+      "summary": "Sold multi-million-dollar engineering and training contracts across Eastern Europe and CIS."
+    },
+    "hilti-se-asia": {
+      "organization": "Hilti",
+      "market": "Liechtenstein (DACH HQ) and 6 Southeast Asian countries",
+      "summary": "Based at Hilti's Liechtenstein headquarters while owning the energy-sector business across six Southeast Asian countries."
+    },
+    "gap-partnership-negotiation": {
+      "organization": "The Gap Partnership",
+      "market": "United States and Canada",
+      "summary": "Full-time senior consultant delivering high-intensity enterprise negotiation workshops across the US and Canada for global corporations, owning end-to-end facilitation, testing, and behavioral feedback."
+    },
+    "workshops-enablement": {
+      "organization": "In-House and External Commercial Workshops",
+      "market": "North America, Europe, Asia, and CIS",
+      "summary": "Designed and delivered hands-on workshops across enterprise negotiation, B2B sales execution, onboarding, digital marketing, and commercial soft skills."
+    },
+    "powering-leadership": {
+      "organization": "Powering",
+      "market": "USA, Japan, and CIS",
+      "summary": "Nine years as Director of Sales and Marketing Effectiveness leading interim sales leadership, pipeline rebuilds, CRM implementation, and enablement."
+    },
+    "diy-retailer-turnaround": {
+      "organization": "Major French DIY Retailer (anonymized)",
+      "market": "CIS (6 regional branches)",
+      "summary": "Solo-led an on-site 6-branch commercial turnaround under intense Chinese competitive pressure, rebuilding GTM, pricing, distribution, partner agreements, CRM, and sales training."
+    },
+    "mena-frontier-deals": {
+      "organization": "MENA Frontier Operations",
+      "market": "UAE, Saudi Arabia, Libya, Lebanon, and Egypt",
+      "summary": "Executed complex corporate and government-level commercial agreements across frontier and high-risk Middle East and North Africa markets."
+    },
+    "lexxpluss-us-entry": {
+      "organization": "LexxPluss",
+      "market": "USA",
+      "summary": "Led zero-to-one US market entry for industrial hybrid AMRs (robotics), owning sales, marketing, strategy, hiring, and partner channels."
+    },
+    "tokenized-real-estate-gtm": {
+      "organization": "Tokenized Real Estate Platform (anonymized)",
+      "market": "Global",
+      "summary": "Helped a modern tokenized real estate company move upmarket and build international B2B sales and marketing engines."
+    },
+    "b2b-payments-infra-gtm": {
+      "organization": "B2B Digital-Asset Payments Infrastructure Provider (anonymized)",
+      "market": "Global",
+      "summary": "Built global B2B sales, marketing, and go-to-market execution from scratch for a digital-asset wallet and payments infrastructure provider."
+    },
+    "career-totals": {
+      "organization": "Independent Commercial Practice",
+      "market": "~20 countries across North America, Europe, Asia, MENA, South America, and CIS",
+      "summary": "Over 20 years and $10M+ in closed B2B, SaaS, robotics, and industrial deals across ~20 countries."
+    }
+  }
+}
