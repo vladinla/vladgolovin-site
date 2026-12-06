@@ -1,0 +1,32 @@
+name: IndexNow Auto-Submit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/notes/**'
+      - 'src/pages/**'
+      - 'src/components/**'
+      - 'src/layouts/**'
+      - 'src/data/facts.json'
+
+jobs:
+  indexnow:
+    # Skip commits from the VPS daily pipeline because run-daily.mjs already pings IndexNow.
+    if: "!startsWith(github.event.head_commit.message, 'Auto-publish ')"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Wait for Cloudflare Workers deploy and submit changed URLs
+        run: |
+          sleep 45
+          node scripts/indexnow.mjs changed --wait

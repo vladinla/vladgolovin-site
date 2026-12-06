@@ -4,6 +4,7 @@ import { execSync } from 'node:child_process';
 import { runTopicRadar } from './topic-radar.mjs';
 import { generateNextNote } from './generate-note.mjs';
 import { getPipelineConfig } from './env.mjs';
+import { submitIndexNow, waitForUrlsLive } from '../indexnow.mjs';
 
 const QUEUE_PATH = path.resolve('src/data/topics-queue.json');
 const SITE_URL = 'https://vladgolovin.com';
@@ -118,6 +119,21 @@ async function runDaily() {
       execSync('git push origin main', { stdio: 'inherit' });
       pushed = true;
       console.log('[daily] Live deploy triggered via Cloudflare Workers GitHub integration.');
+
+      try {
+        const indexNowUrls = [
+          ...publishedSlugs.map((slug) => `${SITE_URL}/notes/${slug}/`),
+          `${SITE_URL}/notes/`,
+        ];
+        console.log('[daily] Waiting for Cloudflare deploy to serve new URLs before IndexNow ping...');
+        const live = await waitForUrlsLive(indexNowUrls, { timeoutMs: 180000, intervalMs: 10000 });
+        if (!live) {
+          console.warn('[daily] Timed out waiting for live HTTP 200; submitting IndexNow ping anyway.');
+        }
+        await submitIndexNow(indexNowUrls);
+      } catch (indexErr) {
+        console.warn(`[daily] IndexNow ping failed (non-fatal): ${indexErr.message}`);
+      }
     } catch (err) {
       pushError = humanizeError(err.message);
       console.error(`[daily] Push failed: ${err.message}`);
