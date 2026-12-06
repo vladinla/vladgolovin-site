@@ -9,7 +9,10 @@
     "verify": "node scripts/verify-build.mjs",
     "sync-lastmod": "node scripts/sync-lastmod.mjs",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "pipeline:radar": "node scripts/pipeline/topic-radar.mjs",
+    "pipeline:generate": "node scripts/pipeline/generate-note.mjs",
+    "pipeline:daily": "node scripts/pipeline/run-daily.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

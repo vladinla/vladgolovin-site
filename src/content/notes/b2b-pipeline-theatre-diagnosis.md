@@ -21,7 +21,7 @@ faqs:
     a: "Two weeks on a fixed scope: a 10-deal autopsy, a documented constraint map, rebuilt pipeline exit criteria, and a 90-day plan your current team can run immediately."
 ---
 
-Every B2B company with a crowded CRM and a thin order book assumes it has a people problem. Leadership concludes there is a weak closer, an unmotivated rep, or a market that needs more nurturing.
+Every B2B company with a crowded CRM and a thin order book assumes it has a people problem. Leadership reads [pipeline as a revenue control panel](/notes/pipeline-management-revenue-governance/) yet concludes there is a weak closer, an unmotivated rep, or a market that needs more nurturing.
 
 Predictably, the company hires another salesperson. Six months later the pipeline is even fuller, because filling early stages is the easiest thing a sales team does, and closed revenue still refuses to move.
 

@@ -1,0 +1,308 @@
+{
+  "updatedAt": "2026-12-06T18:52:23.188Z",
+  "topics": [
+    {
+      "id": "revenue-pipeline-management-revenue-governance",
+      "cluster": "revenue",
+      "articleType": "answer",
+      "targetQuery": "b2b sales pipeline management",
+      "angle": "Pipeline hygiene is a revenue governance problem, not a CRM admin task.",
+      "suggestedSlug": "pipeline-management-revenue-governance",
+      "h2Questions": [
+        "What does b2b sales pipeline management actually control?",
+        "Why do pipeline reviews fail to predict revenue?",
+        "Which pipeline stages should a CEO inspect weekly?"
+      ],
+      "factIds": [
+        "workshops-enablement",
+        "powering-leadership"
+      ],
+      "sourceType": "autocomplete",
+      "status": "published",
+      "createdAt": "2026-12-06",
+      "publishedAt": "2026-12-06T19:54:55.285Z"
+    },
+    {
+      "id": "revenue-pricing-strategy-segmentation-discipline",
+      "cluster": "revenue",
+      "articleType": "standard",
+      "targetQuery": "b2b pricing strategy",
+      "angle": "Pricing strategy is a segmentation decision, not a discount policy.",
+      "suggestedSlug": "pricing-strategy-segmentation-discipline",
+      "h2Questions": [
+        "How should a CEO set b2b pricing strategy?",
+        "Why does discounting destroy enterprise pricing power?",
+        "Which pricing metrics should a CRO track monthly?"
+      ],
+      "factIds": [
+        "b2b-payments-infra-gtm",
+        "gap-partnership-negotiation"
+      ],
+      "sourceType": "autocomplete",
+      "status": "pending",
+      "createdAt": "2026-12-06"
+    },
+    {
+      "id": "revenue-pipeline-stages-buyer-commitment",
+      "cluster": "revenue",
+      "articleType": "comparison",
+      "targetQuery": "b2b sales pipeline stages",
+      "angle": "Pipeline stages should be compared against buyer commitment gates, not internal sales activity.",
+      "suggestedSlug": "pipeline-stages-buyer-commitment",
+      "h2Questions": [
+        "Do standard b2b sales pipeline stages match buyer decisions?",
+        "When should a deal be removed from the pipeline?",
+        "Which stage definitions create honest forecasts?"
+      ],
+      "factIds": [
+        "gap-partnership-negotiation",
+        "workshops-enablement"
+      ],
+      "sourceType": "reddit",
+      "status": "pending",
+      "createdAt": "2026-12-06"
+    },
+    {
+      "id": "revenue-saas-pipeline-expansion-signals",
+      "cluster": "revenue",
+      "articleType": "standard",
+      "targetQuery": "b2b saas sales pipeline",
+      "angle": "SaaS pipeline design should prioritize expansion signals before new logo volume.",
+      "suggestedSlug": "saas-pipeline-expansion-signals",
+      "h2Questions": [
+        "How should a SaaS founder structure a b2b sales pipeline?",
+        "Why do new logo stages hide expansion revenue?",
+        "Which pipeline metrics should a CRO review weekly?"
+      ],
+      "factIds": [
+        "b2b-payments-infra-gtm",
+        "workshops-enablement"
+      ],
+      "sourceType": "autocomplete",
+      "status": "pending",
+      "createdAt": "2026-12-06"
+    },
+    {
+      "id": "revenue-saas-pricing-packaging-verdict",
+      "cluster": "revenue",
+      "articleType": "answer",
+      "targetQuery": "b2b saas pricing strategy",
+      "angle": "SaaS pricing is a packaging problem, not a metric problem.",
+      "suggestedSlug": "saas-pricing-packaging-verdict",
+      "h2Questions": [
+        "How should a SaaS founder choose pricing metrics?",
+        "Why does usage-based pricing fail in enterprise deals?",
+        "When should a CRO change packaging instead of discounting?"
+      ],
+      "factIds": [
+        "b2b-payments-infra-gtm",
+        "gap-partnership-negotiation"
+      ],
+      "sourceType": "social-archive",
+      "status": "pending",
+      "createdAt": "2026-12-06"
+    },
+    {
+      "id": "markets-american-entry-partner-selection",
+      "cluster": "markets",
+      "articleType": "answer",
+      "targetQuery": "us market entry strategy",
+      "angle": "US entry fails when partner selection is treated as lead generation.",
+      "suggestedSlug": "american-entry-partner-selection",
+      "h2Questions": [
+        "What should a CEO validate before US market entry?",
+        "Why do US channel partners stall after signing?",
+        "Which US entry model protects margin?"
+      ],
+      "factIds": [
+        "lexxpluss-us-entry",
+        "mena-frontier-deals"
+      ],
+      "sourceType": "autocomplete",
+      "status": "published",
+      "createdAt": "2026-12-06",
+      "publishedAt": "2026-12-06T19:57:40.153Z"
+    },
+    {
+      "id": "markets-japan-entry-distributor-access",
+      "cluster": "markets",
+      "articleType": "standard",
+      "targetQuery": "japan market entry consulting",
+      "angle": "Japan entry consulting should be judged on distributor access, not cultural training.",
+      "suggestedSlug": "japan-entry-distributor-access",
+      "h2Questions": [
+        "How do you evaluate a Japan market entry consultant?",
+        "Why does Japan distributor access beat market reports?",
+        "What should a commercial director demand from Japan entry support?"
+      ],
+      "factIds": [
+        "nippon-oil-eneos",
+        "hilti-se-asia"
+      ],
+      "sourceType": "autocomplete",
+      "status": "pending",
+      "createdAt": "2026-12-06"
+    },
+    {
+      "id": "markets-robotics-market-size-installed-base",
+      "cluster": "markets",
+      "articleType": "comparison",
+      "targetQuery": "industrial robotics market size",
+      "angle": "Market size reports should be compared with installed-base audits before any entry decision.",
+      "suggestedSlug": "robotics-market-size-installed-base",
+      "h2Questions": [
+        "Does industrial robotics market size predict buyer demand?",
+        "Why should a CEO audit installed base before entry?",
+        "Which robotics market report metrics matter for commercial planning?"
+      ],
+      "factIds": [
+        "hilti-se-asia",
+        "lexxpluss-us-entry"
+      ],
+      "sourceType": "autocomplete",
+      "status": "pending",
+      "createdAt": "2026-12-06"
+    },
+    {
+      "id": "markets-american-entry-services-buyer-proof",
+      "cluster": "markets",
+      "articleType": "answer",
+      "targetQuery": "us market entry services",
+      "angle": "US entry services sell introductions, but revenue depends on proof of local buying urgency.",
+      "suggestedSlug": "american-entry-services-buyer-proof",
+      "h2Questions": [
+        "What should US market entry services deliver in the first 90 days?",
+        "Why do introductions fail to create pipeline?",
+        "How should a founder measure US entry service ROI?"
+      ],
+      "factIds": [
+        "lexxpluss-us-entry",
+        "b2b-payments-infra-gtm"
+      ],
+      "sourceType": "reddit",
+      "status": "pending",
+      "createdAt": "2026-12-06"
+    },
+    {
+      "id": "markets-japan-entry-channel-loyalty",
+      "cluster": "markets",
+      "articleType": "standard",
+      "targetQuery": "japan market entry competition",
+      "angle": "Competition in Japan is won through channel loyalty, not product localization.",
+      "suggestedSlug": "japan-entry-channel-loyalty",
+      "h2Questions": [
+        "Who are the real competitors in Japan market entry?",
+        "Why does channel loyalty block new entrants?",
+        "What should a commercial director map before Japan launch?"
+      ],
+      "factIds": [
+        "nippon-oil-eneos",
+        "hilti-se-asia"
+      ],
+      "sourceType": "autocomplete",
+      "status": "pending",
+      "createdAt": "2026-12-06"
+    },
+    {
+      "id": "systems-crm-failure-deal-control",
+      "cluster": "systems",
+      "articleType": "answer",
+      "targetQuery": "why crm fails",
+      "angle": "CRM fails because leadership uses it for reporting, not deal control.",
+      "suggestedSlug": "crm-failure-deal-control",
+      "h2Questions": [
+        "Why does CRM adoption collapse after implementation?",
+        "What should a VP Sales inspect inside CRM weekly?",
+        "Which CRM fields actually predict revenue?"
+      ],
+      "factIds": [
+        "workshops-enablement",
+        "powering-leadership"
+      ],
+      "sourceType": "reddit",
+      "status": "published",
+      "createdAt": "2026-12-06",
+      "publishedAt": "2026-12-06T20:00:53.631Z"
+    },
+    {
+      "id": "systems-sales-marketing-alignment-ownership",
+      "cluster": "systems",
+      "articleType": "standard",
+      "targetQuery": "sales and marketing alignment",
+      "angle": "Sales and marketing alignment is an ownership dispute, not a meeting cadence.",
+      "suggestedSlug": "sales-marketing-alignment-ownership",
+      "h2Questions": [
+        "What does sales and marketing alignment actually mean?",
+        "Why do alignment meetings fail to improve pipeline?",
+        "Who should own shared revenue targets?"
+      ],
+      "factIds": [
+        "workshops-enablement",
+        "gap-partnership-negotiation"
+      ],
+      "sourceType": "social-archive",
+      "status": "pending",
+      "createdAt": "2026-12-06"
+    },
+    {
+      "id": "systems-founder-led-sales-vp-transition",
+      "cluster": "systems",
+      "articleType": "comparison",
+      "targetQuery": "founder led sales",
+      "angle": "Founder led sales should be compared with a hired VP Sales on repeatability, not headcount.",
+      "suggestedSlug": "founder-led-sales-vp-transition",
+      "h2Questions": [
+        "When should a founder hand off sales?",
+        "What breaks when a founder hires a VP Sales too early?",
+        "Which signals prove founder led sales is repeatable?"
+      ],
+      "factIds": [
+        "career-totals",
+        "powering-leadership"
+      ],
+      "sourceType": "autocomplete",
+      "status": "pending",
+      "createdAt": "2026-12-06"
+    },
+    {
+      "id": "systems-enablement-content-buyer-risk",
+      "cluster": "systems",
+      "articleType": "answer",
+      "targetQuery": "b2b sales enablement content",
+      "angle": "Enablement content fails when it explains product features instead of buyer risk.",
+      "suggestedSlug": "enablement-content-buyer-risk",
+      "h2Questions": [
+        "What content actually enables a B2B sales team?",
+        "Why does product content stall enterprise deals?",
+        "How should a CRO audit enablement content?"
+      ],
+      "factIds": [
+        "workshops-enablement",
+        "hilti-se-asia"
+      ],
+      "sourceType": "autocomplete",
+      "status": "pending",
+      "createdAt": "2026-12-06"
+    },
+    {
+      "id": "systems-sales-automation-process-debt",
+      "cluster": "systems",
+      "articleType": "standard",
+      "targetQuery": "ai sales automation tools",
+      "angle": "AI sales automation tools amplify process debt before they create capacity.",
+      "suggestedSlug": "sales-automation-process-debt",
+      "h2Questions": [
+        "Where should a sales team deploy AI automation first?",
+        "Why do AI sales tools increase pipeline noise?",
+        "Which sales automation use cases protect margin?"
+      ],
+      "factIds": [
+        "workshops-enablement",
+        "b2b-payments-infra-gtm"
+      ],
+      "sourceType": "social-archive",
+      "status": "pending",
+      "createdAt": "2026-12-06"
+    }
+  ]
+}

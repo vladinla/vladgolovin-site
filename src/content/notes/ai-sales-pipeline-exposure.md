@@ -76,7 +76,7 @@ When entering a new vertical or geography, senior operators waste full days piec
 
 ## Why does AI expose operational cracks so quickly?
 
-Software removes the fog that weak processes hide behind. Once call transcripts, response times, and stage-duration metrics populate automatically every week, leadership can no longer pretend the pipeline is healthy.
+Software removes the fog that weak processes hide behind. Once call transcripts, response times, and stage-duration metrics populate automatically every week, leadership has to [make the crm a deal control panel](/notes/crm-failure-deal-control/) rather than a reporting museum.
 
 1. **Cycle-time slippage turns visible.** Deals sitting idle for 45 days stand out immediately instead of vanishing inside subjective verbal updates.
 2. **Heroics fail to scale.** Dashboards reveal that revenue depended on one founder or senior rep rescuing messy opportunities manually.

@@ -42,7 +42,7 @@ When I launched ENEOS motor oil into Chicago and Los Angeles for Nippon Oil USA,
 
 ### Distribution theory beats product superiority
 
-We initially assumed direct sales would carry LexxPluss because direct relationships worked in Japan. American warehouse operators wanted regional system integrators who already serviced their conveyors and carried local liability. As documented in the [U.S. Department of Commerce International Trade Administration Country Commercial Guides](https://www.trade.gov/country-commercial-guides), local distributor and representative networks control buyer access across industrial B2B categories.
+We initially assumed direct sales would carry LexxPluss because direct relationships worked in Japan. American warehouse operators wanted [regional integrators as partners](/notes/american-entry-partner-selection/) who already serviced their conveyors and carried local liability. As documented in the [U.S. Department of Commerce International Trade Administration Country Commercial Guides](https://www.trade.gov/country-commercial-guides), local distributor and representative networks control buyer access across industrial B2B categories.
 
 ### Local price anchors ignore your home currency
 

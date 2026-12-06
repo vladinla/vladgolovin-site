@@ -331,6 +331,14 @@ for (const file of files) {
         errors.push(`${rel}: missing required <figure> visual (<svg> or <img> + <figcaption>)`);
       }
 
+      // Theme consistency guard: ban dark full-canvas background rects inside inline <svg>
+      const svgBlocks = [...bodyHtml.matchAll(/<svg\b[\s\S]*?<\/svg>/gi)].map((m) => m[0]);
+      for (const svg of svgBlocks) {
+        if (/<rect[^>]*width="(?:6\d\d|100%)"[^>]*height="(?:1[4-9]\d|[2-9]\d\d|100%)"[^>]*fill="#(?:0|1|2)[0-9a-f]{5}"/i.test(svg)) {
+          errors.push(`${rel}: inline <svg> uses forbidden dark background rectangle (keep transparent/light theme)`);
+        }
+      }
+
       // Mandatory external authority links (1-5 per article, no low-authority blogs/UGC)
       const externalLinks = [...bodyHtml.matchAll(/<a\b[^>]*href="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)].map(
         (m) => ({
