@@ -67,10 +67,22 @@ function stripMarkdownFences(text) {
 }
 
 function sanitizeTypography(md) {
-  return md
+  let clean = md
     .replace(/\u2014/g, ', ')
     .replace(/\u00AB/g, '"')
     .replace(/\u00BB/g, '"');
+
+  // CommonMark terminates raw HTML blocks on blank lines and turns 4-space-indented lines into <pre><code>.
+  // Deterministically strip blank lines and collapse indentation inside every <figure>...</figure> block.
+  clean = clean.replace(/<figure\b[\s\S]*?<\/figure>/gi, (block) =>
+    block
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .join('\n')
+  );
+
+  return clean;
 }
 
 function extractExternalUrls(md) {

@@ -38,32 +38,28 @@ TAM slides and brand awareness are the comfortable answers, and they are [why ge
 Signing a partner is cheap for them and expensive for you. For the partner it is one more line on a card, optional upside, zero cost. For you it quietly substitutes for a pipeline you have not built.
 
 <figure>
-  <svg viewBox="0 0 680 180" role="img" aria-labelledby="lensTitle" xmlns="http://www.w3.org/2000/svg">
-    <title id="lensTitle">Partner selection scored through a lead-gen lens versus a control lens</title>
-    <text x="210" y="36" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1" fill="#6B788E">TREATED AS LEAD GEN</text>
-    <text x="430" y="36" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1" fill="#6B788E">TREATED AS CONTROL DECISION</text>
-
-    <text x="16" y="69" font-family="Manrope, Inter, sans-serif" font-size="10.5" fill="#3B475C">Named buyer match</text>
-    <rect x="210" y="58" width="200" height="14" rx="2" fill="#0B1221" opacity="0.08"/>
-    <rect x="210" y="58" width="62" height="14" rx="2" fill="#0B1221"/>
-    <rect x="430" y="58" width="200" height="14" rx="2" fill="#0B1221" opacity="0.08"/>
-    <rect x="430" y="58" width="176" height="14" rx="2" fill="#2563EB"/>
-
-    <text x="16" y="103" font-family="Manrope, Inter, sans-serif" font-size="10.5" fill="#3B475C">Incentive alignment</text>
-    <rect x="210" y="92" width="200" height="14" rx="2" fill="#0B1221" opacity="0.08"/>
-    <rect x="210" y="92" width="48" height="14" rx="2" fill="#0B1221"/>
-    <rect x="430" y="92" width="200" height="14" rx="2" fill="#0B1221" opacity="0.08"/>
-    <rect x="430" y="92" width="168" height="14" rx="2" fill="#2563EB"/>
-
-    <text x="16" y="137" font-family="Manrope, Inter, sans-serif" font-size="10.5" fill="#3B475C">Replaceable without losing the account</text>
-    <rect x="210" y="126" width="200" height="14" rx="2" fill="#0B1221" opacity="0.08"/>
-    <rect x="210" y="126" width="40" height="14" rx="2" fill="#0B1221"/>
-    <rect x="430" y="126" width="200" height="14" rx="2" fill="#0B1221" opacity="0.08"/>
-    <rect x="430" y="126" width="152" height="14" rx="2" fill="#2563EB"/>
-
-    <text x="16" y="164" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6B788E">Same signature. Different structural outcome.</text>
-  </svg>
-  <figcaption>Partner selection scored on two lenses. Lead-gen scoring rewards the signature. Control scoring rewards buyer access, incentive alignment, and exit cost.</figcaption>
+<svg viewBox="0 0 680 180" role="img" aria-labelledby="lensTitle" xmlns="http://www.w3.org/2000/svg">
+<title id="lensTitle">Partner selection scored through a lead-gen lens versus a control lens</title>
+<text x="210" y="36" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1" fill="#6B788E">TREATED AS LEAD GEN</text>
+<text x="430" y="36" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1" fill="#6B788E">TREATED AS CONTROL DECISION</text>
+<text x="16" y="69" font-family="Manrope, Inter, sans-serif" font-size="10.5" fill="#3B475C">Named buyer match</text>
+<rect x="210" y="58" width="200" height="14" rx="2" fill="#0B1221" opacity="0.08"/>
+<rect x="210" y="58" width="62" height="14" rx="2" fill="#0B1221"/>
+<rect x="430" y="58" width="200" height="14" rx="2" fill="#0B1221" opacity="0.08"/>
+<rect x="430" y="58" width="176" height="14" rx="2" fill="#2563EB"/>
+<text x="16" y="103" font-family="Manrope, Inter, sans-serif" font-size="10.5" fill="#3B475C">Incentive alignment</text>
+<rect x="210" y="92" width="200" height="14" rx="2" fill="#0B1221" opacity="0.08"/>
+<rect x="210" y="92" width="48" height="14" rx="2" fill="#0B1221"/>
+<rect x="430" y="92" width="200" height="14" rx="2" fill="#0B1221" opacity="0.08"/>
+<rect x="430" y="92" width="168" height="14" rx="2" fill="#2563EB"/>
+<text x="16" y="137" font-family="Manrope, Inter, sans-serif" font-size="10.5" fill="#3B475C">Replaceable without losing account</text>
+<rect x="210" y="126" width="200" height="14" rx="2" fill="#0B1221" opacity="0.08"/>
+<rect x="210" y="126" width="40" height="14" rx="2" fill="#0B1221"/>
+<rect x="430" y="126" width="200" height="14" rx="2" fill="#0B1221" opacity="0.08"/>
+<rect x="430" y="126" width="152" height="14" rx="2" fill="#2563EB"/>
+<text x="16" y="164" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6B788E">Same signature. Different structural outcome.</text>
+</svg>
+<figcaption>Partner selection scored on two lenses. Lead-gen scoring rewards the signature. Control scoring rewards buyer access, incentive alignment, and exit cost.</figcaption>
 </figure>
 
 | Signal | What Leadership Sees | What Is Actually Happening | Structural Fix |

@@ -331,7 +331,18 @@ for (const file of files) {
         errors.push(`${rel}: missing required <figure> visual (<svg> or <img> + <figcaption>)`);
       }
 
-      // Theme consistency guard: ban dark full-canvas background rects inside inline <svg>
+      // Theme consistency & CommonMark safety guard:
+      // 1. Ban dark full-canvas background rects inside inline <svg>
+      // 2. Ban broken CommonMark SVG-turned-into-<pre><code> blocks inside <figure> or escaped SVG tags anywhere
+      const figureBlocks = [...bodyHtml.matchAll(/<figure\b[\s\S]*?<\/figure>/gi)].map((m) => m[0]);
+      for (const fig of figureBlocks) {
+        if (/<pre\b|<code\b/i.test(fig)) {
+          errors.push(`${rel}: broken <figure> contains <pre>/<code> block (blank line + 4-space indent inside <svg> broke CommonMark HTML parsing)`);
+        }
+      }
+      if (/&lt;(svg|rect|text|path|line|circle|g)\b/i.test(bodyHtml)) {
+        errors.push(`${rel}: escaped SVG markup (&lt;rect/&lt;text/etc.) detected in rendered HTML`);
+      }
       const svgBlocks = [...bodyHtml.matchAll(/<svg\b[\s\S]*?<\/svg>/gi)].map((m) => m[0]);
       for (const svg of svgBlocks) {
         if (/<rect[^>]*width="(?:6\d\d|100%)"[^>]*height="(?:1[4-9]\d|[2-9]\d\d|100%)"[^>]*fill="#(?:0|1|2)[0-9a-f]{5}"/i.test(svg)) {
