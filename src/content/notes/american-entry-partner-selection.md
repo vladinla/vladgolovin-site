@@ -82,7 +82,7 @@ The stall pattern is boringly consistent: intro meetings with people who cannot 
 
 Three models, scored on who sells, what they sell, and how they sell.
 
-A direct hire gives control, a real feedback loop, and the slowest ramp. A distributor gives speed, thin margin, and no idea who your customer is. The hybrid, one named partner with contracted account visibility plus one hire, is usually the sane middle.
+A direct hire gives control, a real feedback loop, and the slowest ramp. A distributor gives speed, thin margin, and no idea who your customer is, which is why [distributor access over etiquette in japan](/notes/japan-entry-distributor-access/) matters more than the pitch. The hybrid, one named partner with contracted account visibility plus one hire, is usually the sane middle.
 
 The integrator and distributor layer in industrial robotics is mapped at [IFR World Robotics](https://ifr.org/worldrobotics/). Use it to see who exists in a category, not to assume any will sell for you.
 
