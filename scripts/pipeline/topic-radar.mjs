@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { callOps, extractJson } from './llm.mjs';
+import { searchClusterNews } from './brave.mjs';
 
 const NOTES_DIR = path.resolve('src/content/notes');
 const FACTS_PATH = path.resolve('src/data/facts.json');
@@ -189,8 +190,14 @@ export async function runTopicRadar({ countPerCluster = 5, dryRun = false } = {}
   const socialSeeds = mineSocialPosts(25);
   const gscSeeds = readGscOpportunities();
 
+  const newsResults = {};
+  for (const cluster of ['revenue', 'markets', 'systems']) {
+    newsResults[cluster] = await searchClusterNews(cluster, 6);
+  }
+  const newsTotal = Object.values(newsResults).flat().length;
+
   console.log(
-    `[radar] Gathered: autocomplete(${Object.values(autocompleteResults).flat().length}), community(${communitySeeds.length}), social(${socialSeeds.length}), gsc(${gscSeeds.length})`
+    `[radar] Gathered: autocomplete(${Object.values(autocompleteResults).flat().length}), community(${communitySeeds.length}), news(${newsTotal}), social(${socialSeeds.length}), gsc(${gscSeeds.length})`
   );
 
   if (dryRun) {
@@ -203,6 +210,11 @@ export async function runTopicRadar({ countPerCluster = 5, dryRun = false } = {}
             systems: autocompleteResults.systems.slice(0, 6),
           },
           communitySample: communitySeeds.slice(0, 8),
+          newsSample: {
+            revenue: newsResults.revenue.slice(0, 3),
+            markets: newsResults.markets.slice(0, 3),
+            systems: newsResults.systems.slice(0, 3),
+          },
           socialCount: socialSeeds.length,
           gscCount: gscSeeds.length,
         },
@@ -235,7 +247,7 @@ JSON schema per item:
   "suggestedSlug": "three-to-six-words",
   "h2Questions": ["Question 1?", "Question 2?", "Question 3?"],
   "factIds": ["valid-fact-id"],
-  "sourceType": "autocomplete" | "reddit" | "social-archive" | "gsc"
+  "sourceType": "autocomplete" | "reddit" | "brave-news" | "social-archive" | "gsc"
 }`;
 
   const userPrompt = `EXISTING PUBLISHED & QUEUED SLUGS (DO NOT DUPLICATE):
@@ -247,6 +259,7 @@ ${JSON.stringify(existingNotes.map((n) => n.h1))}
 RAW SEEDS:
 - Google Autocomplete: ${JSON.stringify(autocompleteResults)}
 - Community buyer pain threads (Reddit + HN): ${JSON.stringify(communitySeeds)}
+- Timely B2B/market news (past 30 days via Brave News; turn relevant shifts into evergreen-slug operator angles when strong): ${JSON.stringify(newsResults)}
 - Social post archive themes: ${JSON.stringify(socialSeeds.map((s) => s.title))}
 - GSC opportunities (pos 8-25): ${JSON.stringify(gscSeeds)}
 

@@ -1,3 +1,5 @@
+import { searchAuthoritySources } from './brave.mjs';
+
 /**
  * Authority-domain filter + live HTTP URL verifier.
  * Ensures every external citation points to a real, alive (HTTP 200),
@@ -321,58 +323,18 @@ export async function verifyUrl(urlString, timeoutMs = 12000) {
   }
 }
 
-const BRAVE_DOMAIN_GROUPS = {
-  revenue: '(site:hbr.org OR site:gartner.com OR site:mckinsey.com OR site:bain.com OR site:forrester.com OR site:bcg.com OR site:deloitte.com OR site:salesforce.com)',
-  markets: '(site:trade.gov OR site:jetro.go.jp OR site:oecd.org OR site:worldbank.org OR site:ifr.org OR site:census.gov OR site:mckinsey.com OR site:hbr.org OR site:bain.com)',
-  systems: '(site:hbr.org OR site:gartner.com OR site:mckinsey.com OR site:sloanreview.mit.edu OR site:deloitte.com OR site:salesforce.com OR site:bls.gov OR site:forrester.com)',
-};
-
-async function searchBraveAuthorityCandidates(cluster, targetQuery) {
-  const apiKey = process.env.BRAVE_API_KEY;
-  if (!apiKey) return [];
-
-  const domainFilter = BRAVE_DOMAIN_GROUPS[cluster] || BRAVE_DOMAIN_GROUPS.revenue;
-  const q = `${targetQuery} ${domainFilter}`;
-  const url = `https://api.search.brave.com/res/v1/web/search?q=${encodeURIComponent(q)}&count=8&search_lang=en`;
-
-  try {
-    const res = await fetch(url, {
-      headers: {
-        Accept: 'application/json',
-        'X-Subscription-Token': apiKey,
-      },
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!res.ok) {
-      console.warn(`[brave] HTTP ${res.status}; falling back to curated authority bank.`);
-      return [];
-    }
-    const data = await res.json();
-    const results = data?.web?.results || [];
-    return results
-      .filter((r) => r?.url && isHighAuthorityUrl(r.url).ok)
-      .map((r) => ({
-        url: r.url,
-        label: String(r.title || '').trim(),
-        snippet: String(r.description || '').replace(/<[^>]+>/g, '').trim(),
-      }));
-  } catch (err) {
-    console.warn(`[brave] Search failed (${err.message}); falling back to curated authority bank.`);
-    return [];
-  }
-}
-
 /**
  * Selects and live-verifies 2 to 4 high-authority URLs relevant to the cluster and topic.
- * Tries Brave Search API first (domain-restricted to tier-1/gov/enterprise sources),
+ * Tries Brave Search API first (domain-restricted to tier-1/gov/enterprise sources with extra snippets),
  * verifies every URL live (HTTP 200), and fills any remaining slots from AUTHORITY_SEED_BANK.
  */
 export async function getVerifiedAuthoritySources(cluster, targetQuery, count = 3) {
   const seen = new Set();
   const verified = [];
 
-  // 1. Live Brave Search discovery (fresh, topic-specific authority sources)
-  const braveCandidates = await searchBraveAuthorityCandidates(cluster, targetQuery);
+  // 1. Live Brave Search discovery (fresh, topic-specific authority sources + grounded excerpts)
+  const rawCandidates = await searchAuthoritySources(cluster, targetQuery, 8);
+  const braveCandidates = rawCandidates.filter((r) => isHighAuthorityUrl(r.url).ok);
   for (const candidate of braveCandidates) {
     if (seen.has(candidate.url)) continue;
     seen.add(candidate.url);
@@ -383,6 +345,8 @@ export async function getVerifiedAuthoritySources(cluster, targetQuery, count = 
         label: candidate.label || check.title,
         title: check.title || candidate.label,
         description: candidate.snippet || check.description || '',
+        excerpts: candidate.extraSnippets || [],
+        publishedAge: candidate.publishedAge || '',
         origin: 'brave-live',
       });
       if (verified.length >= count) return verified;

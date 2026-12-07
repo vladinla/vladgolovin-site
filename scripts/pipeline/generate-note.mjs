@@ -5,6 +5,7 @@ import { execSync } from 'node:child_process';
 import { getPipelineConfig } from './env.mjs';
 import { callCopy, callOps } from './llm.mjs';
 import { getVerifiedAuthoritySources, verifyUrl } from './url-verifier.mjs';
+import { searchSerpBrief } from './brave.mjs';
 
 const NOTES_DIR = path.resolve('src/content/notes');
 const FACTS_PATH = path.resolve('src/data/facts.json');
@@ -205,6 +206,14 @@ export async function generateNextNote({ cluster = null, topicId = null, publish
       verifiedSources.map((s) => `  - ${s.url} ("${s.title.slice(0, 70)}")`).join('\n')
   );
 
+  // Step 1b: Live SERP competitor landscape via Brave Search (graceful fallback if unavailable)
+  const serpBrief = await searchSerpBrief(topic.targetQuery, 6);
+  if (serpBrief) {
+    console.log(
+      `[generate] Live SERP brief: ${serpBrief.topResults.length} organic results, ${serpBrief.discussions.length} discussions, ${serpBrief.faq.length} FAQs.`
+    );
+  }
+
   const selectedFacts = topic.factIds
     .filter((id) => facts.verifiedFacts[id])
     .map((id) => ({ id, ...facts.verifiedFacts[id] }));
@@ -240,9 +249,13 @@ TOPIC:
 VERIFIED VLAD FACTS TO WEAVE IN (declare these exact factIds in frontmatter):
 ${JSON.stringify(selectedFacts, null, 2)}
 
-LIVE-VERIFIED HIGH-AUTHORITY EXTERNAL SOURCES (use 1 to 3 of these exact URLs):
+LIVE-VERIFIED HIGH-AUTHORITY EXTERNAL SOURCES (use 1 to 3 of these exact URLs; use their excerpts/descriptions for real verified numbers):
 ${JSON.stringify(verifiedSources, null, 2)}
-
+${
+  serpBrief
+    ? `\nLIVE SERP COMPETITOR LANDSCAPE (what currently ranks on page 1 for "${topic.targetQuery}"; address the real buyer questions, but deliberately differentiate with a sharper operator diagnosis instead of repeating generic page-1 advice):\n${JSON.stringify(serpBrief, null, 2)}\n`
+    : ''
+}
 EXISTING SITE PAGES FOR CONTEXTUAL INTERNAL LINKS (must include 4 to 7 total):
 - Cluster hub (mandatory, 1 link): /notes/${topic.cluster}/
 - Service page (mandatory, 1 link): /work/${topic.cluster}/
