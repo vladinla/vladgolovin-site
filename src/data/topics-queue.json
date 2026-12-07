@@ -243,8 +243,9 @@
         "gap-partnership-negotiation"
       ],
       "sourceType": "social-archive",
-      "status": "pending",
-      "createdAt": "2026-12-06"
+      "status": "published",
+      "createdAt": "2026-12-06",
+      "publishedAt": "2026-12-07T07:10:47.628Z"
     },
     {
       "id": "systems-founder-led-sales-vp-transition",
