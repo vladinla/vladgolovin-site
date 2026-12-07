@@ -39,8 +39,9 @@
         "gap-partnership-negotiation"
       ],
       "sourceType": "autocomplete",
-      "status": "pending",
-      "createdAt": "2026-12-06"
+      "status": "published",
+      "createdAt": "2026-12-06",
+      "publishedAt": "2026-12-07T07:05:45.446Z"
     },
     {
       "id": "revenue-pipeline-stages-buyer-commitment",

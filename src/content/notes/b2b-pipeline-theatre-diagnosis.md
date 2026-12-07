@@ -34,19 +34,19 @@ Sales teams respond rationally to what management measures. Calls, demos, and pr
 Yet according to [Gartner's B2B Buying Journey research](https://www.gartner.com/en/sales/insights/b2b-buying-journey), B2B buying groups spend only 17% of their total purchase time meeting with all potential suppliers combined, leaving any single sales rep with roughly 5% to 6% of the buyer's window. When leadership rewards seller motion instead of verified buyer consensus, reps manufacture motion, which is the core theme across our [revenue engine field notes](/notes/revenue/).
 
 <figure>
-  <svg viewBox="0 0 680 175" role="img" aria-labelledby="pt-title pt-desc" xmlns="http://www.w3.org/2000/svg">
-    <title id="pt-title">How B2B Buyers Actually Spend Their Purchase Journey</title>
-    <desc id="pt-desc">Horizontal bar breakdown showing 83 percent of B2B buying time happens independently without sales reps, 17 percent with all suppliers combined, and 5 to 6 percent with any single rep.</desc>
-    <text x="12" y="26" fill="#0B1221" font-family="Manrope, sans-serif" font-size="14" font-weight="800">WHERE B2B BUYING TIME ACTUALLY GOES (GARTNER)</text>
-    <text x="12" y="56" fill="#3B475C" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Independent research &amp; internal consensus (no reps)</text>
-    <rect x="12" y="64" width="530" height="22" rx="6" fill="#0B1221" />
-    <text x="552" y="80" fill="#0B1221" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700">83%</text>
-    <text x="12" y="108" fill="#3B475C" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">All potential suppliers combined</text>
-    <rect x="12" y="116" width="110" height="22" rx="6" fill="#2563EB" />
-    <text x="132" y="132" fill="#2563EB" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700">17%</text>
-    <text x="12" y="158" fill="#6B788E" font-family="IBM Plex Mono, monospace" font-size="11.5">Single vendor share across 3 finalists: ~5% to 6% of total buying time</text>
-  </svg>
-  <figcaption>Figure 1: Why internal CRM activity lies. Over four-fifths of the B2B purchase decision occurs inside the buyer's rooms without your rep present.</figcaption>
+<svg viewBox="0 0 680 175" role="img" aria-labelledby="pt-title pt-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="pt-title">How B2B Buyers Actually Spend Their Purchase Journey</title>
+<desc id="pt-desc">Horizontal bar breakdown showing 83 percent of B2B buying time happens independently without sales reps, 17 percent with all suppliers combined, and 5 to 6 percent with any single rep.</desc>
+<text x="12" y="26" fill="#0B1221" font-family="Manrope, sans-serif" font-size="14" font-weight="800">WHERE B2B BUYING TIME ACTUALLY GOES (GARTNER)</text>
+<text x="12" y="56" fill="#3B475C" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Independent research &amp; internal consensus (no reps)</text>
+<rect x="12" y="64" width="530" height="22" rx="6" fill="#0B1221" />
+<text x="552" y="80" fill="#0B1221" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700">83%</text>
+<text x="12" y="108" fill="#3B475C" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">All potential suppliers combined</text>
+<rect x="12" y="116" width="110" height="22" rx="6" fill="#2563EB" />
+<text x="132" y="132" fill="#2563EB" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700">17%</text>
+<text x="12" y="158" fill="#6B788E" font-family="IBM Plex Mono, monospace" font-size="11.5">Single vendor share across 3 finalists: ~5% to 6% of total buying time</text>
+</svg>
+<figcaption>Figure 1: Why internal CRM activity lies. Over four-fifths of the B2B purchase decision occurs inside the buyer's rooms without your rep present.</figcaption>
 </figure>
 
 | Pipeline Theatre Signal | What Leadership Sees | What Is Actually Happening | Structural Fix |
@@ -57,7 +57,7 @@ Yet according to [Gartner's B2B Buying Journey research](https://www.gartner.com
 
 ### The blunt test most deals fail
 
-A deal enters stage two because a prospect was polite on an introductory call. It moves to proposal because an internal champion needed cover for a weekly status meeting. As [Harvard Business Review's analysis of why CRM projects fail (2018)](https://hbr.org/2018/12/why-crm-projects-fail-and-how-to-make-them-more-successful) notes, when managers treat the CRM as an inspection ledger rather than a deal-strategy tool, sellers optimize for looking busy.
+A deal enters stage two on politeness, not because [price list segmentation discipline](/notes/pricing-strategy-segmentation-discipline/) confirmed a real buying group. It moves to proposal because an internal champion needed cover for a weekly status meeting. As [Harvard Business Review's analysis of why CRM projects fail (2018)](https://hbr.org/2018/12/why-crm-projects-fail-and-how-to-make-them-more-successful) notes, when managers treat the CRM as an inspection ledger rather than a deal-strategy tool, sellers optimize for looking busy.
 
 <div class="callout">
 
