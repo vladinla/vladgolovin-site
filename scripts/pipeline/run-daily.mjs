@@ -33,8 +33,8 @@ function humanizeError(rawErr) {
   if (/No pending topic found/i.test(msg)) {
     return 'The topic queue ran empty and could not auto-refill.';
   }
-  if (/Permission denied \(publickey\)|could not read Username|rejected/i.test(msg)) {
-    return 'GitHub rejected the push from Hetzner. Check the repository deploy key.';
+  if (/Permission denied \(publickey\)|could not read Username|rejected|non-fast-forward|failed to push/i.test(msg)) {
+    return 'GitHub rejected the push from Hetzner. Check the repository deploy key or branch sync.';
   }
   return 'An unexpected issue stopped this step. Your live website was not affected.';
 }
@@ -63,6 +63,25 @@ async function sendTelegramAlert(message) {
   }
 }
 
+function hasStagedChanges() {
+  try {
+    execSync('git diff --cached --quiet');
+    return false;
+  } catch {
+    return true;
+  }
+}
+
+function pushWithRebaseRetry() {
+  try {
+    execSync('git push origin main', { stdio: 'inherit' });
+  } catch (pushErr) {
+    console.warn(`[daily] Initial git push failed (${pushErr.message}). Pulling with rebase and retrying once...`);
+    execSync('git pull --rebase --autostash origin main', { stdio: 'inherit' });
+    execSync('git push origin main', { stdio: 'inherit' });
+  }
+}
+
 async function runDaily() {
   const cfg = getPipelineConfig();
   const publish = process.argv.includes('--publish') || cfg.autoGitPush;
@@ -71,9 +90,9 @@ async function runDaily() {
 
   if (publish) {
     try {
-      execSync('git pull --rebase origin main', { stdio: 'inherit' });
+      execSync('git pull --rebase --autostash origin main', { stdio: 'inherit' });
     } catch (err) {
-      console.warn(`[daily] git pull --rebase warning: ${err.message}`);
+      console.warn(`[daily] git pull --rebase --autostash warning: ${err.message}`);
     }
   }
 
@@ -113,10 +132,14 @@ async function runDaily() {
       execSync('git add src/content/notes src/data/slug-lock.json src/data/content-hashes.json src/data/topics-queue.json', {
         stdio: 'inherit',
       });
-      execSync(`git commit -m "Auto-publish ${publishedSlugs.length} notes: ${publishedSlugs.join(', ')}"`, {
-        stdio: 'inherit',
-      });
-      execSync('git push origin main', { stdio: 'inherit' });
+      if (hasStagedChanges()) {
+        execSync(`git commit -m "Auto-publish ${publishedSlugs.length} notes: ${publishedSlugs.join(', ')}"`, {
+          stdio: 'inherit',
+        });
+      } else {
+        console.log('[daily] No unstaged batch changes left to commit; ensuring remote is up to date...');
+      }
+      pushWithRebaseRetry();
       pushed = true;
       console.log('[daily] Live deploy triggered via Cloudflare Workers GitHub integration.');
 

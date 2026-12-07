@@ -161,7 +161,7 @@ ${originalContent}`;
   return { filePath: target.fullPath, originalContent, fileName: target.file };
 }
 
-export async function generateNextNote({ cluster = null, topicId = null, publish = false } = {}) {
+export async function generateNextNote({ cluster = null, topicId = null, publish = undefined } = {}) {
   const cfg = getPipelineConfig();
   const facts = JSON.parse(fs.readFileSync(FACTS_PATH, 'utf8'));
   const queue = JSON.parse(fs.readFileSync(QUEUE_PATH, 'utf8'));
@@ -452,12 +452,23 @@ ${currentMd}`;
     console.log(`[generate] Added inbound backlink inside: src/content/notes/${backlinkBackup.fileName}`);
   }
 
-  if (publish || cfg.autoGitPush) {
+  const shouldPublish = publish === undefined ? cfg.autoGitPush : Boolean(publish);
+  if (shouldPublish) {
     console.log('[deploy] Committing and pushing to origin main (Cloudflare auto-deploy)...');
     execSync('git add src/content/notes src/data/slug-lock.json src/data/content-hashes.json src/data/topics-queue.json', {
       stdio: 'inherit',
     });
-    execSync(`git commit -m "Publish note: ${slug}"`, { stdio: 'inherit' });
+    const hasStagedChanges = (() => {
+      try {
+        execSync('git diff --cached --quiet');
+        return false;
+      } catch {
+        return true;
+      }
+    })();
+    if (hasStagedChanges) {
+      execSync(`git commit -m "Publish note: ${slug}"`, { stdio: 'inherit' });
+    }
     execSync('git push origin main', { stdio: 'inherit' });
     console.log('[deploy] Pushed to origin main.');
   }
@@ -469,7 +480,11 @@ ${currentMd}`;
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
   const clusterArg = process.argv.find((a) => a.startsWith('--cluster='));
   const topicArg = process.argv.find((a) => a.startsWith('--topic-id='));
-  const publish = process.argv.includes('--publish');
+  const publish = process.argv.includes('--publish')
+    ? true
+    : process.argv.includes('--no-publish')
+      ? false
+      : undefined;
 
   generateNextNote({
     cluster: clusterArg ? clusterArg.split('=')[1] : null,
