@@ -37,6 +37,7 @@ export const GET: APIRoute = async () => {
     `- Canonical Name: ${FACTS.entity.name}`,
     `- Email: ${FACTS.entity.email}`,
     `- LinkedIn: ${SITE.linkedin}`,
+    ...FACTS.entity.sameAs.slice(1).map((url) => `- Profile: ${url}`),
     `- RSS Feed: ${SITE.domain}/rss.xml`,
     `- Languages: English (fluent), Russian (native), Japanese (professional)`,
     '',
