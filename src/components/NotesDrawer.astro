@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import { UI, type ClusterKey } from '../config/site';
+
+const allNotes = (await getCollection('notes')).sort((a, b) =>
+  b.data.datePublished.localeCompare(a.data.datePublished)
+);
+
+const counts: Record<'all' | ClusterKey, number> = {
+  all: allNotes.length,
+  revenue: allNotes.filter((n) => n.data.cluster === 'revenue').length,
+  markets: allNotes.filter((n) => n.data.cluster === 'markets').length,
+  systems: allNotes.filter((n) => n.data.cluster === 'systems').length,
+};
+---
+<div id="notes-drawer-backdrop" class="drawer-backdrop" hidden></div>
+<aside
+  id="notes-drawer"
+  class="notes-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="notes-drawer-title"
+  hidden
+>
+  <div class="drawer-head">
+    <div>
+      <div class="drawer-kicker">BUSINESS NOTES INDEX</div>
+      <div id="notes-drawer-title" class="drawer-title">All {allNotes.length} field notes</div>
+    </div>
+    <button class="drawer-close" type="button" data-close-notes-drawer aria-label="Close notes index">
+      ×
+    </button>
+  </div>
+
+  <div class="drawer-tabs" role="tablist" aria-label="Filter notes by topic">
+    <button class="drawer-tab is-active" type="button" role="tab" aria-selected="true" data-drawer-filter="all">
+      All <span>{counts.all}</span>
+    </button>
+    <button class="drawer-tab drawer-tab-revenue" type="button" role="tab" aria-selected="false" data-drawer-filter="revenue">
+      Revenue <span>{counts.revenue}</span>
+    </button>
+    <button class="drawer-tab drawer-tab-markets" type="button" role="tab" aria-selected="false" data-drawer-filter="markets">
+      Markets <span>{counts.markets}</span>
+    </button>
+    <button class="drawer-tab drawer-tab-systems" type="button" role="tab" aria-selected="false" data-drawer-filter="systems">
+      Systems <span>{counts.systems}</span>
+    </button>
+  </div>
+
+  <div class="drawer-list" data-drawer-list>
+    {allNotes.map((note) => (
+      <a
+        class={`drawer-item drawer-item-${note.data.cluster}`}
+        href={`/notes/${note.data.noteSlug}/`}
+        data-cluster={note.data.cluster}
+      >
+        <div class="drawer-item-meta">
+          <span class="drawer-item-tag">{UI.clusters[note.data.cluster].label}</span>
+          <span class="drawer-item-time">{note.data.readingTime} min</span>
+        </div>
+        <div class="drawer-item-title">{note.data.h1}</div>
+        <p class="drawer-item-summary">{note.data.summary}</p>
+      </a>
+    ))}
+  </div>
+
+  <div class="drawer-foot">
+    <a href="/notes/" class="drawer-hub-link">Open full Business Notes hub →</a>
+  </div>
+</aside>

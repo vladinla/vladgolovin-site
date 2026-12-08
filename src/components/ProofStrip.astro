@@ -1,0 +1,34 @@
+---
+import { FACTS, type ClusterKey } from '../config/site';
+
+type FactId = keyof typeof FACTS.verifiedFacts;
+
+interface Props {
+  cluster: ClusterKey;
+  heading?: string;
+  factIds: FactId[];
+}
+
+const { cluster, heading = 'Relevant proof', factIds } = Astro.props;
+
+const items = factIds
+  .map((id) => ({ id, ...FACTS.verifiedFacts[id] }))
+  .filter((item) => Boolean(item.organization));
+---
+<section class={`proof-block proof-${cluster}`} aria-label={heading}>
+  <div class="proof-head">
+    <span class="proof-eyebrow">VERIFIED RECORD</span>
+    <h2 class="proof-title">{heading}</h2>
+  </div>
+  <div class="proof-grid">
+    {items.map((item) => (
+      <div class="proof-item">
+        <div class="proof-meta">
+          <strong>{item.organization}</strong>
+          <span>{item.market}</span>
+        </div>
+        <p>{item.summary}</p>
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ClosingCta from '../../../components/ClosingCta.astro';
+import ProofStrip from '../../../components/ProofStrip.astro';
 import { SITE, UI, buildBreadcrumbSchema } from '../../../config/site';
 
 const breadcrumbSchema = buildBreadcrumbSchema([
@@ -43,10 +44,12 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         <a class="btn btn-primary" href={SITE.ctaHref}>{UI.ctaLabel} →</a>
       </div>
 
-      <h2 class="sub-h2">Track record, briefly</h2>
-      <p class="sub-p">
-        ENEOS motor oil from zero into US channels (Nippon Oil). LexxPluss robots into America (sales, marketing, hiring, partnerships). Hilti energy business across six SE Asian countries. Multi-million engineering and training contracts across CIS (Petrofac).
-      </p>
+      <ProofStrip
+        cluster="markets"
+        heading="Relevant proof: zero-to-one market entries"
+        factIds={['lexxpluss-us-entry', 'nippon-oil-brazil', 'hilti-se-asia', 'mena-frontier-deals']}
+      />
+
       <p class="sub-p" style="margin-top:28px">
         <a href="/work/" style="color:var(--blue);font-weight:600">← All services</a>
         &nbsp;·&nbsp;

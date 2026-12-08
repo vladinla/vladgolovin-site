@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ClosingCta from '../../../components/ClosingCta.astro';
+import ProofStrip from '../../../components/ProofStrip.astro';
 import { SITE, UI, buildBreadcrumbSchema } from '../../../config/site';
 
 const breadcrumbSchema = buildBreadcrumbSchema([
@@ -42,6 +43,12 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         </ul>
         <a class="btn btn-primary" href={SITE.ctaHref}>{UI.ctaLabel} →</a>
       </div>
+
+      <ProofStrip
+        cluster="revenue"
+        heading="Relevant proof: revenue turnarounds and complex deals"
+        factIds={['diy-retailer-turnaround', 'gap-partnership-negotiation', 'shell-lng']}
+      />
 
       <h2 class="sub-h2">Who this is for</h2>
       <p class="sub-p">

@@ -50,6 +50,14 @@ const {
 } = Astro.props;
 
 const clusterInfo = UI.clusters[cluster];
+const serviceBridgeCopy: Record<ClusterKey, string> = {
+  revenue:
+    'If this looks like your pipeline, the two-week Revenue Engine Diagnostic locates the single commercial constraint before you rebuild.',
+  markets:
+    'Planning a new geography? Build the entry thesis, partner shortlist, and local pricing logic before committing budget.',
+  systems:
+    'When good reps stall inside broken handoffs, the fix is the system and deal-review cadence, not another offsite.',
+};
 const articleUrl = `${SITE.domain}/notes/${noteSlug}/`;
 const ogImage = `/og/notes/${noteSlug}.png`;
 
@@ -152,6 +160,18 @@ if (faqs.length >= 3) {
       </div>
     )}
   </article>
+
+  <section class={`service-bridge service-bridge-${cluster}`} aria-label={`Related service: ${clusterInfo.serviceLabel}`}>
+    <div class="service-bridge-inner">
+      <div>
+        <span class="service-bridge-eyebrow">RELATED WORK · {clusterInfo.label.toUpperCase()}</span>
+        <p>{serviceBridgeCopy[cluster]}</p>
+      </div>
+      <a class="service-bridge-link" href={clusterInfo.serviceHref}>
+        {clusterInfo.serviceLabel} →
+      </a>
+    </div>
+  </section>
 
   <section class="related" aria-label={UI.article.relatedTitle}>
     <h2>{UI.article.relatedTitle}</h2>

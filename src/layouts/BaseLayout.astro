@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import NotesDrawer from '../components/NotesDrawer.astro';
 import { SITE, PERSON_SCHEMA } from '../config/site';
 
 interface Props {
@@ -79,6 +80,7 @@ const allSchemas = hasPersonSchema ? schemas : [PERSON_SCHEMA, ...schemas];
     <slot />
   </main>
   <Footer />
+  <NotesDrawer />
   <script is:inline>
     (function () {
       var burger = document.querySelector('.burger');
@@ -128,6 +130,111 @@ const allSchemas = hasPersonSchema ? schemas : [PERSON_SCHEMA, ...schemas];
         });
       }, { rootMargin: '0px 0px -40px 0px', threshold: 0.05 });
       targets.forEach(function (el) { io.observe(el); });
+    })();
+    (function () {
+      var bar = document.querySelector('[data-note-bar]');
+      if (bar) {
+        try {
+          var notes = JSON.parse(bar.getAttribute('data-notes') || '[]');
+          var idx = 0;
+          var pill = bar.querySelector('[data-nb-pill]');
+          var link = bar.querySelector('[data-nb-link]');
+          var time = bar.querySelector('[data-nb-time]');
+          var count = bar.querySelector('[data-nb-count]');
+          var prevBtn = bar.querySelector('[data-nb-prev]');
+          var nextBtn = bar.querySelector('[data-nb-next]');
+          var renderNote = function (nextIdx) {
+            if (!notes.length) return;
+            idx = (nextIdx + notes.length) % notes.length;
+            var item = notes[idx];
+            if (pill) {
+              pill.textContent = item.clusterLabel;
+              pill.className = 'note-bar-pill note-bar-pill-' + item.cluster;
+            }
+            if (link) {
+              link.textContent = item.title;
+              link.setAttribute('href', item.href);
+            }
+            if (time) time.textContent = item.readingTime + ' min';
+            if (count) count.textContent = (idx + 1) + ' / ' + notes.length;
+          };
+          if (prevBtn) prevBtn.addEventListener('click', function () { renderNote(idx - 1); });
+          if (nextBtn) nextBtn.addEventListener('click', function () { renderNote(idx + 1); });
+        } catch (err) {}
+      }
+
+      var drawer = document.getElementById('notes-drawer');
+      var backdrop = document.getElementById('notes-drawer-backdrop');
+      if (!drawer || !backdrop) return;
+      var lastTrigger = null;
+
+      function setDrawerOpen(open) {
+        if (open) {
+          backdrop.hidden = false;
+          drawer.hidden = false;
+          requestAnimationFrame(function () {
+            backdrop.classList.add('is-open');
+            drawer.classList.add('is-open');
+          });
+          document.body.style.overflow = 'hidden';
+          var closeBtn = drawer.querySelector('[data-close-notes-drawer]');
+          if (closeBtn) closeBtn.focus();
+        } else {
+          backdrop.classList.remove('is-open');
+          drawer.classList.remove('is-open');
+          document.body.style.overflow = '';
+          setTimeout(function () {
+            if (!drawer.classList.contains('is-open')) {
+              backdrop.hidden = true;
+              drawer.hidden = true;
+            }
+          }, 220);
+          if (lastTrigger && typeof lastTrigger.focus === 'function') {
+            lastTrigger.focus();
+          }
+        }
+      }
+
+      document.querySelectorAll('[data-open-notes-drawer]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          lastTrigger = el;
+          setDrawerOpen(true);
+        });
+      });
+
+      document.querySelectorAll('[data-close-notes-drawer]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          setDrawerOpen(false);
+        });
+      });
+
+      backdrop.addEventListener('click', function () {
+        setDrawerOpen(false);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !drawer.hidden) {
+          setDrawerOpen(false);
+        }
+      });
+
+      var tabs = drawer.querySelectorAll('[data-drawer-filter]');
+      var items = drawer.querySelectorAll('.drawer-item');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-drawer-filter');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          items.forEach(function (item) {
+            var match = filter === 'all' || item.getAttribute('data-cluster') === filter;
+            item.hidden = !match;
+          });
+        });
+      });
     })();
   </script>
 </body>

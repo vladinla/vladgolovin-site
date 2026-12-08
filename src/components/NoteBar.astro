@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import { UI } from '../config/site';
+
+const allNotes = (await getCollection('notes')).sort((a, b) =>
+  b.data.datePublished.localeCompare(a.data.datePublished)
+);
+
+const noteItems = allNotes.map((n) => ({
+  slug: n.data.noteSlug,
+  href: `/notes/${n.data.noteSlug}/`,
+  title: n.data.h1,
+  cluster: n.data.cluster,
+  clusterLabel: UI.clusters[n.data.cluster].label,
+  readingTime: n.data.readingTime,
+}));
+
+const first = noteItems[0];
+---
+{first && (
+  <div class="note-bar" data-note-bar data-notes={JSON.stringify(noteItems)}>
+    <div class="wrap note-bar-in">
+      <div class="note-bar-left">
+        <span class={`note-bar-pill note-bar-pill-${first.cluster}`} data-nb-pill>
+          {first.clusterLabel}
+        </span>
+        <a class="note-bar-link" href={first.href} data-nb-link>
+          {first.title}
+        </a>
+        <span class="note-bar-time" data-nb-time>{first.readingTime} min</span>
+      </div>
+      <div class="note-bar-controls">
+        <span class="note-bar-count" data-nb-count>1 / {noteItems.length}</span>
+        <button class="note-bar-btn" type="button" data-nb-prev aria-label="Previous note">←</button>
+        <button class="note-bar-btn" type="button" data-nb-next aria-label="Next note">→</button>
+        <button class="note-bar-all" type="button" data-open-notes-drawer>
+          All notes ({noteItems.length})
+        </button>
+      </div>
+    </div>
+  </div>
+)}

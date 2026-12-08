@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ClosingCta from '../../../components/ClosingCta.astro';
+import ProofStrip from '../../../components/ProofStrip.astro';
 import { SITE, UI, buildBreadcrumbSchema } from '../../../config/site';
 
 const breadcrumbSchema = buildBreadcrumbSchema([
@@ -42,6 +43,13 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         </ul>
         <a class="btn btn-primary" href={SITE.ctaHref}>{UI.ctaLabel} →</a>
       </div>
+
+      <ProofStrip
+        cluster="systems"
+        heading="Relevant proof: commercial systems and enablement"
+        factIds={['powering-leadership', 'workshops-enablement', 'b2b-payments-infra-gtm']}
+      />
+
       <p class="sub-p" style="margin-top:28px">
         <a href="/work/" style="color:var(--blue);font-weight:600">← All services</a>
         &nbsp;·&nbsp;

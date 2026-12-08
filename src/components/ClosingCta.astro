@@ -5,16 +5,27 @@ interface Props {
   heading: string;
   body: string;
   showLinkedin?: boolean;
+  showReassurance?: boolean;
 }
 
-const { heading, body, showLinkedin = true } = Astro.props;
+const { heading, body, showLinkedin = true, showReassurance = true } = Astro.props;
 ---
 <section>
   <div class="wrap">
     <div class="closing closing-dark">
-      <div>
+      <div class="closing-copy">
         <h2>{heading}</h2>
         <p>{body}</p>
+        {showReassurance && (
+          <div class="cta-reassurance">
+            <p class="cta-reassurance-main">
+              No polished brief needed. Send the problem as it stands. Direct email is fastest; I usually reply within 48 hours.
+            </p>
+            <p class="cta-reassurance-filter">
+              Best for founders and commercial leaders facing a live revenue, market-entry, or sales-system bottleneck.
+            </p>
+          </div>
+        )}
       </div>
       <div class="closing-actions">
         <a class="btn btn-chat" href={SITE.ctaHref}>{UI.ctaLabel} ↗</a>

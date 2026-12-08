@@ -1,5 +1,8 @@
 ---
+import { getCollection } from 'astro:content';
 import { SITE, UI } from '../config/site';
+
+const notesCount = (await getCollection('notes')).length;
 ---
 <nav class="nav" aria-label="Main navigation">
   <div class="nav-in">
@@ -9,6 +12,9 @@ import { SITE, UI } from '../config/site';
     <div class="nav-links">
       <a href="/work/">{UI.nav.work}</a>
       <a href="/notes/">{UI.nav.notes}</a>
+      <button class="nav-index-pill" type="button" data-open-notes-drawer aria-label="Open interactive business notes index">
+        Index <span>{notesCount}</span>
+      </button>
       <a href="/about/">{UI.nav.about}</a>
       <a href="/contact/">{UI.nav.contact}</a>
       <a class="cta" href={SITE.ctaHref}>{UI.ctaLabel}</a>
@@ -28,6 +34,7 @@ import { SITE, UI } from '../config/site';
 <div id="mobile-menu" class="m-menu" hidden>
   <a href="/work/">{UI.nav.work}</a>
   <a href="/notes/">{UI.nav.notes}</a>
+  <a href="/notes/" data-open-notes-drawer>Browse Notes Index ({notesCount})</a>
   <a href="/about/">{UI.nav.about}</a>
   <a href="/contact/">{UI.nav.contact}</a>
   <a class="cta" href={SITE.ctaHref}>{UI.ctaLabel} ↗</a>
