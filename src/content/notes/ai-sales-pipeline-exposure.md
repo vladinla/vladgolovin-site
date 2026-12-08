@@ -92,4 +92,4 @@ AI writes, scores, and routes well only after an experienced operator defines th
 
 </div>
 
-If your team bought licenses without seeing revenue lift, start by [fixing the commercial machine instead of the people](/notes/commercial-systems-beat-heroics/). When you are ready to wire CRM hygiene, playbooks, and practical automation in the right order, see the [commercial systems rebuild](/work/systems/).
+If your team bought licenses without seeing revenue lift, start by [fixing the commercial machine instead of the people](/notes/commercial-systems-beat-heroics/) and read the full breakdown of [why GTM automation fails without commercial fundamentals](/notes/gtm-vs-sales-automation-myth/). When you are ready to wire CRM hygiene, playbooks, and practical automation in the right order, see the [commercial systems rebuild](/work/systems/).
