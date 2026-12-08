@@ -96,4 +96,4 @@ Most international expansions do not collapse loudly. They bleed out politely th
 
 When results lag, headquarters usually blames the country manager and hires a replacement. That repeats the mistake of blaming individuals instead of [rebuilding commercial systems that match local incentives](/notes/commercial-systems-beat-heroics/).
 
-The companies that win pick one geography, fund it with honest patience, and cut distractions without ceremony. If you are preparing a launch and want the thesis tested before burning capital, look at the [scoped market entry engagement](/work/markets/).
+The companies that win pick one geography, fund it with honest patience, and cut distractions without ceremony. Before incorporating abroad, compare entry modes in our [guide to choosing an international business expansion strategy](/notes/international-business-expansion-strategy-guide/). If you are preparing a launch and want the thesis tested before burning capital, look at the [scoped market entry engagement](/work/markets/).
