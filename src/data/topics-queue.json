@@ -60,8 +60,9 @@
         "workshops-enablement"
       ],
       "sourceType": "reddit",
-      "status": "pending",
-      "createdAt": "2026-12-06"
+      "status": "published",
+      "createdAt": "2026-12-06",
+      "publishedAt": "2026-12-08T07:03:48.532Z"
     },
     {
       "id": "revenue-saas-pipeline-expansion-signals",
@@ -162,8 +163,9 @@
         "lexxpluss-us-entry"
       ],
       "sourceType": "autocomplete",
-      "status": "pending",
-      "createdAt": "2026-12-06"
+      "status": "failed",
+      "createdAt": "2026-12-06",
+      "lastError": "BUILD VERIFICATION FAILED:\n - notes/robotics-market-size-installed-base/index.html: unsourced statistical claim in paragraph (add external https:// citation): \"The concentration data makes the point sharper. China took 195,000 ins...\""
     },
     {
       "id": "markets-american-entry-services-buyer-proof",
@@ -264,8 +266,9 @@
         "powering-leadership"
       ],
       "sourceType": "autocomplete",
-      "status": "pending",
-      "createdAt": "2026-12-06"
+      "status": "published",
+      "createdAt": "2026-12-06",
+      "publishedAt": "2026-12-08T07:08:35.421Z"
     },
     {
       "id": "systems-enablement-content-buyer-risk",

@@ -47,7 +47,7 @@ Repeated pipeline rebuilds and CRM implementations keep producing the same scene
 
 ## Which pipeline stages should a CEO inspect weekly?
 
-A CEO does not need thirty deal updates. Three tests cover most of the forecast risk, and all three measure buyer evidence rather than seller effort.
+A CEO does not need thirty deal updates. Three tests cover most of the forecast risk, and all three measure [buyer commitment gates](/notes/pipeline-stages-buyer-commitment/) rather than seller effort.
 
 **Has the buyer done something with a date on it?** A scheduled workshop, a signed mutual action plan, a security review booked with their own IT team. If the next step lives only in the rep's head, the deal is parked, not advancing.
 
@@ -57,23 +57,23 @@ A CEO does not need thirty deal updates. Three tests cover most of the forecast 
 
 <figure>
 <svg viewBox="0 0 680 180" width="100%" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="Two readings of the same pipeline: seller activity on the left, buyer evidence on the right">
-  <text x="16" y="20" font-family="Manrope, Inter, sans-serif" font-size="12" font-weight="700" fill="#0B1221">Same pipeline, two readings</text>
-  <text x="16" y="42" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6B788E" letter-spacing="0.08em">WHAT THE REP REPORTS</text>
-  <text x="356" y="42" font-family="IBM Plex Mono, monospace" font-size="9" fill="#2563EB" letter-spacing="0.08em">WHAT THE BUYER PROVES</text>
-  <line x1="340" y1="28" x2="340" y2="152" stroke="#E2E8F0" stroke-width="1"/>
-  <rect x="16" y="52" width="292" height="20" rx="2" fill="#0B1221"/>
-  <text x="26" y="66" font-family="Manrope, Inter, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">Meeting held</text>
-  <rect x="356" y="52" width="292" height="20" rx="2" fill="#2563EB"/>
-  <text x="366" y="66" font-family="Manrope, Inter, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">Problem quantified in the buyer's words</text>
-  <rect x="16" y="86" width="292" height="20" rx="2" fill="#0B1221"/>
-  <text x="26" y="100" font-family="Manrope, Inter, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">Proposal sent</text>
-  <rect x="356" y="86" width="292" height="20" rx="2" fill="#2563EB"/>
-  <text x="366" y="100" font-family="Manrope, Inter, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">Buying group and veto holders named</text>
-  <rect x="16" y="120" width="292" height="20" rx="2" fill="#0B1221"/>
-  <text x="26" y="134" font-family="Manrope, Inter, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">Verbal yes</text>
-  <rect x="356" y="120" width="292" height="20" rx="2" fill="#2563EB"/>
-  <text x="366" y="134" font-family="Manrope, Inter, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">Mutual action plan with dates</text>
-  <text x="16" y="166" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6B788E">Left column survives inspection. Right column survives the quarter.</text>
+<text x="16" y="20" font-family="Manrope, Inter, sans-serif" font-size="12" font-weight="700" fill="#0B1221">Same pipeline, two readings</text>
+<text x="16" y="42" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6B788E" letter-spacing="0.08em">WHAT THE REP REPORTS</text>
+<text x="356" y="42" font-family="IBM Plex Mono, monospace" font-size="9" fill="#2563EB" letter-spacing="0.08em">WHAT THE BUYER PROVES</text>
+<line x1="340" y1="28" x2="340" y2="152" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="16" y="52" width="292" height="20" rx="2" fill="#0B1221"/>
+<text x="26" y="66" font-family="Manrope, Inter, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">Meeting held</text>
+<rect x="356" y="52" width="292" height="20" rx="2" fill="#2563EB"/>
+<text x="366" y="66" font-family="Manrope, Inter, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">Problem quantified in the buyer's words</text>
+<rect x="16" y="86" width="292" height="20" rx="2" fill="#0B1221"/>
+<text x="26" y="100" font-family="Manrope, Inter, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">Proposal sent</text>
+<rect x="356" y="86" width="292" height="20" rx="2" fill="#2563EB"/>
+<text x="366" y="100" font-family="Manrope, Inter, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">Buying group and veto holders named</text>
+<rect x="16" y="120" width="292" height="20" rx="2" fill="#0B1221"/>
+<text x="26" y="134" font-family="Manrope, Inter, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">Verbal yes</text>
+<rect x="356" y="120" width="292" height="20" rx="2" fill="#2563EB"/>
+<text x="366" y="134" font-family="Manrope, Inter, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">Mutual action plan with dates</text>
+<text x="16" y="166" font-family="IBM Plex Mono, monospace" font-size="9" fill="#6B788E">Left column survives inspection. Right column survives the quarter.</text>
 </svg>
 <figcaption>Two ways to read the same pipeline. Only the right column predicts revenue.</figcaption>
 </figure>

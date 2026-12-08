@@ -23,7 +23,7 @@ faqs:
 
 The corporate ritual is already predictable. Leadership reads an article about AI sales automation, approves software seats, and instructs the team to generate faster outbound emails and polished proposals.
 
-Three months later, closed revenue does exactly what it was going to do anyway. Nobody stopped to ask the only operational question that matters: **what was the commercial bottleneck before the software arrived?**
+Three months later, closed revenue does exactly what it was going to do anyway. Nobody stopped to ask whether this was a [founder led sales transition](/notes/founder-led-sales-vp-transition/) problem before the software arrived.
 
 If your true bottleneck was outbound volume, AI helps immediately. If the bottleneck is that opportunities sit untouched in stage four for nine months, no language model on earth fixes it.
 
@@ -34,27 +34,27 @@ Empirical research confirms why sequence matters. According to the [Salesforce S
 Meanwhile, a field study of 5,000+ agents published by Stanford and MIT economists in [NBER Working Paper 31161 (Brynjolfsson, Li, and Raymond, 2023)](https://www.nber.org/papers/w31161) found generative AI lifted average productivity by 14% and novice output by 34%, specifically by transferring codified best practices from top performers. Without a documented standard, there is nothing valid to transfer.
 
 <figure>
-  <svg viewBox="0 0 680 185" role="img" aria-labelledby="ai-title ai-desc" xmlns="http://www.w3.org/2000/svg">
-    <title id="ai-title">B2B Sales Time Split vs Codified AI Productivity Lift</title>
-    <desc id="ai-desc">Side-by-side comparison showing 60 percent non-selling admin vs 40 percent selling time from Salesforce State of Sales, alongside NBER 31161 productivity gains of 34 percent for novices and 14 percent average.</desc>
-    <rect x="8" y="14" width="320" height="156" rx="12" fill="#F7F8FA" stroke="#CBD5E1" stroke-width="1.5" />
-    <text x="24" y="40" fill="#0B1221" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">REP TIME SPLIT (SALESFORCE)</text>
-    <text x="24" y="70" fill="#3B475C" font-family="Inter, sans-serif" font-size="12">Non-selling admin &amp; CRM</text>
-    <rect x="24" y="78" width="210" height="20" rx="5" fill="#2563EB" />
-    <text x="242" y="93" fill="#2563EB" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700">60%</text>
-    <text x="24" y="122" fill="#3B475C" font-family="Inter, sans-serif" font-size="12">Active selling time</text>
-    <rect x="24" y="130" width="140" height="20" rx="5" fill="#0B1221" />
-    <text x="172" y="145" fill="#0B1221" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700">40%</text>
-    <rect x="348" y="14" width="324" height="156" rx="12" fill="#EFF4FF" stroke="#2563EB" stroke-width="1.5" />
-    <text x="364" y="40" fill="#1D4ED8" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">AI PRODUCTIVITY LIFT (NBER 31161)</text>
-    <text x="364" y="70" fill="#3B475C" font-family="Inter, sans-serif" font-size="12">Novice reps using codified best practices</text>
-    <rect x="364" y="78" width="210" height="20" rx="5" fill="#2563EB" />
-    <text x="582" y="93" fill="#1D4ED8" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700">+34%</text>
-    <text x="364" y="122" fill="#3B475C" font-family="Inter, sans-serif" font-size="12">Overall team average lift</text>
-    <rect x="364" y="130" width="90" height="20" rx="5" fill="#0B1221" />
-    <text x="462" y="145" fill="#0B1221" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700">+14%</text>
-  </svg>
-  <figcaption>Figure 1: AI pays off fastest when attacking the 60% admin tax and scaling documented top-performer playbooks across newer reps.</figcaption>
+<svg viewBox="0 0 680 185" role="img" aria-labelledby="ai-title ai-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="ai-title">B2B Sales Time Split vs Codified AI Productivity Lift</title>
+<desc id="ai-desc">Side-by-side comparison showing 60 percent non-selling admin vs 40 percent selling time from Salesforce State of Sales, alongside NBER 31161 productivity gains of 34 percent for novices and 14 percent average.</desc>
+<rect x="8" y="14" width="320" height="156" rx="12" fill="#F7F8FA" stroke="#CBD5E1" stroke-width="1.5" />
+<text x="24" y="40" fill="#0B1221" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">REP TIME SPLIT (SALESFORCE)</text>
+<text x="24" y="70" fill="#3B475C" font-family="Inter, sans-serif" font-size="12">Non-selling admin &amp; CRM</text>
+<rect x="24" y="78" width="210" height="20" rx="5" fill="#2563EB" />
+<text x="242" y="93" fill="#2563EB" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700">60%</text>
+<text x="24" y="122" fill="#3B475C" font-family="Inter, sans-serif" font-size="12">Active selling time</text>
+<rect x="24" y="130" width="140" height="20" rx="5" fill="#0B1221" />
+<text x="172" y="145" fill="#0B1221" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700">40%</text>
+<rect x="348" y="14" width="324" height="156" rx="12" fill="#EFF4FF" stroke="#2563EB" stroke-width="1.5" />
+<text x="364" y="40" fill="#1D4ED8" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">AI PRODUCTIVITY LIFT (NBER 31161)</text>
+<text x="364" y="70" fill="#3B475C" font-family="Inter, sans-serif" font-size="12">Novice reps using codified best practices</text>
+<rect x="364" y="78" width="210" height="20" rx="5" fill="#2563EB" />
+<text x="582" y="93" fill="#1D4ED8" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700">+34%</text>
+<text x="364" y="122" fill="#3B475C" font-family="Inter, sans-serif" font-size="12">Overall team average lift</text>
+<rect x="364" y="130" width="90" height="20" rx="5" fill="#0B1221" />
+<text x="462" y="145" fill="#0B1221" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700">+14%</text>
+</svg>
+<figcaption>Figure 1: AI pays off fastest when attacking the 60% admin tax and scaling documented top-performer playbooks across newer reps.</figcaption>
 </figure>
 
 During my nine years rebuilding sales organizations at Powering and leading US commercial operations at LexxPluss, every winning automation layer followed one strict order.
