@@ -110,7 +110,7 @@ Modern global expansion playbooks, including the [HSP Group guide to global expa
 
 An EOR is the right call when you want to test commercial traction with one to five local hires, keep your exit cost low if the thesis fails, or hire scarce technical talent quickly without opening a subsidiary.
 
-However, an EOR is not a permanent shield. Once your local team signs binding commercial contracts, holds local inventory, or scales past a handful of employees, local tax authorities can trigger permanent establishment rules that force entity registration anyway. Treat an EOR as a commercial validation bridge, not a forever workaround.
+However, an EOR is not a permanent shield. Once your local team signs binding commercial contracts, holds local inventory, or scales past a handful of employees, local tax authorities can trigger permanent establishment rules that force entity registration anyway. Treat an EOR as a commercial validation bridge, not a substitute for [proof of buying urgency](/notes/american-entry-services-buyer-proof/).
 
 ## Which financial, compliance, and localization traps stall global growth?
 

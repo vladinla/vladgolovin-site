@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T18:52:23.188Z",
+  "updatedAt": "2026-12-09T07:00:55.287Z",
   "topics": [
     {
       "id": "revenue-pipeline-management-revenue-governance",
@@ -81,8 +81,9 @@
         "workshops-enablement"
       ],
       "sourceType": "autocomplete",
-      "status": "pending",
-      "createdAt": "2026-12-06"
+      "status": "published",
+      "createdAt": "2026-12-06",
+      "publishedAt": "2026-12-09T07:02:53.642Z"
     },
     {
       "id": "revenue-saas-pricing-packaging-verdict",
@@ -184,8 +185,9 @@
         "b2b-payments-infra-gtm"
       ],
       "sourceType": "reddit",
-      "status": "pending",
-      "createdAt": "2026-12-06"
+      "status": "published",
+      "createdAt": "2026-12-06",
+      "publishedAt": "2026-12-09T07:04:42.402Z"
     },
     {
       "id": "markets-japan-entry-channel-loyalty",
@@ -287,8 +289,9 @@
         "hilti-se-asia"
       ],
       "sourceType": "autocomplete",
-      "status": "pending",
-      "createdAt": "2026-12-06"
+      "status": "published",
+      "createdAt": "2026-12-06",
+      "publishedAt": "2026-12-09T07:08:17.325Z"
     },
     {
       "id": "systems-sales-automation-process-debt",
@@ -309,6 +312,309 @@
       "sourceType": "social-archive",
       "status": "pending",
       "createdAt": "2026-12-06"
+    },
+    {
+      "id": "revenue-pipeline-inspection-cadence",
+      "cluster": "revenue",
+      "articleType": "answer",
+      "targetQuery": "b2b sales pipeline management",
+      "angle": "Pipeline management is not a weekly forecast call, it is a documented set of buyer commitments that either exist or do not.",
+      "suggestedSlug": "pipeline-inspection-cadence",
+      "h2Questions": [
+        "What should a weekly pipeline review actually inspect?",
+        "Why does pipeline coverage ratio hide weak deals?",
+        "How do you remove deals that will never close?",
+        "Which pipeline metrics do CEOs ask for first?"
+      ],
+      "factIds": [
+        "gap-partnership-negotiation"
+      ],
+      "sourceType": "autocomplete",
+      "status": "pending",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "revenue-seat-pricing-usage-pricing-verdict",
+      "cluster": "revenue",
+      "articleType": "comparison",
+      "targetQuery": "b2b saas pricing strategy",
+      "angle": "Seat based pricing is a packaging decision sold as a growth strategy, and it caps expansion exactly where enterprise buyers would pay more.",
+      "suggestedSlug": "seat-pricing-usage-pricing-verdict",
+      "h2Questions": [
+        "Is usage based pricing better than seat based pricing for B2B SaaS?",
+        "When does per seat pricing break inside enterprise deals?",
+        "How do you price a platform that buyers use unevenly?",
+        "Which pricing change kills expansion revenue fastest?"
+      ],
+      "factIds": [
+        "b2b-payments-infra-gtm"
+      ],
+      "sourceType": "autocomplete",
+      "status": "pending",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "revenue-pipeline-template-commercial-architecture",
+      "cluster": "revenue",
+      "articleType": "standard",
+      "targetQuery": "b2b sales pipeline template",
+      "angle": "Borrowed pipeline templates encode another company's sales motion and quietly teach your team to qualify on the wrong signals.",
+      "suggestedSlug": "pipeline-template-commercial-architecture",
+      "h2Questions": [
+        "Why do pipeline templates fail after the first quarter?",
+        "What should a pipeline stage actually require?",
+        "Should pipeline stages mirror the buyer approval process?",
+        "How many stages does a B2B pipeline need?"
+      ],
+      "factIds": [
+        "workshops-enablement"
+      ],
+      "sourceType": "autocomplete",
+      "status": "pending",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "revenue-pipeline-conversion-rate-diagnosis",
+      "cluster": "revenue",
+      "articleType": "answer",
+      "targetQuery": "b2b sales pipeline conversion rates",
+      "angle": "Conversion rate is a lagging symptom, because the deal was lost at first qualification rather than at the stage where it stalled.",
+      "suggestedSlug": "pipeline-conversion-rate-diagnosis",
+      "h2Questions": [
+        "What is a healthy stage to stage conversion rate in B2B sales?",
+        "Why do conversion rates look fine while revenue misses?",
+        "How do you find the stage where deals actually die?",
+        "Should you measure conversion by rep or by segment?"
+      ],
+      "factIds": [
+        "career-totals"
+      ],
+      "sourceType": "gsc",
+      "status": "pending",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "revenue-revenue-forecast-commit-discipline",
+      "cluster": "revenue",
+      "articleType": "standard",
+      "targetQuery": "b2b revenue forecasting accuracy",
+      "angle": "Forecast accuracy is a governance output, and if reps grade their own deals the number is opinion with a spreadsheet.",
+      "suggestedSlug": "revenue-forecast-commit-discipline",
+      "h2Questions": [
+        "Why is our revenue forecast always wrong?",
+        "What is the difference between commit, best case and pipeline?",
+        "Who should own forecast accuracy in a B2B company?",
+        "How do you forecast deals that need multi stakeholder approval?"
+      ],
+      "factIds": [
+        "diy-retailer-turnaround"
+      ],
+      "sourceType": "brave-news",
+      "status": "pending",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "markets-us-entry-commercial-proof-sequence",
+      "cluster": "markets",
+      "articleType": "answer",
+      "targetQuery": "us market entry strategy",
+      "angle": "US market entry is a reference customer problem rather than an entity formation problem, and most foreign vendors sequence it backwards.",
+      "suggestedSlug": "us-entry-commercial-proof-sequence",
+      "h2Questions": [
+        "What should a foreign B2B company do first for US market entry?",
+        "Do you need a US entity before signing US customers?",
+        "How many US reference customers make a market entry real?",
+        "What does a realistic US market entry budget look like?"
+      ],
+      "factIds": [
+        "lexxpluss-us-entry"
+      ],
+      "sourceType": "autocomplete",
+      "status": "pending",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "markets-us-entry-consulting-bootcamp-verdict",
+      "cluster": "markets",
+      "articleType": "comparison",
+      "targetQuery": "us market entry consulting",
+      "angle": "Most US entry retainers sell introductions, and introductions without a qualification standard are the most expensive lead source you will ever buy.",
+      "suggestedSlug": "us-entry-consulting-bootcamp-verdict",
+      "h2Questions": [
+        "Is a US market entry consultant worth the retainer?",
+        "What should a US market entry bootcamp deliver?",
+        "How do you measure ROI on a US market entry program?",
+        "Which deliverables prove a US entry partner did real work?"
+      ],
+      "factIds": [
+        "lexxpluss-us-entry",
+        "gap-partnership-negotiation"
+      ],
+      "sourceType": "autocomplete",
+      "status": "pending",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "markets-japan-entry-pilot-milestone-budget",
+      "cluster": "markets",
+      "articleType": "standard",
+      "targetQuery": "japan market entry support",
+      "angle": "Japan entry budgets should be milestone gated pilots with named channel owners, not multi year localisation programs sold on patience.",
+      "suggestedSlug": "japan-entry-pilot-milestone-budget",
+      "h2Questions": [
+        "How long does Japan market entry really take for a B2B vendor?",
+        "What should a Japan market entry budget include?",
+        "Do you need a Japanese distributor or a direct subsidiary?",
+        "Which milestones prove Japan entry is working?"
+      ],
+      "factIds": [
+        "nippon-oil-eneos"
+      ],
+      "sourceType": "brave-news",
+      "status": "pending",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "markets-industrial-robotics-demand-signals",
+      "cluster": "markets",
+      "articleType": "answer",
+      "targetQuery": "industrial robotics market size",
+      "angle": "Market size reports measure installed base and vendor ambition, not the buying capacity of the accounts you can actually reach.",
+      "suggestedSlug": "industrial-robotics-demand-signals",
+      "h2Questions": [
+        "How big is the industrial robotics market really?",
+        "Why do robotics market forecasts disagree so much?",
+        "Which demand signals matter more than market size?",
+        "Which regions actually drive industrial robotics growth?"
+      ],
+      "factIds": [
+        "hilti-se-asia"
+      ],
+      "sourceType": "brave-news",
+      "status": "pending",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "markets-frontier-market-partner-diligence",
+      "cluster": "markets",
+      "articleType": "standard",
+      "targetQuery": "emerging markets distributor due diligence",
+      "angle": "A distributor who promises the whole region in month one is a logistics partner at best and a brand hostage at worst.",
+      "suggestedSlug": "frontier-market-partner-diligence",
+      "h2Questions": [
+        "How do you vet a distributor in an emerging market?",
+        "Which red flags appear in frontier market partner deals?",
+        "Should exclusivity come before revenue proof?",
+        "How do you structure a pilot with a regional distributor?"
+      ],
+      "factIds": [
+        "mena-frontier-deals",
+        "petrofac-cis"
+      ],
+      "sourceType": "social-archive",
+      "status": "pending",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "systems-crm-adoption-incentive-design",
+      "cluster": "systems",
+      "articleType": "answer",
+      "targetQuery": "why crm adoption fails",
+      "angle": "Reps do not avoid the CRM because it is hard, they avoid it because the data serves management and costs them negotiating leverage.",
+      "suggestedSlug": "crm-adoption-incentive-design",
+      "h2Questions": [
+        "Why do sales reps refuse to update the CRM?",
+        "What makes CRM adoption stick after training ends?",
+        "Should CRM data quality be a rep KPI?",
+        "How do you simplify CRM fields without losing forecast control?"
+      ],
+      "factIds": [
+        "diy-retailer-turnaround"
+      ],
+      "sourceType": "autocomplete",
+      "status": "pending",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "systems-ai-sales-automation-failure-modes",
+      "cluster": "systems",
+      "articleType": "standard",
+      "targetQuery": "ai sales automation tools",
+      "angle": "AI sales tools fail at the handoff rather than the prompt, because nobody assigned decision rights to the agent output.",
+      "suggestedSlug": "ai-sales-automation-failure-modes",
+      "h2Questions": [
+        "Why do AI sales automation tools underperform after the pilot?",
+        "Which sales tasks should never be automated?",
+        "How do you audit an AI sales agent decisions?",
+        "What data does AI sales automation actually need?"
+      ],
+      "factIds": [
+        "b2b-payments-infra-gtm"
+      ],
+      "sourceType": "brave-news",
+      "status": "pending",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "systems-outsourced-sdr-inhouse-verdict",
+      "cluster": "systems",
+      "articleType": "comparison",
+      "targetQuery": "outsourced sdr team vs in house",
+      "angle": "Outsourced SDR teams buy you meetings you cannot qualify while in house teams buy you a six month learning curve, so decide on deal complexity instead of cost per meeting.",
+      "suggestedSlug": "outsourced-sdr-inhouse-verdict",
+      "h2Questions": [
+        "Is an outsourced SDR agency cheaper than hiring in house?",
+        "When does outsourced pipeline generation break down?",
+        "Which handoff makes outsourced SDRs work?",
+        "Should a founder led company outsource prospecting first?"
+      ],
+      "factIds": [
+        "career-totals"
+      ],
+      "sourceType": "reddit",
+      "status": "pending",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "systems-channel-enablement-partner-readiness",
+      "cluster": "systems",
+      "articleType": "standard",
+      "targetQuery": "b2b channel sales enablement",
+      "angle": "Channel enablement is not a portal and a deck, it is whether the partner rep can sell without you in the room.",
+      "suggestedSlug": "channel-enablement-partner-readiness",
+      "h2Questions": [
+        "What does effective channel enablement actually include?",
+        "How do you certify partner reps to sell without you?",
+        "Which enablement assets do distributors actually use?",
+        "How do you measure partner sales readiness?"
+      ],
+      "factIds": [
+        "hilti-se-asia",
+        "workshops-enablement"
+      ],
+      "sourceType": "gsc",
+      "status": "pending",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "systems-commission-plan-margin-discipline",
+      "cluster": "systems",
+      "articleType": "answer",
+      "targetQuery": "sales commission plan design",
+      "angle": "Commission plans that reward bookings without margin or payment terms teach the team to buy revenue you cannot keep.",
+      "suggestedSlug": "commission-plan-margin-discipline",
+      "h2Questions": [
+        "What is the right commission structure for a B2B sales team?",
+        "Should commissions be paid on bookings or collected revenue?",
+        "How do you add margin to a sales commission plan?",
+        "When should you change a commission plan mid year?"
+      ],
+      "factIds": [
+        "diy-retailer-turnaround"
+      ],
+      "sourceType": "autocomplete",
+      "status": "pending",
+      "createdAt": "2026-12-09"
     }
   ]
 }

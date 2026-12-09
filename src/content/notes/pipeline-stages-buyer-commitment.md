@@ -43,7 +43,7 @@ Look at that left column for a second. Each stage can be completed by a single s
 
 Buyer motion runs on risk release. [Salesforce's funnel guidance](https://www.salesforce.com/marketing/b2b-automation/b2b-marketing-guide/b2b-marketing-funnel/) grounds B2B buying in risk mitigation rather than emotional impulse, which is a polite way of saying the buyer moves when staying put becomes more dangerous than changing. Your proposal sitting in their inbox does not move that calculation. A funded budget line does.
 
-This is the mechanism behind [a pipeline that looks full and closes nothing](/notes/b2b-pipeline-theatre-diagnosis/). The stages advance because the seller kept working. The buyer committed to nothing, so nothing converts.
+This is the mechanism behind [a pipeline that looks full and closes nothing](/notes/b2b-pipeline-theatre-diagnosis/). The stages advance because the seller kept working. The buyer committed to nothing, so [expansion revenue hidden in plain sight](/notes/saas-pipeline-expansion-signals/) never gets unlocked.
 
 ## Which stage definitions create honest forecasts?
 

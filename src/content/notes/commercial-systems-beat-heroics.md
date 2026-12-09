@@ -24,7 +24,7 @@ faqs:
 
 Across nine years running interim sales leadership at Powering, plus commercial roles on Shell's $20B LNG project and Hilti's six-country Southeast Asian energy business, one pattern repeated with geological consistency. A company decides it has a talent problem, hires sharp people, and watches revenue stay flat.
 
-The new hires are rarely incompetent. The commercial machine surrounding them, including the [sales and marketing alignment ownership](/notes/sales-marketing-alignment-ownership/) problem, simply converts capable operators into cautious bureaucrats at scale.
+The new hires are rarely incompetent. The commercial machine surrounding them, including the [sales and marketing alignment ownership](/notes/sales-marketing-alignment-ownership/) problem, simply converts capable operators into cautious bureaucrats at scale. The same distortion runs through [enablement content that answers the wrong question](/notes/enablement-content-buyer-risk/).
 
 Saying incentives beat intentions sounds cynical until you operate inside real org charts. In practice, it is the most humane and actionable lens available across our [systems and automation notes](/notes/systems/).
 
