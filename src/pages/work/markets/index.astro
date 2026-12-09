@@ -2,19 +2,28 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ClosingCta from '../../../components/ClosingCta.astro';
 import ProofStrip from '../../../components/ProofStrip.astro';
-import { SITE, UI, buildBreadcrumbSchema } from '../../../config/site';
+import { SITE, UI, buildBreadcrumbSchema, buildServiceSchema } from '../../../config/site';
 
 const breadcrumbSchema = buildBreadcrumbSchema([
   { name: 'Home', href: '/' },
   { name: 'Services', href: '/work/' },
   { name: 'Market Entry Engagement', href: '/work/markets/' },
 ]);
+
+const serviceSchema = buildServiceSchema({
+  name: 'B2B International Market Entry Advisory',
+  serviceType: 'Zero-to-One International Market Entry and Go-to-Market Execution',
+  description:
+    'Scoped B2B market entry advisory for companies expanding into the US, Japan, Southeast Asia, or Europe: validated entry thesis, partner shortlist, local pricing logic, and a 90-day first-revenue plan.',
+  href: '/work/markets/',
+  areaServed: ['United States', 'Japan', 'Southeast Asia', 'Europe', 'United Arab Emirates'],
+});
 ---
 <BaseLayout
   title="B2B Market Entry Advisory: USA, Japan, and SE Asia Launches"
   description="Open a new B2B geography without business tourism: validated entry thesis, partner shortlist, local pricing logic, and a 90-day first-revenue plan."
   ogImage="/og/work/markets.png"
-  schemas={[breadcrumbSchema]}
+  schemas={[breadcrumbSchema, serviceSchema]}
 >
   <section class="sec">
     <div class="wrap narrow">
@@ -28,7 +37,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       <div class="kicker">02 / Market entry</div>
       <h1 class="page-h1">A new country is not a new market until revenue proves it.</h1>
       <p class="sec-sub">
-        I have opened the US, Japan, Southeast Asia, and CIS from zero across motor oil, robotics, engineering contracts, and industrial supply. The failures were more instructive than the wins, and they are what you are buying.
+        This is a fixed-scope B2B market entry engagement for industrial, SaaS, and robotics companies expanding into the US, Japan, Southeast Asia, or Europe. Built from zero-to-one launches across ~20 countries, it gives you a validated entry thesis, partner shortlist, local pricing logic, and a 90-day first-revenue sequence before you burn capital on local overhead.
       </p>
 
       <div class="price-box">
@@ -49,6 +58,18 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         heading="Relevant proof: zero-to-one market entries"
         factIds={['lexxpluss-us-entry', 'nippon-oil-brazil', 'hilti-se-asia', 'mena-frontier-deals']}
       />
+
+      <h2 class="sub-h2">Who this is for</h2>
+      <p class="sub-p">
+        Founders and commercial leaders with a proven home-market B2B product preparing to enter the US, Japan, or Southeast Asia (or already six months in with trade-show activity and zero repeatable local deals).
+      </p>
+
+      <h2 class="sub-h2">How it runs</h2>
+      <ol class="run-steps">
+        <li><b>Weeks 1 to 2 (Market &amp; buyer reality check):</b> Test your positioning, category proof, and local price anchors against actual target buyers and channel economics.</li>
+        <li><b>Weeks 3 to 4 (Channel &amp; partner architecture):</b> Decide direct vs. distributor vs. hybrid entry, build the vetted partner shortlist, and draft local partner terms.</li>
+        <li><b>Weeks 5 to 6 (First-revenue sequence &amp; pre-mortem):</b> Lock the 90-day sequence to the first paid local customer and document the three failure modes to block upfront.</li>
+      </ol>
 
       <p class="sub-p" style="margin-top:28px">
         <a href="/work/" style="color:var(--blue);font-weight:600">← All services</a>

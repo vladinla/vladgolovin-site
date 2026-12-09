@@ -47,6 +47,30 @@ export function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
   };
 }
 
+export interface ServiceSchemaInput {
+  name: string;
+  serviceType: string;
+  description: string;
+  href: string;
+  areaServed?: string[];
+}
+
+export function buildServiceSchema(input: ServiceSchemaInput) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${SITE.domain}${input.href}#service`,
+    name: input.name,
+    serviceType: input.serviceType,
+    description: input.description,
+    url: `${SITE.domain}${input.href}`,
+    provider: {
+      '@id': facts.entity.id,
+    },
+    ...(input.areaServed ? { areaServed: input.areaServed } : {}),
+  };
+}
+
 export const UI = {
   name: facts.entity.name,
   tagline: facts.entity.tagline,

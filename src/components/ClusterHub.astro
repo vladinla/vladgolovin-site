@@ -46,17 +46,19 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       <div class="kicker">Business notes · {info.kicker}</div>
       <h1 class="page-h1">{info.title}</h1>
       <p class="sec-sub">{info.description}</p>
-      <h2 class="sr-only">Published notes in {info.title}</h2>
-      <div class="notes-grid">
+      <h2 class="sub-h2">Published notes in {info.title}</h2>
+      <ul class="notes-grid">
         {notes.map((note) => (
-          <a class={`note note-${cluster}`} href={`/notes/${note.data.noteSlug}/`}>
-            <Icons name={clusterIcon[cluster]} />
-            <span class="tag">{info.label}</span>
-            <h3>{note.data.h1}</h3>
-            <p>{note.data.summary}</p>
-          </a>
+          <li>
+            <a class={`note note-${cluster}`} href={`/notes/${note.data.noteSlug}/`}>
+              <Icons name={clusterIcon[cluster]} />
+              <span class="tag">{info.label}</span>
+              <h3>{note.data.h1}</h3>
+              <p>{note.data.summary}</p>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
       <p class="sub-p" style="margin-top:28px">
         <a href="/notes/" style="color:var(--blue);font-weight:600">← All business notes</a>
         &nbsp;·&nbsp;

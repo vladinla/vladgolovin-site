@@ -71,7 +71,9 @@ h2{font-size:clamp(26px,3.4vw,38px);font-weight:700;line-height:1.14}
 .portrait-cap span{font-family:var(--fm);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 
 /* doors */
-.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;list-style:none;padding:0}
+.doors>li{display:flex}
+.doors>li>.door{width:100%}
 .door{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:12px;transition:.25s var(--ease)}
 .door:hover{transform:translateY(-4px);border-color:rgba(37,99,235,.35);box-shadow:0 18px 44px rgba(15,23,42,.09)}
 .door-revenue{border-top-color:#2563EB}
@@ -136,7 +138,9 @@ h2{font-size:clamp(26px,3.4vw,38px);font-weight:700;line-height:1.14}
 .testimonial-meta span{font-size:13.5px;color:var(--ink-3);line-height:1.35}
 
 /* notes list */
-.notes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:36px}
+.notes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:36px;list-style:none;padding:0}
+.notes-grid>li{display:flex}
+.notes-grid>li>.note{width:100%}
 .note{position:relative;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:var(--r);padding:24px;transition:.25s var(--ease);display:block}
 .note:hover{transform:translateY(-3px);border-color:rgba(37,99,235,.35);box-shadow:0 14px 30px rgba(15,23,42,.07)}
 .note-revenue{border-top-color:#2563EB}
@@ -209,6 +213,13 @@ h2{font-size:clamp(26px,3.4vw,38px);font-weight:700;line-height:1.14}
 .price-box li:before{content:'▸';position:absolute;left:0;color:var(--blue)}
 .sub-h2{font-size:22px;margin-top:40px}
 .sub-p{color:var(--ink-2);margin-top:10px}
+.sub-p a{color:var(--blue-ink);font-weight:600;text-decoration:underline;text-decoration-color:rgba(37,99,235,.35);text-underline-offset:3px}
+.sub-p a:hover{color:var(--blue);text-decoration-color:var(--blue)}
+.record-card a{color:var(--blue-ink);font-weight:600;text-decoration:underline;text-decoration-color:rgba(37,99,235,.35);text-underline-offset:3px}
+.record-card a:hover{color:var(--blue);text-decoration-color:var(--blue)}
+.run-steps{margin:14px 0 0;padding-left:22px;color:var(--ink-2);display:grid;gap:10px}
+.run-steps li{font-size:15.5px;line-height:1.58}
+.run-steps b{color:var(--ink)}
 
 /* closing cta */
 .closing{border-radius:22px;padding:52px 46px;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;margin:16px 0 76px}
@@ -281,6 +292,19 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(
 .contact-reassurance{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink-2)}
 .contact-reassurance b{color:var(--ink)}
 .contact-filter{font-size:13.2px;color:var(--ink-3)}
+
+/* author credential card on articles */
+.author-card{max-width:720px;margin:0 auto 24px;padding:0 24px}
+.author-card-inner{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;align-items:flex-start;gap:16px}
+.author-card-avatar{width:52px;height:52px;border-radius:12px;object-fit:cover;object-position:center 12%;flex:none;border:1px solid var(--line)}
+.author-card-body{min-width:0;flex:1}
+.author-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.author-card-eyebrow{font-family:var(--fm);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.author-card-links{display:inline-flex;align-items:center;gap:8px;font-family:var(--fm);font-size:11.5px;font-weight:600;color:var(--ink-3)}
+.author-card-links a{color:var(--blue-ink)}
+.author-card-links a:hover{color:var(--blue);text-decoration:underline}
+.author-card-bio{font-size:14.2px;line-height:1.58;color:var(--ink-2)}
+.author-card-bio b{color:var(--ink)}
 
 /* inline service bridge on articles */
 .service-bridge{max-width:720px;margin:0 auto 36px;padding:0 24px}

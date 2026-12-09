@@ -21,7 +21,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 ]);
 ---
 <BaseLayout
-  title="B2B Business Notes: Pipeline, Market Entry, and Sales Systems"
+  title="B2B Business Notes: Pipeline, Market Entry & Sales Systems"
   description="Field notes from 20+ years in B2B sales and GTM: pipeline diagnosis, US and global market entry, and commercial systems that run without heroics."
   ogImage="/og/notes.png"
   schemas={[breadcrumbSchema]}
@@ -36,30 +36,36 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       <p class="sec-sub" style="margin-top:10px">
         Three clusters, one method: find the constraint, explain the mechanism, and show what a sharp operator does differently on Monday.
       </p>
-      <h2 class="sr-only">Topic clusters</h2>
-      <div class="doors">
-        <a class="door door-revenue" href="/notes/revenue/">
-          <Icons name="chart" />
-          <span class="num">{UI.clusters.revenue.kicker}</span>
-          <h3>{UI.clusters.revenue.title}</h3>
-          <p>{UI.clusters.revenue.description}</p>
-          <span class="go">Open cluster →</span>
-        </a>
-        <a class="door door-markets" href="/notes/markets/">
-          <Icons name="pin" />
-          <span class="num">{UI.clusters.markets.kicker}</span>
-          <h3>{UI.clusters.markets.title}</h3>
-          <p>{UI.clusters.markets.description}</p>
-          <span class="go">Open cluster →</span>
-        </a>
-        <a class="door door-systems" href="/notes/systems/">
-          <Icons name="wrench" />
-          <span class="num">{UI.clusters.systems.kicker}</span>
-          <h3>{UI.clusters.systems.title}</h3>
-          <p>{UI.clusters.systems.description}</p>
-          <span class="go">Open cluster →</span>
-        </a>
-      </div>
+      <h2 class="sub-h2">Browse by topic cluster</h2>
+      <ul class="doors">
+        <li>
+          <a class="door door-revenue" href="/notes/revenue/">
+            <Icons name="chart" />
+            <span class="num">{UI.clusters.revenue.kicker}</span>
+            <h3>{UI.clusters.revenue.title}</h3>
+            <p>{UI.clusters.revenue.description}</p>
+            <span class="go">Open cluster →</span>
+          </a>
+        </li>
+        <li>
+          <a class="door door-markets" href="/notes/markets/">
+            <Icons name="pin" />
+            <span class="num">{UI.clusters.markets.kicker}</span>
+            <h3>{UI.clusters.markets.title}</h3>
+            <p>{UI.clusters.markets.description}</p>
+            <span class="go">Open cluster →</span>
+          </a>
+        </li>
+        <li>
+          <a class="door door-systems" href="/notes/systems/">
+            <Icons name="wrench" />
+            <span class="num">{UI.clusters.systems.kicker}</span>
+            <h3>{UI.clusters.systems.title}</h3>
+            <p>{UI.clusters.systems.description}</p>
+            <span class="go">Open cluster →</span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -67,16 +73,18 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     <div class="wrap">
       <div class="kicker">All notes</div>
       <h2>Published notes.</h2>
-      <div class="notes-grid">
+      <ul class="notes-grid">
         {notes.map((note) => (
-          <a class={`note note-${note.data.cluster}`} href={`/notes/${note.data.noteSlug}/`}>
-            <Icons name={clusterIcon[note.data.cluster]} />
-            <span class="tag">{UI.clusters[note.data.cluster].label}</span>
-            <h3>{note.data.h1}</h3>
-            <p>{note.data.summary}</p>
-          </a>
+          <li>
+            <a class={`note note-${note.data.cluster}`} href={`/notes/${note.data.noteSlug}/`}>
+              <Icons name={clusterIcon[note.data.cluster]} />
+              <span class="tag">{UI.clusters[note.data.cluster].label}</span>
+              <h3>{note.data.h1}</h3>
+              <p>{note.data.summary}</p>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 

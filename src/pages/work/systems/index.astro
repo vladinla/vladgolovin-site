@@ -2,19 +2,28 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ClosingCta from '../../../components/ClosingCta.astro';
 import ProofStrip from '../../../components/ProofStrip.astro';
-import { SITE, UI, buildBreadcrumbSchema } from '../../../config/site';
+import { SITE, UI, buildBreadcrumbSchema, buildServiceSchema } from '../../../config/site';
 
 const breadcrumbSchema = buildBreadcrumbSchema([
   { name: 'Home', href: '/' },
   { name: 'Services', href: '/work/' },
   { name: 'Commercial Systems Rebuild', href: '/work/systems/' },
 ]);
+
+const serviceSchema = buildServiceSchema({
+  name: 'B2B Commercial Systems Rebuild and Sales Workshops',
+  serviceType: 'B2B Sales Systems, CRM Architecture, Automation, and Negotiation Workshops',
+  description:
+    'Scoped commercial systems rebuild for B2B teams: CRM stages and marketing handoffs, deal-review rituals, enterprise negotiation and sales workshops, and workflow automation.',
+  href: '/work/systems/',
+  areaServed: ['United States', 'Europe', 'Japan', 'United Arab Emirates'],
+});
 ---
 <BaseLayout
   title="B2B Commercial Systems Rebuild: CRM, Process, and Automation"
   description="Rebuild broken B2B sales systems, CRM stages, deal-review rituals, and workflow automation so revenue stops depending on founder or rep heroics."
   ogImage="/og/work/systems.png"
-  schemas={[breadcrumbSchema]}
+  schemas={[breadcrumbSchema, serviceSchema]}
 >
   <section class="sec">
     <div class="wrap narrow">
@@ -28,7 +37,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       <div class="kicker">03 / Systems</div>
       <h1 class="page-h1">People are rational. Systems make them absurd.</h1>
       <p class="sec-sub">
-        When a team underperforms, the honest question is not "who is lazy." It is "what is this system paying them to protect." Nine years of interim sales leadership produced one conclusion: rebuild the machine, and most people problems dissolve on their own.
+        The Commercial Systems Rebuild is a scoped operational engagement for B2B teams whose revenue still depends on founder or top-rep heroics. We rebuild CRM stages, marketing-to-sales handoffs, buyer enablement, live negotiation workshops, and workflow automation so the machine runs predictably without constant rescue.
       </p>
 
       <div class="price-box">
@@ -49,6 +58,18 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         heading="Relevant proof: commercial systems and enablement"
         factIds={['powering-leadership', 'workshops-enablement', 'b2b-payments-infra-gtm']}
       />
+
+      <h2 class="sub-h2">Who this is for</h2>
+      <p class="sub-p">
+        B2B founders and commercial directors whose reps work hard inside a noisy CRM, where marketing and sales dispute lead quality, and where deal outcomes swing wildly depending on who runs the call.
+      </p>
+
+      <h2 class="sub-h2">How it runs</h2>
+      <ol class="run-steps">
+        <li><b>Phase 1 (Workflow &amp; CRM teardown):</b> Map every handoff from inbound/outbound lead to closed deal and strip out vanity fields nobody uses.</li>
+        <li><b>Phase 2 (System &amp; enablement build):</b> Install buyer-verified stage gates, weekly deal-review rituals, risk-focused sales collateral, and lightweight workflow automation.</li>
+        <li><b>Phase 3 (Live workshops &amp; handover):</b> Run hands-on negotiation and sales execution workshops against your live pipeline, then hand the operating cadence to your internal owner.</li>
+      </ol>
 
       <p class="sub-p" style="margin-top:28px">
         <a href="/work/" style="color:var(--blue);font-weight:600">← All services</a>

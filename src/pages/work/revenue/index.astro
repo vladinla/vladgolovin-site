@@ -2,19 +2,28 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ClosingCta from '../../../components/ClosingCta.astro';
 import ProofStrip from '../../../components/ProofStrip.astro';
-import { SITE, UI, buildBreadcrumbSchema } from '../../../config/site';
+import { SITE, UI, buildBreadcrumbSchema, buildServiceSchema } from '../../../config/site';
 
 const breadcrumbSchema = buildBreadcrumbSchema([
   { name: 'Home', href: '/' },
   { name: 'Services', href: '/work/' },
   { name: 'Revenue Engine Diagnostic', href: '/work/revenue/' },
 ]);
+
+const serviceSchema = buildServiceSchema({
+  name: 'B2B Revenue Engine Diagnostic',
+  serviceType: 'B2B Sales and Pipeline Diagnostic Advisory',
+  description:
+    'Two-week fixed-scope B2B pipeline diagnostic covering lost-deal autopsy, positioning and pricing check, constraint mapping, rebuilt stage exit criteria, and a 90-day execution plan.',
+  href: '/work/revenue/',
+  areaServed: ['United States', 'Europe', 'Japan', 'United Arab Emirates'],
+});
 ---
 <BaseLayout
   title="B2B Revenue Engine Diagnostic: Two-Week Pipeline Fix"
   description="Two-week fixed-scope B2B pipeline diagnostic: deal autopsy, constraint map, rebuilt stage exit criteria, and a 90-day execution plan for stalled sales."
   ogImage="/og/work/revenue.png"
-  schemas={[breadcrumbSchema]}
+  schemas={[breadcrumbSchema, serviceSchema]}
 >
   <section class="sec">
     <div class="wrap narrow">
@@ -28,7 +37,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       <div class="kicker">01 / Revenue engine</div>
       <h1 class="page-h1">The diagnostic: find the one thing actually blocking revenue.</h1>
       <p class="sec-sub">
-        A full pipeline with no closes is not a motivation problem. It is a design problem, and design problems have a specific location. Two weeks to find it, then we rebuild around it.
+        The Revenue Engine Diagnostic is a two-week, fixed-scope commercial audit for B2B companies ($1M to $20M) with full pipelines that fail to close. A stalled pipeline is a design problem with a specific location: we locate the constraint with evidence, then rebuild the deal process around it.
       </p>
 
       <div class="price-box">
@@ -54,6 +63,13 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       <p class="sub-p">
         B2B companies doing $1M to $20M where the commercial machinery exists but underperforms: founders who still close everything, sales leads without a system, and boards watching activity rise while revenue flatlines.
       </p>
+
+      <h2 class="sub-h2">How it runs</h2>
+      <ol class="run-steps">
+        <li><b>Days 1 to 4 (Evidence intake):</b> Audit your last 10 lost or stalled deals, live CRM stages, pricing proposals, and buyer call recordings.</li>
+        <li><b>Days 5 to 9 (Constraint isolation):</b> Separate real demand failure from positioning drift, qualification gaps, or negotiation giveaways.</li>
+        <li><b>Days 10 to 14 (Rebuild &amp; readout):</b> Deliver the written constraint map, new stage exit criteria, and 90-day execution plan in a live working session with leadership.</li>
+      </ol>
 
       <h2 class="sub-h2">What it is not</h2>
       <p class="sub-p">

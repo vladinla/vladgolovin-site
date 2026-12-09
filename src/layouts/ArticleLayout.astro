@@ -2,6 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import {
+  FACTS,
   SITE,
   UI,
   PERSON_SCHEMA,
@@ -57,6 +58,11 @@ const serviceBridgeCopy: Record<ClusterKey, string> = {
     'Planning a new geography? Build the entry thesis, partner shortlist, and local pricing logic before committing budget.',
   systems:
     'When good reps stall inside broken handoffs, the fix is the system and deal-review cadence, not another offsite.',
+};
+const authorProofByCluster: Record<ClusterKey, string> = {
+  revenue: `${FACTS.verifiedFacts['gap-partnership-negotiation'].organization} enterprise negotiation consultant and ${FACTS.verifiedFacts['shell-lng'].organization} ${FACTS.metrics.lngProjectValue} LNG commercial manager.`,
+  markets: `Built US market entry from zero for ${FACTS.verifiedFacts['lexxpluss-us-entry'].organization} (industrial robotics) and launched ENEOS in the US and Brazil for ${FACTS.verifiedFacts['nippon-oil-eneos'].organization}.`,
+  systems: `${FACTS.metrics.poweringYears} years as Director of Sales and Marketing Effectiveness at ${FACTS.verifiedFacts['powering-leadership'].organization}, leading commercial turnarounds, CRM rebuilds, and live team workshops.`,
 };
 const articleUrl = `${SITE.domain}/notes/${noteSlug}/`;
 const ogImage = `/og/notes/${noteSlug}.png`;
@@ -160,6 +166,32 @@ if (faqs.length >= 3) {
       </div>
     )}
   </article>
+
+  <aside class="author-card" aria-label={`About ${SITE.name}`}>
+    <div class="author-card-inner">
+      <img
+        class="author-card-avatar"
+        src="/assets/vlad-golovin.jpg"
+        alt={SITE.name}
+        width="56"
+        height="56"
+        loading="lazy"
+      />
+      <div class="author-card-body">
+        <div class="author-card-head">
+          <span class="author-card-eyebrow">ABOUT THE AUTHOR</span>
+          <div class="author-card-links">
+            <a href="/about/">Full track record</a>
+            <span aria-hidden="true">·</span>
+            <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <p class="author-card-bio">
+          <b>{SITE.name}</b> is a B2B commercial operator with {FACTS.metrics.yearsExperience} years across {FACTS.metrics.countriesOperated} countries and {FACTS.metrics.closedDeals} in closed deals. {authorProofByCluster[cluster]}
+        </p>
+      </div>
+    </div>
+  </aside>
 
   <section class={`service-bridge service-bridge-${cluster}`} aria-label={`Related service: ${clusterInfo.serviceLabel}`}>
     <div class="service-bridge-inner">

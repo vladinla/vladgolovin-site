@@ -33,7 +33,7 @@ const clusterIcon = {
 } as const;
 ---
 <BaseLayout
-  title="Vlad Golovin: B2B Commercial Operator for Revenue and Markets"
+  title="Vlad Golovin: B2B Commercial Operator (Revenue & Markets)"
   description="Vlad Golovin fixes stalled B2B pipelines, opens new geographies, and rebuilds sales systems. 20+ years and $10M+ closed across USA, Japan, and Europe."
   ogImage="/og/home.png"
   schemas={[websiteSchema]}
@@ -84,29 +84,35 @@ const clusterIcon = {
       <div class="kicker">Pick your door</div>
       <h2>What brings you here?</h2>
       <p class="sec-sub">Most leaders already know which one hurts. Three minutes here saves three months of guessing.</p>
-      <div class="doors">
-        <a class="door door-revenue" href="/work/revenue/">
-          <Icons name="gauge" />
-          <span class="num">01 / Stuck revenue</span>
-          <h3>Your pipeline is busy. Your bank account disagrees.</h3>
-          <p>Lots of activity, little movement. Positioning, offer clarity, pipeline diagnosis, and high-stakes deal negotiation around the real constraint.</p>
-          <span class="go">See how →</span>
-        </a>
-        <a class="door door-markets" href="/work/markets/">
-          <Icons name="globe" />
-          <span class="num">02 / New markets</span>
-          <h3>You entered a new geography. Geography is not a strategy.</h3>
-          <p>Market entry without a local theory of winning is tourism. Local positioning, distribution, partner marketing, pricing, and first revenue, in order.</p>
-          <span class="go">See how →</span>
-        </a>
-        <a class="door door-systems" href="/work/systems/">
-          <Icons name="gear" />
-          <span class="num">03 / Systems</span>
-          <h3>The team works hard. The system wastes the effort.</h3>
-          <p>Sales-marketing alignment, CRM, buyer enablement, automation, and live workshops. Fix the machine instead of motivating operators inside a broken one.</p>
-          <span class="go">See how →</span>
-        </a>
-      </div>
+      <ul class="doors">
+        <li>
+          <a class="door door-revenue" href="/work/revenue/">
+            <Icons name="gauge" />
+            <span class="num">01 / Stuck revenue</span>
+            <h3>Your pipeline is busy. Your bank account disagrees.</h3>
+            <p>Lots of activity, little movement. Positioning, offer clarity, pipeline diagnosis, and high-stakes deal negotiation around the real constraint.</p>
+            <span class="go">See how →</span>
+          </a>
+        </li>
+        <li>
+          <a class="door door-markets" href="/work/markets/">
+            <Icons name="globe" />
+            <span class="num">02 / New markets</span>
+            <h3>You entered a new geography. Geography is not a strategy.</h3>
+            <p>Market entry without a local theory of winning is tourism. Local positioning, distribution, partner marketing, pricing, and first revenue, in order.</p>
+            <span class="go">See how →</span>
+          </a>
+        </li>
+        <li>
+          <a class="door door-systems" href="/work/systems/">
+            <Icons name="gear" />
+            <span class="num">03 / Systems</span>
+            <h3>The team works hard. The system wastes the effort.</h3>
+            <p>Sales-marketing alignment, CRM, buyer enablement, automation, and live workshops. Fix the machine instead of motivating operators inside a broken one.</p>
+            <span class="go">See how →</span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -180,22 +186,26 @@ const clusterIcon = {
       <div class="kicker">Business notes</div>
       <h2>Latest business notes.</h2>
       <p class="sec-sub">Real deal mechanics, failure patterns, and the occasional quiet warning. Updated regularly.</p>
-      <div class="notes-grid">
+      <ul class="notes-grid">
         {notes.map((note) => (
-          <a class={`note note-${note.data.cluster}`} href={`/notes/${note.data.noteSlug}/`}>
-            <Icons name={clusterIcon[note.data.cluster]} />
-            <span class="tag">{UI.clusters[note.data.cluster].label}</span>
-            <h3>{note.data.h1}</h3>
-            <p>{note.data.summary}</p>
-          </a>
+          <li>
+            <a class={`note note-${note.data.cluster}`} href={`/notes/${note.data.noteSlug}/`}>
+              <Icons name={clusterIcon[note.data.cluster]} />
+              <span class="tag">{UI.clusters[note.data.cluster].label}</span>
+              <h3>{note.data.h1}</h3>
+              <p>{note.data.summary}</p>
+            </a>
+          </li>
         ))}
-        <a class="note note-all" href="/notes/">
-          <Icons name="book" />
-          <span class="tag">Business notes</span>
-          <h3>Browse all business notes →</h3>
-          <p>Three clusters: revenue engines, market entry, and systems that run without you.</p>
-        </a>
-      </div>
+        <li>
+          <a class="note note-all" href="/notes/">
+            <Icons name="book" />
+            <span class="tag">Business notes</span>
+            <h3>Browse all business notes →</h3>
+            <p>Three clusters: revenue engines, market entry, and systems that run without you.</p>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
