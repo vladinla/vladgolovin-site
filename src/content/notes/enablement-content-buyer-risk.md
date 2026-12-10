@@ -106,4 +106,4 @@ Take the next feature slide you were about to ship. Add three lines underneath i
 
 Then delete two feature slides to make room, because the page has to survive a room where nobody is reading carefully.
 
-Nobody ever lost a deal because the deck had too few feature slides. Plenty have lost one because nobody in the room could answer the CFO's question out loud.
+Nobody ever lost a deal because the deck had too few feature slides. Plenty have lost one because nobody in the room could answer the CFO's question out loud, a failure that [sales automation process debt](/notes/sales-automation-process-debt/) leaves in place.

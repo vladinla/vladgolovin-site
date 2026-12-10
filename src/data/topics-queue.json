@@ -312,8 +312,9 @@
         "b2b-payments-infra-gtm"
       ],
       "sourceType": "social-archive",
-      "status": "pending",
-      "createdAt": "2026-12-06"
+      "status": "published",
+      "createdAt": "2026-12-06",
+      "publishedAt": "2026-12-10T08:06:31.664Z"
     },
     {
       "id": "revenue-pipeline-inspection-cadence",
