@@ -29,7 +29,7 @@ That question is the whole job. Everything downstream, including the approval ma
 
 The price list is a segmentation document with the reasoning deleted. It tells you what each customer type pays. It says nothing about why, which is why the first difficult prospect can rewrite it in a single afternoon.
 
-Strip it down and pricing has three inputs: who you serve, what they actually buy, and what it costs you to deliver. Price is the output of those three. Companies that treat price as an input spend years arguing about a number that was never theirs to choose.
+Strip it down and pricing has three inputs: who you serve, what they actually buy, and what it costs you to deliver. Price is the output of those three, which is why the [pricing metric versus packaging](/notes/saas-pricing-packaging-verdict/) distinction matters. Companies that treat price as an input spend years arguing about a number that was never theirs to choose.
 
 <figure>
 <svg viewBox="0 0 680 180" role="img" aria-labelledby="pricingSegTitle"

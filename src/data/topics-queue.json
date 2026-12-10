@@ -102,8 +102,9 @@
         "gap-partnership-negotiation"
       ],
       "sourceType": "social-archive",
-      "status": "pending",
-      "createdAt": "2026-12-06"
+      "status": "published",
+      "createdAt": "2026-12-06",
+      "publishedAt": "2026-12-10T07:06:36.745Z"
     },
     {
       "id": "markets-american-entry-partner-selection",
@@ -206,8 +207,9 @@
         "hilti-se-asia"
       ],
       "sourceType": "autocomplete",
-      "status": "pending",
-      "createdAt": "2026-12-06"
+      "status": "published",
+      "createdAt": "2026-12-06",
+      "publishedAt": "2026-12-10T07:08:41.001Z"
     },
     {
       "id": "systems-crm-failure-deal-control",
