@@ -54,7 +54,7 @@ export function getPipelineConfig() {
     providers,
     primary: providers[0],
     copyTemperature: Number(process.env.COPY_TEMPERATURE || 1.0),
-    timeoutMs: Number(process.env.LLM_TIMEOUT_MS || 90000),
+    timeoutMs: Number(process.env.LLM_TIMEOUT_MS || 180000),
     maxRepairAttempts: Number(process.env.MAX_REPAIR_ATTEMPTS || 3),
     autoGitPush: String(process.env.AUTO_GIT_PUSH || 'false').toLowerCase() === 'true',
   };

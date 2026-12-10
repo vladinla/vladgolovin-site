@@ -8,7 +8,7 @@ async function callOpenAICompatible({
   user,
   temperature = 0.5,
   maxTokens = 16000,
-  timeoutMs = 90000,
+  timeoutMs = 180000,
   json = false,
 }) {
   if (!provider.apiKey) {
@@ -71,9 +71,12 @@ async function callOpenAICompatible({
       if (err.name === 'AbortError') {
         throw new Error(`[${provider.name}/${provider.model}] Timed out after ${timeoutMs}ms.`);
       }
-      const isTransientNet = /fetch failed|ECONNRESET|ETIMEDOUT|socket/i.test(err.message);
-      if (isTransientNet && attempt < 2) {
-        await new Promise((r) => setTimeout(r, 2500));
+      const isTransient =
+        /fetch failed|ECONNRESET|ETIMEDOUT|socket|HTTP 502|HTTP 503|HTTP 504|model_unavailable|overloaded/i.test(
+          err.message
+        );
+      if (isTransient && attempt < 2) {
+        await new Promise((r) => setTimeout(r, 3000));
         continue;
       }
       throw err;
@@ -108,9 +111,16 @@ async function callWithFallback({ system, user, temperature, maxTokens, json = f
         json,
       });
     } catch (err) {
-      trippedProviders.add(provider.name);
+      const isHardFailure = /HTTP 401|HTTP 402|HTTP 403|HTTP 404|insufficient|balance|credit|quota/i.test(
+        err.message
+      );
+      if (isHardFailure) {
+        trippedProviders.add(provider.name);
+        console.warn(`[llm] ${provider.name} hit hard failure (${err.message}). Tripping circuit breaker and trying next provider...`);
+      } else {
+        console.warn(`[llm] ${provider.name} failed transiently (${err.message}). Trying next provider...`);
+      }
       errors.push(err.message);
-      console.warn(`[llm] ${provider.name} failed (${err.message}). Tripping circuit breaker and trying next provider...`);
     }
   }
 
