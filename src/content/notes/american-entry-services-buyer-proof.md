@@ -87,7 +87,7 @@ Score six lines instead: budget owner access, paid discovery, buyer data handed 
 
 Local buying urgency exists when a person with budget gives up time, data, and a next step. That is the gate, and everything before it is preparation for the gate.
 
-The sequence is boring and repeatable: confirm the problem in the buyer's own words, get budget access, sell a paid discovery, agree pilot terms, sign the next step. Skip one and you rebuild it later at a higher price.
+The sequence is boring and repeatable: confirm the problem in the buyer's own words, get budget access, sell a paid discovery, agree pilot terms, sign the next step. Skip one and you rebuild it later at a higher price, which is the core rule of [the 90-day market entry strategy framework](/notes/market-entry-strategy-framework/).
 
 Office leases, local hires, and partner logos should follow that evidence, never replace it. Fixed costs arrive fast and they arrive whether or not anyone buys, which makes [scoping a US entry buyer proof sprint](/work/markets/) the cheaper way to learn the truth.
 

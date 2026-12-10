@@ -70,7 +70,7 @@ Nobody ever asks the blunt qualifying question: **if this project died tomorrow 
 Pull the last ten lost or stalled deals from your CRM and run a forensic autopsy. Do not read the rep's optimistic notes; look at emails, meeting gaps, and unanswered stakeholder questions.
 
 1. **Map the silent evasion.** Write down what the buyer avoided saying out loud. Across industrial hardware, SaaS, and engineering contracts, three evasions explain almost every stall: no single decision owner, protected budget, or a real problem with zero urgency.
-2. **Audit stage exit criteria.** Check whether every stage transition required a verifiable buyer action (shared technical specs, signed mutual plan, executive sponsor call) or merely a seller action (sent deck, ran demo).
+2. **Audit stage exit criteria.** Check whether every stage uses [stage transitions built on verified buyer commitment](/notes/pipeline-stages-buyer-commitment/) (shared technical specs, signed mutual plan, executive sponsor call) or merely a seller action (sent deck, ran demo).
 3. **Purge zombie opportunities.** Any deal with no verifiable buyer-initiated step in 30 days gets moved out of the active forecast immediately.
 
 ## What actually fixes pipeline theatre?

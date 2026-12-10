@@ -67,7 +67,7 @@ This is also why a [CRM as the referee between two teams](/notes/crm-failure-dea
 
 One named person. Not a committee, not a RevOps dashboard, not a bi-weekly steering call where everyone nods and nobody decides.
 
-The owner needs three authorities in the same hand: the forecast call, the discount floor, and the definition of a qualified opportunity. Split those across two people and the dispute comes back within a quarter, usually wearing a new process name.
+The owner needs three authorities in the same hand: the forecast call, the discount floor, and the definition of a qualified opportunity. Split those across two people and the dispute comes back within a quarter, especially when [moving from founder-led deals to a VP Sales](/notes/founder-led-sales-vp-transition/).
 
 Enterprise partnership negotiations make the shift visible. The conversation stalls for weeks until both sides realize they are optimizing different scoreboards. Once that lands, persuasion stops and arithmetic starts. The same thing happens internally, minus the hotel conference room and the bad coffee.
 
@@ -106,7 +106,7 @@ Sales stops treating lead quality as weather. When the qualification gate is a w
 <figcaption>Alignment is a scoreboard decision. The meeting only reveals which scoreboard you already chose.</figcaption>
 </figure>
 
-The honest caveat: this concentrates political risk in one chair. When the number misses, there is no committee to absorb it and no shared target to hide behind. Some leaders will not accept that trade, which is the actual reason alignment programs get bought. A workshop is cheaper than a decision.
+The honest caveat: this concentrates political risk in one chair. When the number misses, there is no committee to absorb it and no shared target to hide behind. That discomfort is why leaders keep [buying GTM automation tools before fixing ownership](/notes/gtm-vs-sales-automation-myth/). A workshop or software license is cheaper than a decision.
 
 The broader pattern lives in the [commercial systems archive](/notes/systems/) if you want to see it applied outside the sales floor. If you would rather have the diagnosis run against your own numbers, the [systems diagnostic engagement](/work/systems/) is where that starts.
 

@@ -67,7 +67,7 @@ Notice what is absent: activity volume and stage hygiene. When a manager opens w
 
 The review is a control mechanism long before it is a forecast input, which is the argument behind [pipeline governance and revenue control](/notes/pipeline-management-revenue-governance/). The stage-3-everything problem is the same failure wearing a costume, and it already has a name: [stalled deals dressed up as pipeline](/notes/b2b-pipeline-theatre-diagnosis/).
 
-In negotiation and B2B sales execution workshops, I ask managers to show me the last deal they coached inside the system. Most show a dashboard instead.
+In negotiation workshops, I ask managers to show the last deal they coached inside CRM. Most show a dashboard instead, breaking [the founder-led sales to VP transition](/notes/founder-led-sales-vp-transition/) early.
 
 ## Which CRM fields actually predict revenue?
 
@@ -91,7 +91,7 @@ There is a cross-market wrinkle. Field definitions that survived headquarters re
 
 A CRM that never gets argued about is a CRM nobody uses. Friction in the review is a health signal. Silence is a decay signal, and it usually means the numbers have been quietly negotiated into something everyone can live with.
 
-Layering AI on optimistic CRM data makes it worse. The model learns the fiction faster and presents it with more confidence. Salesforce's state of sales material keeps circling the same gap between what leaders trust and [what the pipeline shows](/notes/ai-sales-pipeline-exposure/).
+Layering AI on optimistic CRM data fails because [sales automation cannot fix a broken GTM motion](/notes/gtm-vs-sales-automation-myth/). Models learn fiction faster. Salesforce's state of sales data highlights that gap between leadership trust and [what the pipeline shows](/notes/ai-sales-pipeline-exposure/).
 
 The commercial cost is not a data problem. It is decision latency. Leadership finds out in the last two weeks of the quarter what the rep knew in week three, and by then the only available move is a discount.
 

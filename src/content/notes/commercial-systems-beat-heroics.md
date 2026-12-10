@@ -90,6 +90,6 @@ Rebuilding the machine is unglamorous operational engineering. It survives conta
 
 ## The clean evidence you gain afterward
 
-Once you rebuild the machine and remove structural friction, any remaining underperformance becomes unmistakable within sixty days. You stop debating personalities in weekly reviews because every stage conversion rate sits in plain sight.
+Once you rebuild the machine and remove structural friction, any remaining underperformance becomes unmistakable within sixty days. You stop debating personalities in weekly reviews because every stage conversion rate sits in plain sight, which also de-risks [handing off founder-led sales to a VP](/notes/founder-led-sales-vp-transition/).
 
 Personnel decisions also stop feeling political or awkward because you are acting on clean operational evidence rather than guesswork. If your team works long hours inside a workflow that keeps leaking revenue, review the [scoped systems rebuild engagement](/work/systems/) to turn individual heroics into a repeatable machine.
