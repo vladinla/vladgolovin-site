@@ -86,7 +86,7 @@ Run that test before you write the job description, not after. It is cheaper tha
 
 Then sequence the handoff: rules first, then a runner, then a leader. The runner can be an existing rep, an interim operator, or you holding a script. [Scoping a commercial systems rebuild](/work/systems/) is the version of this for companies that need the plumbing fixed before anyone gets hired.
 
-If "I am not a process person" is the objection, note that [founders without a sales background build structured, repeatable processes all the time](https://www.salesforce.com/ca/crm/startup-crm/?bc=OTH). The work is unglamorous: stage definitions, exit criteria, and a system that records what happened. [The CRM that records instead of controls](/notes/crm-failure-deal-control/) is the practical version of that argument.
+If "I am not a process person" is the objection, note that [founders without a sales background build structured, repeatable processes all the time](https://www.salesforce.com/ca/crm/startup-crm/?bc=OTH). The work is unglamorous: stage definitions, exit criteria, and a system that records what happened; [crm adoption costs reps leverage](/notes/crm-adoption-incentive-design/). [The CRM that records instead of controls](/notes/crm-failure-deal-control/) is the practical version of that argument.
 
 Interim sales leadership work makes the same point from the other side. Pipeline rebuilds hold when the written rules exist before the new leader walks in, and fall apart when the leader is expected to invent them on the way to quota.
 

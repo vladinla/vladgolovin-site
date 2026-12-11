@@ -109,7 +109,7 @@ Before that, localization is theatre. It buys appearance of commitment without r
 
 The [regional market entry diagnostics](/notes/markets/) treat this as a sequencing problem, not a language problem. Localize the friction after the channel is mapped. Before, you are polishing a door that opens into a wall.
 
-The [channel diagnostic scope for Japan](/work/markets/) treats distributor confidence as the asset to be tested, not the collateral to be designed. That reshuffle is where the entry actually turns.
+The [channel diagnostic scope for Japan](/work/markets/) treats distributor confidence as the asset to be tested, not the collateral to be designed. That reshuffle is where the entry actually turns, and [entry proof comes before legal setup](/notes/us-entry-commercial-proof-sequence/).
 
 ### The dry verdict
 

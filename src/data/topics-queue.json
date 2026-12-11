@@ -333,8 +333,9 @@
         "gap-partnership-negotiation"
       ],
       "sourceType": "autocomplete",
-      "status": "pending",
-      "createdAt": "2026-12-09"
+      "status": "published",
+      "createdAt": "2026-12-09",
+      "publishedAt": "2026-12-11T07:05:05.978Z"
     },
     {
       "id": "revenue-seat-pricing-usage-pricing-verdict",
@@ -433,8 +434,9 @@
         "lexxpluss-us-entry"
       ],
       "sourceType": "autocomplete",
-      "status": "pending",
-      "createdAt": "2026-12-09"
+      "status": "published",
+      "createdAt": "2026-12-09",
+      "publishedAt": "2026-12-11T07:08:05.401Z"
     },
     {
       "id": "markets-us-entry-consulting-bootcamp-verdict",
@@ -535,8 +537,9 @@
         "diy-retailer-turnaround"
       ],
       "sourceType": "autocomplete",
-      "status": "pending",
-      "createdAt": "2026-12-09"
+      "status": "published",
+      "createdAt": "2026-12-09",
+      "publishedAt": "2026-12-11T07:09:48.429Z"
     },
     {
       "id": "systems-ai-sales-automation-failure-modes",

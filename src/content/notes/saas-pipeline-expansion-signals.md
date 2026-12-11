@@ -48,7 +48,7 @@ Building B2B sales, marketing, and GTM from scratch across several regions teach
 
 Stage visibility is the floor. Everything above it is judgment. A pipeline in the conventional sense tracks every opportunity through defined stages so leadership can see where deals actually sit, which is roughly what [Salesforce's pipeline definition](https://www.salesforce.com/sales/pipeline/b2b/?bc=OTH) lays out.
 
-The two tracks also repair a reporting habit. When expansion has its own line, the forecast separates revenue from customers who already trust you from revenue from people who have never heard of you. Those two numbers deserve different confidence levels and a different review cadence.
+The two tracks also repair a reporting habit. When expansion has its own line, the forecast separates revenue from customers who already trust you from revenue from people who have never heard of you. Those two numbers deserve different confidence levels and a [weekly sales pipeline review](/notes/pipeline-inspection-cadence/) built around buyer commitment, not forecast optimism.
 
 The case for reversing the order is set out in the [revenue notes on expansion before acquisition](/notes/revenue/). It holds up better under a live quota than most strategy documents do.
 
