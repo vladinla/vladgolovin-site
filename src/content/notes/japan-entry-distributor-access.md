@@ -31,7 +31,7 @@ Most entry support in Japan is sold as preparation. Slide decks on hierarchy, ne
 
 Access is scarce because somebody's career is on the table. A distributor buyer who adds your SKU is betting shelf space, working capital, and internal credibility on a foreign brand nobody has heard of. No consultant manufactures that bet from a desk in another time zone.
 
-Introductions are also the easiest thing to fake in this market. A consultant can name five distributors who will take a courtesy meeting and never place an order, and the invoice looks identical either way. The tell is whether the names arrive with categories attached.
+Introductions are also the easiest thing to fake in this market. A consultant can name five distributors who will take a courtesy meeting and never place an order, and the invoice looks identical either way. The tell is whether names arrive with categories attached, which is also [what to demand from entry retainers](/notes/us-entry-consulting-bootcamp-verdict/).
 
 | Signal | What Leadership Sees | What Is Actually Happening | Structural Fix |
 |---|---|---|---|

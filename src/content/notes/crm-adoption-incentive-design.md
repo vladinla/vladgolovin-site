@@ -73,7 +73,7 @@ As the primary lever, no. A completeness KPI buys compliant garbage entered the 
 
 What it measures is timestamps, not judgment. A record can be fully populated and still say nothing about whether the buyer has budget or a signature path.
 
-The alternative is [designing incentives so the honest update is the cheap one](/notes/commercial-systems-beat-heroics/). Tie the record to something the rep already wants: control of the deal, protection at handover, renewal visibility.
+The alternative is [designing incentives so the honest update is the cheap one](/notes/commercial-systems-beat-heroics/). Tie the record to something the rep already wants: control of the deal, protection at handover, and early warning on [ai sales handoff failure modes](/notes/ai-sales-automation-failure-modes/).
 
 Gates hold when they are tied to buyer actions, which is the logic behind a [pipeline review cadence built on buyer commitments](/notes/pipeline-inspection-cadence/).
 

@@ -32,8 +32,8 @@
     "lastmod": "2026-12-10"
   },
   "/notes/japan-entry-distributor-access/": {
-    "hash": "ddbe2baf93e284ad3770c274a7004c0da1432864db55caade065938719810b3f",
-    "lastmod": "2026-12-08"
+    "hash": "b2004c7e4da578c3a67fad29ea70f305ddad27f4d7ec67fe730f0aaa00d025c5",
+    "lastmod": "2026-12-12"
   },
   "/notes/sales-marketing-alignment-ownership/": {
     "hash": "ec8ee901992412386d40e839ef892d6f4c37592d9a7d23157ccd7a90fc0d7f6e",
@@ -84,15 +84,27 @@
     "lastmod": "2026-12-10"
   },
   "/notes/pipeline-inspection-cadence/": {
-    "hash": "4652a7e521e17f4441415d32f057a17edded1e50b455117e257b38b6dce49d1a",
-    "lastmod": "2026-12-11"
+    "hash": "dd941758dcc189ca6553565d1d57f388e564944a68d959f48d6519a192568a1f",
+    "lastmod": "2026-12-12"
   },
   "/notes/us-entry-commercial-proof-sequence/": {
     "hash": "1940db0a7ae2983fe826d38ea72714b20ca91926e2f47c3b63da81c0f91f2ea5",
     "lastmod": "2026-12-11"
   },
   "/notes/crm-adoption-incentive-design/": {
-    "hash": "45efa5b325fa67c7c41f00a3b3f6c9e8be22ea16887cf3fe3a51364f2cc00818",
-    "lastmod": "2026-12-11"
+    "hash": "8b1ea7256367d038602d5a5bc01d43381dc7b1006dbeea92fc8198dac229750c",
+    "lastmod": "2026-12-12"
+  },
+  "/notes/seat-pricing-usage-pricing-verdict/": {
+    "hash": "1f48a25fe2fa0b6bd21275fdc5b59a56ea2e5415266e723d176ea6821754ee0e",
+    "lastmod": "2026-12-12"
+  },
+  "/notes/us-entry-consulting-bootcamp-verdict/": {
+    "hash": "3f12a9e28119b12fad424bd720d51b2092c5fb847a56ddd0550c43b2442cea61",
+    "lastmod": "2026-12-12"
+  },
+  "/notes/ai-sales-automation-failure-modes/": {
+    "hash": "5cfe8d1173221f23b79a65cc1c6c72dd401f8f37292f7b2ec455d13c1d8202f7",
+    "lastmod": "2026-12-12"
   }
 }

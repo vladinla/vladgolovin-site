@@ -354,8 +354,9 @@
         "b2b-payments-infra-gtm"
       ],
       "sourceType": "autocomplete",
-      "status": "pending",
-      "createdAt": "2026-12-09"
+      "status": "published",
+      "createdAt": "2026-12-09",
+      "publishedAt": "2026-12-12T07:05:15.291Z"
     },
     {
       "id": "revenue-pipeline-template-commercial-architecture",
@@ -456,8 +457,9 @@
         "gap-partnership-negotiation"
       ],
       "sourceType": "autocomplete",
-      "status": "pending",
-      "createdAt": "2026-12-09"
+      "status": "published",
+      "createdAt": "2026-12-09",
+      "publishedAt": "2026-12-12T07:07:25.281Z"
     },
     {
       "id": "markets-japan-entry-pilot-milestone-budget",
@@ -558,8 +560,9 @@
         "b2b-payments-infra-gtm"
       ],
       "sourceType": "brave-news",
-      "status": "pending",
-      "createdAt": "2026-12-09"
+      "status": "published",
+      "createdAt": "2026-12-09",
+      "publishedAt": "2026-12-12T07:09:04.280Z"
     },
     {
       "id": "systems-outsourced-sdr-inhouse-verdict",
