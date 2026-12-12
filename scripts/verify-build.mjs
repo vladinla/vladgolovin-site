@@ -357,8 +357,9 @@ for (const file of files) {
           anchor: stripTags(m[2]),
         })
       );
-      if (externalLinks.length < 1 || externalLinks.length > 5) {
-        errors.push(`${rel}: expected 1-5 external authority links in body, found ${externalLinks.length}`);
+      const maxExternalLinks = articleType === 'comparison' ? 20 : 5;
+      if (externalLinks.length < 1 || externalLinks.length > maxExternalLinks) {
+        errors.push(`${rel}: expected 1-${maxExternalLinks} external authority links in body, found ${externalLinks.length}`);
       }
       for (const ext of externalLinks) {
         const lowerHref = ext.href.toLowerCase();

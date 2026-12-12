@@ -88,7 +88,7 @@ Then sequence the handoff: rules first, then a runner, then a leader. The runner
 
 If "I am not a process person" is the objection, note that [founders without a sales background build structured, repeatable processes all the time](https://www.salesforce.com/ca/crm/startup-crm/?bc=OTH). The work is unglamorous: stage definitions, exit criteria, and a system that records what happened; [crm adoption costs reps leverage](/notes/crm-adoption-incentive-design/). [The CRM that records instead of controls](/notes/crm-failure-deal-control/) is the practical version of that argument.
 
-Interim sales leadership work makes the same point from the other side. Pipeline rebuilds hold when the written rules exist before the new leader walks in, and fall apart when the leader is expected to invent them on the way to quota.
+Interim sales leadership work makes the same point from the other side. Pipeline rebuilds hold when the written rules exist before the new leader walks in, and fall apart when the leader is expected to invent them on the way to quota. The same execution gap explains why [independent commercial operators outperform big consulting firms](/notes/big-consulting-vs-commercial-operators/) on live revenue fixes.
 
 ## Compare the motion, not the org chart
 
