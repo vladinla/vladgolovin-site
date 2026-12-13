@@ -124,7 +124,7 @@ Cost per introduction always looks fantastic because the denominator is meaningl
 
 A documented buyer commitment is harder to fake. It has a date, a named person with budget authority, and a next step sitting inside the buyer's own calendar. Two per month at a real retainer price is a number you can defend in a board meeting.
 
-The second variable matters more. A commitment that converts to a paid pilot at a sane rate tells you the qualification was honest. A commitment that never converts tells you the partner qualified for enthusiasm rather than budget.
+The second variable matters more. A commitment that converts to a paid pilot at a sane rate tells you the qualification was honest, the same logic behind [japan entry as a gated pilot](/notes/japan-entry-pilot-milestone-budget/). A commitment that never converts tells you the partner qualified for enthusiasm rather than budget.
 
 For the operational version, the [US entry qualification sprint scope](/work/markets/) shows how the rubric, the reject log and the monthly commitment count fit into one engagement.
 

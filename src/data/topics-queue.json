@@ -375,8 +375,9 @@
         "workshops-enablement"
       ],
       "sourceType": "autocomplete",
-      "status": "pending",
-      "createdAt": "2026-12-09"
+      "status": "published",
+      "createdAt": "2026-12-09",
+      "publishedAt": "2026-12-13T07:04:31.001Z"
     },
     {
       "id": "revenue-pipeline-conversion-rate-diagnosis",
@@ -478,8 +479,9 @@
         "nippon-oil-eneos"
       ],
       "sourceType": "brave-news",
-      "status": "pending",
-      "createdAt": "2026-12-09"
+      "status": "published",
+      "createdAt": "2026-12-09",
+      "publishedAt": "2026-12-13T07:06:18.661Z"
     },
     {
       "id": "markets-industrial-robotics-demand-signals",
@@ -581,8 +583,9 @@
         "career-totals"
       ],
       "sourceType": "reddit",
-      "status": "pending",
-      "createdAt": "2026-12-09"
+      "status": "published",
+      "createdAt": "2026-12-09",
+      "publishedAt": "2026-12-13T07:09:25.993Z"
     },
     {
       "id": "systems-channel-enablement-partner-readiness",

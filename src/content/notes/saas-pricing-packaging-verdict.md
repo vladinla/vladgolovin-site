@@ -89,7 +89,7 @@ The same logic applies to [reading expansion signals inside existing accounts](/
 
 ## What the packaging fix looks like before the next renewal
 
-Segment by buying process, not by headcount. A compliance-driven buyer and a velocity-driven buyer are not the same sale, even when they work in the same building.
+Segment by buying process, not by headcount, because [borrowed b2b pipeline templates](/notes/pipeline-template-commercial-architecture/) encode someone else's buying signals. A compliance-driven buyer and a velocity-driven buyer are not the same sale, even when they work in the same building.
 
 Define the unit that grows and name it in the contract in plain language. Publish a three-rung ladder procurement can read, with non-price levers attached to each rung. None of that requires a new meter.
 

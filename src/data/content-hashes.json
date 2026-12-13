@@ -72,8 +72,8 @@
     "lastmod": "2026-12-10"
   },
   "/notes/saas-pricing-packaging-verdict/": {
-    "hash": "7dd04230af4c949d4ceed38d53efbd35e38c1464ba6acf615c3bcd2a4a5f4a4c",
-    "lastmod": "2026-12-10"
+    "hash": "3127acd85c353a609568fb4449446b2c391be0f8e1054a4c403c1da1b8eed3e9",
+    "lastmod": "2026-12-13"
   },
   "/notes/japan-entry-channel-loyalty/": {
     "hash": "e6a08a4f64ea005f4e217ef0bfbefca21acfddd1273c59a900fba943454a479a",
@@ -100,15 +100,27 @@
     "lastmod": "2026-12-12"
   },
   "/notes/us-entry-consulting-bootcamp-verdict/": {
-    "hash": "3f12a9e28119b12fad424bd720d51b2092c5fb847a56ddd0550c43b2442cea61",
-    "lastmod": "2026-12-12"
+    "hash": "87cdc7c8064f82407ee03baa6b3e44f835f4b5eb70f1a76cc328bab9a64d7faa",
+    "lastmod": "2026-12-13"
   },
   "/notes/ai-sales-automation-failure-modes/": {
-    "hash": "5cfe8d1173221f23b79a65cc1c6c72dd401f8f37292f7b2ec455d13c1d8202f7",
-    "lastmod": "2026-12-12"
+    "hash": "2d19b740aef416f2443b3a54fba4611e89d4868d8c5f84d0bdd95c546722923f",
+    "lastmod": "2026-12-13"
   },
   "/notes/big-consulting-vs-commercial-operators/": {
     "hash": "a3b770c5d0087577f755962886839a6d62e29b6a05a9ac51b27b060854d1468e",
     "lastmod": "2026-12-12"
+  },
+  "/notes/pipeline-template-commercial-architecture/": {
+    "hash": "1bd26b6999ca862f21770fa92ad8e442aa4ed39af5b66dedba80eaa14e364c3a",
+    "lastmod": "2026-12-13"
+  },
+  "/notes/japan-entry-pilot-milestone-budget/": {
+    "hash": "8ae532b3515fb9cb5e35eeea65741dbff1aec7f0247cdd5e4b9242be640e323d",
+    "lastmod": "2026-12-13"
+  },
+  "/notes/outsourced-sdr-inhouse-verdict/": {
+    "hash": "91c28785d834b0e45d4321bcd3590e7e406488d5597fbea97c077784ea3fc564",
+    "lastmod": "2026-12-13"
   }
 }

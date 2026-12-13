@@ -33,7 +33,7 @@ faqs:
 
 The pilot tested whether the agent could write a decent follow-up. It could. Production asks a different question: who sends it, who approves the discount buried inside it, and who gets called when the buyer replies with a term nobody expected.
 
-Once the output lands in a queue, three things are usually missing: an owner for the decision, an exception path when the output is wrong, and a gate that ties the output to a buyer commitment. The queue grows, reps rebuild the work by hand, and the tool gets blamed for being dumb.
+Once the output lands in a queue, three things are usually missing: an owner for the decision, an exception path when the output is wrong, and a gate that ties the output to a buyer commitment. The queue grows, reps rebuild the work by hand, and the tool gets blamed, a pattern [outsourced sdr versus in house learning](/notes/outsourced-sdr-inhouse-verdict/) describes in the SDR context.
 
 Vendors demo the output because the output is demoable. A polished email appears on screen in two seconds, the room nods, and nobody asks which human is legally allowed to send it. That question is boring, and it is the entire project.
 
