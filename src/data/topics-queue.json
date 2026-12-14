@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T07:05:55.111Z",
+  "updatedAt": "2026-12-14T17:44:58.227Z",
   "topics": [
     {
       "id": "revenue-pipeline-management-revenue-governance",
@@ -401,26 +401,6 @@
       "publishedAt": "2026-12-14T07:09:54.119Z"
     },
     {
-      "id": "revenue-revenue-forecast-commit-discipline",
-      "cluster": "revenue",
-      "articleType": "standard",
-      "targetQuery": "b2b revenue forecasting accuracy",
-      "angle": "Forecast accuracy is a governance output, and if reps grade their own deals the number is opinion with a spreadsheet.",
-      "suggestedSlug": "revenue-forecast-commit-discipline",
-      "h2Questions": [
-        "Why is our revenue forecast always wrong?",
-        "What is the difference between commit, best case and pipeline?",
-        "Who should own forecast accuracy in a B2B company?",
-        "How do you forecast deals that need multi stakeholder approval?"
-      ],
-      "factIds": [
-        "diy-retailer-turnaround"
-      ],
-      "sourceType": "brave-news",
-      "status": "pending",
-      "createdAt": "2026-12-09"
-    },
-    {
       "id": "markets-us-entry-commercial-proof-sequence",
       "cluster": "markets",
       "articleType": "answer",
@@ -504,27 +484,6 @@
       "status": "published",
       "createdAt": "2026-12-09",
       "publishedAt": "2026-12-14T07:13:30.059Z"
-    },
-    {
-      "id": "markets-frontier-market-partner-diligence",
-      "cluster": "markets",
-      "articleType": "standard",
-      "targetQuery": "emerging markets distributor due diligence",
-      "angle": "A distributor who promises the whole region in month one is a logistics partner at best and a brand hostage at worst.",
-      "suggestedSlug": "frontier-market-partner-diligence",
-      "h2Questions": [
-        "How do you vet a distributor in an emerging market?",
-        "Which red flags appear in frontier market partner deals?",
-        "Should exclusivity come before revenue proof?",
-        "How do you structure a pilot with a regional distributor?"
-      ],
-      "factIds": [
-        "mena-frontier-deals",
-        "petrofac-cis"
-      ],
-      "sourceType": "social-archive",
-      "status": "pending",
-      "createdAt": "2026-12-09"
     },
     {
       "id": "systems-crm-adoption-incentive-design",
@@ -612,6 +571,107 @@
       "publishedAt": "2026-12-14T07:15:59.694Z"
     },
     {
+      "id": "revenue-b2b-positioning-before-demand-spend",
+      "cluster": "revenue",
+      "articleType": "standard",
+      "targetQuery": "b2b positioning strategy",
+      "angle": "Scaling ad spend or outbound before fixing B2B positioning only accelerates buyer indifference.",
+      "suggestedSlug": "b2b-positioning-before-demand-spend",
+      "h2Questions": [
+        "Why does B2B positioning break before demand generation scales?",
+        "How can a CEO test whether buyers understand the positioning?",
+        "What positioning proof moves enterprise deals faster?"
+      ],
+      "factIds": [
+        "tokenized-real-estate-gtm",
+        "b2b-payments-infra-gtm"
+      ],
+      "sourceType": "editorial-mix",
+      "status": "pending",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "markets-international-b2b-messaging-localization-trap",
+      "cluster": "markets",
+      "articleType": "standard",
+      "targetQuery": "international b2b marketing strategy",
+      "angle": "Translating home-market copy fails abroad because local buyers anchor on different risk proofs.",
+      "suggestedSlug": "international-b2b-messaging-localization-trap",
+      "h2Questions": [
+        "Why does translated home-market messaging fail in new regions?",
+        "How should B2B positioning adapt for US and Japanese buyers?",
+        "What local proof assets close the first regional accounts?"
+      ],
+      "factIds": [
+        "nippon-oil-brazil",
+        "lexxpluss-us-entry"
+      ],
+      "sourceType": "editorial-mix",
+      "status": "pending",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "systems-mql-sql-handoff-revenue-leak",
+      "cluster": "systems",
+      "articleType": "standard",
+      "targetQuery": "mql vs sql handoff process",
+      "angle": "Marketing-to-sales handoffs fail when MQL scoring rewards content clicks instead of commercial buying readiness.",
+      "suggestedSlug": "mql-sql-handoff-revenue-leak",
+      "h2Questions": [
+        "Why do MQL to SQL handoffs collapse between marketing and sales?",
+        "Which buyer signals should trigger a sales handoff?",
+        "How do leaders align marketing and sales around one pipeline SLA?"
+      ],
+      "factIds": [
+        "powering-leadership",
+        "workshops-enablement"
+      ],
+      "sourceType": "editorial-mix",
+      "status": "pending",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "revenue-revenue-forecast-commit-discipline",
+      "cluster": "revenue",
+      "articleType": "standard",
+      "targetQuery": "b2b revenue forecasting accuracy",
+      "angle": "Forecast accuracy is a governance output, and if reps grade their own deals the number is opinion with a spreadsheet.",
+      "suggestedSlug": "revenue-forecast-commit-discipline",
+      "h2Questions": [
+        "Why is our revenue forecast always wrong?",
+        "What is the difference between commit, best case and pipeline?",
+        "Who should own forecast accuracy in a B2B company?",
+        "How do you forecast deals that need multi stakeholder approval?"
+      ],
+      "factIds": [
+        "diy-retailer-turnaround"
+      ],
+      "sourceType": "brave-news",
+      "status": "pending",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "markets-frontier-market-partner-diligence",
+      "cluster": "markets",
+      "articleType": "standard",
+      "targetQuery": "emerging markets distributor due diligence",
+      "angle": "A distributor who promises the whole region in month one is a logistics partner at best and a brand hostage at worst.",
+      "suggestedSlug": "frontier-market-partner-diligence",
+      "h2Questions": [
+        "How do you vet a distributor in an emerging market?",
+        "Which red flags appear in frontier market partner deals?",
+        "Should exclusivity come before revenue proof?",
+        "How do you structure a pilot with a regional distributor?"
+      ],
+      "factIds": [
+        "mena-frontier-deals",
+        "petrofac-cis"
+      ],
+      "sourceType": "social-archive",
+      "status": "pending",
+      "createdAt": "2026-12-09"
+    },
+    {
       "id": "systems-commission-plan-margin-discipline",
       "cluster": "systems",
       "articleType": "answer",
@@ -630,6 +690,66 @@
       "sourceType": "autocomplete",
       "status": "pending",
       "createdAt": "2026-12-09"
+    },
+    {
+      "id": "revenue-demand-generation-lead-capture-verdict",
+      "cluster": "revenue",
+      "articleType": "comparison",
+      "targetQuery": "demand generation vs lead generation b2b",
+      "angle": "Gated lead capture inflates MQL volume while starving enterprise pipeline of real buying intent.",
+      "suggestedSlug": "demand-generation-lead-capture-verdict",
+      "h2Questions": [
+        "What separates B2B demand generation from lead capture?",
+        "When does gated content hurt enterprise conversion rates?",
+        "Which metrics prove marketing creates real pipeline?"
+      ],
+      "factIds": [
+        "powering-leadership",
+        "b2b-payments-infra-gtm"
+      ],
+      "sourceType": "editorial-mix",
+      "status": "pending",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "markets-b2b-partner-marketing-pipeline-discipline",
+      "cluster": "markets",
+      "articleType": "answer",
+      "targetQuery": "b2b partner marketing strategy",
+      "angle": "Channel partners ignore vendor brand kits unless co-marketing directly funds qualified buyer meetings.",
+      "suggestedSlug": "b2b-partner-marketing-pipeline-discipline",
+      "h2Questions": [
+        "Why do B2B channel partners ignore vendor marketing collateral?",
+        "What co-marketing campaigns actually produce partner pipeline?",
+        "How should commercial leaders measure partner marketing ROI?"
+      ],
+      "factIds": [
+        "nippon-oil-eneos",
+        "lexxpluss-us-entry"
+      ],
+      "sourceType": "editorial-mix",
+      "status": "pending",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "systems-b2b-marketing-attribution-pipeline-reality",
+      "cluster": "systems",
+      "articleType": "answer",
+      "targetQuery": "b2b marketing attribution model",
+      "angle": "Multi-touch attribution dashboards create false precision when enterprise buying committees research off-track.",
+      "suggestedSlug": "b2b-marketing-attribution-pipeline-reality",
+      "h2Questions": [
+        "Why do B2B marketing attribution models mislead executive teams?",
+        "How should B2B companies combine software tracking with self-reported attribution?",
+        "Which marketing metrics belong in a weekly revenue review?"
+      ],
+      "factIds": [
+        "powering-leadership",
+        "b2b-payments-infra-gtm"
+      ],
+      "sourceType": "editorial-mix",
+      "status": "pending",
+      "createdAt": "2026-12-14"
     },
     {
       "id": "revenue-sales-cycle-approval-chain-bottleneck",

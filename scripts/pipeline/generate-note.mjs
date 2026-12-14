@@ -5,7 +5,7 @@ import { execSync } from 'node:child_process';
 import { getPipelineConfig } from './env.mjs';
 import { callCopy, callOps } from './llm.mjs';
 import { getVerifiedAuthoritySources, verifyUrl } from './url-verifier.mjs';
-import { searchSerpBrief } from './brave.mjs';
+import { searchSerpBrief } from './search.mjs';
 
 const NOTES_DIR = path.resolve('src/content/notes');
 const FACTS_PATH = path.resolve('src/data/facts.json');
@@ -206,11 +206,12 @@ export async function generateNextNote({ cluster = null, topicId = null, publish
       verifiedSources.map((s) => `  - ${s.url} ("${s.title.slice(0, 70)}")`).join('\n')
   );
 
-  // Step 1b: Live SERP competitor landscape via Brave Search (graceful fallback if unavailable)
+  // Step 1b: Live SERP competitor landscape (Serper Google SERP primary, Brave fallback)
   const serpBrief = await searchSerpBrief(topic.targetQuery, 6);
   if (serpBrief) {
+    const relatedCount = Array.isArray(serpBrief.relatedSearches) ? serpBrief.relatedSearches.length : 0;
     console.log(
-      `[generate] Live SERP brief: ${serpBrief.topResults.length} organic results, ${serpBrief.discussions.length} discussions, ${serpBrief.faq.length} FAQs.`
+      `[generate] Live SERP brief (${serpBrief.provider || 'search'}): ${serpBrief.topResults.length} organic results, ${serpBrief.faq.length} FAQs/PAA, ${relatedCount} related searches${serpBrief.answerBox ? ', 1 answerBox' : ''}.`
     );
   }
 

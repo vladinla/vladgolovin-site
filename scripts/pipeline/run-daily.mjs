@@ -82,11 +82,38 @@ function pushWithRebaseRetry() {
   }
 }
 
+function pickStartClusterIndex() {
+  if (!fs.existsSync(QUEUE_PATH)) return 0;
+  try {
+    const q = JSON.parse(fs.readFileSync(QUEUE_PATH, 'utf8'));
+    const published = (q.topics || [])
+      .filter((t) => t.status === 'published' && CLUSTERS.includes(t.cluster))
+      .sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
+    if (published.length === 0) return 0;
+    const lastIdx = CLUSTERS.indexOf(published[0].cluster);
+    return lastIdx === -1 ? 0 : (lastIdx + 1) % CLUSTERS.length;
+  } catch {
+    return 0;
+  }
+}
+
+function getPendingClusters() {
+  if (!fs.existsSync(QUEUE_PATH)) return new Set();
+  try {
+    const q = JSON.parse(fs.readFileSync(QUEUE_PATH, 'utf8'));
+    return new Set(
+      (q.topics || []).filter((t) => t.status === 'pending').map((t) => t.cluster)
+    );
+  } catch {
+    return new Set();
+  }
+}
+
 async function runDaily() {
   const cfg = getPipelineConfig();
   const publish = process.argv.includes('--publish') || cfg.autoGitPush;
   const countArg = process.argv.find((a) => a.startsWith('--count='));
-  const targetCount = countArg ? Math.max(1, Number(countArg.split('=')[1]) || 3) : 3;
+  const targetCount = countArg ? Math.max(1, Number(countArg.split('=')[1]) || 1) : 1;
 
   if (publish) {
     try {
@@ -110,9 +137,20 @@ async function runDaily() {
 
   const publishedSlugs = [];
   const humanFailures = [];
+  const startClusterIdx = pickStartClusterIndex();
 
   for (let i = 0; i < targetCount; i++) {
-    const cluster = CLUSTERS[i % CLUSTERS.length];
+    const pendingClusters = getPendingClusters();
+    let cluster = CLUSTERS[(startClusterIdx + i) % CLUSTERS.length];
+    if (!pendingClusters.has(cluster)) {
+      for (let offset = 1; offset < CLUSTERS.length; offset++) {
+        const candidate = CLUSTERS[(startClusterIdx + i + offset) % CLUSTERS.length];
+        if (pendingClusters.has(candidate)) {
+          cluster = candidate;
+          break;
+        }
+      }
+    }
     try {
       const res = await generateNextNote({ cluster, publish: false });
       publishedSlugs.push(res.slug);

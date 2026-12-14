@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { callOps, extractJson } from './llm.mjs';
-import { searchClusterNews } from './brave.mjs';
+import { searchClusterNews, searchClusterPaa } from './search.mjs';
 
 const NOTES_DIR = path.resolve('src/content/notes');
 const FACTS_PATH = path.resolve('src/data/facts.json');
@@ -20,23 +20,28 @@ const AUTOCOMPLETE_SEEDS = {
     'b2b deals stuck',
     'b2b pricing strategy',
     'enterprise sales negotiation',
-    'sales team not closing',
-    'b2b qualification criteria',
+    'b2b positioning strategy',
+    'b2b demand generation strategy',
+    'b2b value proposition messaging',
+    'b2b icp definition',
   ],
   markets: [
     'us market entry',
     'japan market entry',
     'b2b international expansion',
     'find b2b distributors',
-    'industrial robotics market',
-    'cross border b2b sales',
+    'international b2b marketing strategy',
+    'b2b partner marketing',
+    'localize b2b messaging',
   ],
   systems: [
     'why crm fails',
     'sales marketing alignment',
     'ai sales automation',
-    'b2b sales enablement',
-    'crm pipeline stages',
+    'b2b marketing attribution',
+    'mql vs sql handoff',
+    'b2b content marketing roi',
+    'account based marketing b2b',
     'founder led sales',
   ],
 };
@@ -178,26 +183,33 @@ export async function runTopicRadar({ countPerCluster = 5, dryRun = false } = {}
     autocompleteResults[cluster] = [...collected];
   }
 
-  const [redditSales, redditMarketing, redditEnt, hnSales, hnGtm] = await Promise.all([
+  const [redditSales, redditMarketing, redditEnt, hnSales, hnGtm, hnMarketing] = await Promise.all([
     fetchRedditPainPoints('sales'),
     fetchRedditPainPoints('b2bmarketing'),
     fetchRedditPainPoints('Entrepreneur'),
     fetchHnPainPoints('B2B sales pipeline'),
     fetchHnPainPoints('enterprise GTM CRM'),
+    fetchHnPainPoints('B2B marketing positioning demand generation'),
   ]);
 
-  const communitySeeds = [...redditSales, ...redditMarketing, ...redditEnt, ...hnSales, ...hnGtm];
+  const communitySeeds = [...redditSales, ...redditMarketing, ...redditEnt, ...hnSales, ...hnGtm, ...hnMarketing];
   const socialSeeds = mineSocialPosts(25);
   const gscSeeds = readGscOpportunities();
 
   const newsResults = {};
+  const paaResults = {};
   for (const cluster of ['revenue', 'markets', 'systems']) {
     newsResults[cluster] = await searchClusterNews(cluster, 6);
+    paaResults[cluster] = await searchClusterPaa(cluster);
   }
   const newsTotal = Object.values(newsResults).flat().length;
+  const paaTotal = Object.values(paaResults).reduce(
+    (sum, item) => sum + item.questions.length + item.related.length,
+    0
+  );
 
   console.log(
-    `[radar] Gathered: autocomplete(${Object.values(autocompleteResults).flat().length}), community(${communitySeeds.length}), news(${newsTotal}), social(${socialSeeds.length}), gsc(${gscSeeds.length})`
+    `[radar] Gathered: autocomplete(${Object.values(autocompleteResults).flat().length}), community(${communitySeeds.length}), news(${newsTotal}), google-paa(${paaTotal}), social(${socialSeeds.length}), gsc(${gscSeeds.length})`
   );
 
   if (dryRun) {
@@ -215,6 +227,7 @@ export async function runTopicRadar({ countPerCluster = 5, dryRun = false } = {}
             markets: newsResults.markets.slice(0, 3),
             systems: newsResults.systems.slice(0, 3),
           },
+          googlePaaSample: paaResults,
           socialCount: socialSeeds.length,
           gscCount: gscSeeds.length,
         },
@@ -231,12 +244,13 @@ Your job is to turn raw search queries, buyer pain points, and commercial notes 
 STRICT RULES:
 1. Return ONLY valid JSON with key "topics": an array of objects.
 2. Generate exactly ${countPerCluster} topics for "revenue", ${countPerCluster} for "markets", and ${countPerCluster} for "systems" (${countPerCluster * 3} total).
-3. Every topic must target a real B2B decision-maker search query (CEO, founder, VP Sales, CRO, commercial director) with zero fluff.
-4. NEVER use em dashes or guillemets anywhere. NEVER mention Russia or OKA (use CIS or Eastern Europe if referencing that region).
-5. "suggestedSlug" must be 3 to 6 lowercase hyphenated words, NO 4-digit years, NO stopwords (a, an, the, of, for, to, in, on, at, by, with, how, your, is, not), and MUST NOT match any existing slug.
-6. "articleType" must be one of: "answer" (700-1100w, direct diagnostic answer), "standard" (1200-2000w, deep operational teardown), or "comparison" (1000-2200w, X vs Y commercial verdict). Mix mostly "answer" and "standard", with 1 "comparison" per cluster.
-7. "factIds" must contain 1 to 2 exact keys from this allowed list: ${JSON.stringify(validFactIds)}.
-8. "h2Questions" must be 3 to 4 real search questions ending in "?".
+3. Every topic must target a real B2B decision-maker search query (CEO, founder, VP Sales, CRO, CMO, VP Marketing, commercial director) with zero fluff.
+4. Topic diversity requirement: At least 40% of generated topics (roughly 2 of ${countPerCluster} per cluster) MUST be B2B marketing topics tied directly to commercial revenue (such as B2B positioning, messaging, ICP focus, demand generation, category differentiation, regional/partner marketing, MQL-to-SQL handoff, marketing attribution, ABM, or B2B content ROI). Do not generate a queue of only sales-pipeline or CRM topics.
+5. NEVER use em dashes or guillemets anywhere. NEVER mention Russia or OKA (use CIS or Eastern Europe if referencing that region).
+6. "suggestedSlug" must be 3 to 6 lowercase hyphenated words, NO 4-digit years, NO stopwords (a, an, the, of, for, to, in, on, at, by, with, how, your, is, not), and MUST NOT match any existing slug.
+7. "articleType" must be one of: "answer" (700-1100w, direct diagnostic answer), "standard" (1200-2000w, deep operational teardown), or "comparison" (1000-2200w, X vs Y commercial verdict). Mix mostly "answer" and "standard", with 1 "comparison" per cluster.
+8. "factIds" must contain 1 to 2 exact keys from this allowed list: ${JSON.stringify(validFactIds)}.
+9. "h2Questions" must be 3 to 4 real search questions ending in "?".
 
 JSON schema per item:
 {
@@ -247,7 +261,7 @@ JSON schema per item:
   "suggestedSlug": "three-to-six-words",
   "h2Questions": ["Question 1?", "Question 2?", "Question 3?"],
   "factIds": ["valid-fact-id"],
-  "sourceType": "autocomplete" | "reddit" | "brave-news" | "social-archive" | "gsc"
+  "sourceType": "autocomplete" | "google-paa" | "reddit" | "news" | "social-archive" | "gsc"
 }`;
 
   const userPrompt = `EXISTING PUBLISHED & QUEUED SLUGS (DO NOT DUPLICATE):
@@ -258,8 +272,9 @@ ${JSON.stringify(existingNotes.map((n) => n.h1))}
 
 RAW SEEDS:
 - Google Autocomplete: ${JSON.stringify(autocompleteResults)}
+- Google People Also Ask and Related Searches (live Google SERP buyer questions): ${JSON.stringify(paaResults)}
 - Community buyer pain threads (Reddit + HN): ${JSON.stringify(communitySeeds)}
-- Timely B2B/market news (past 30 days via Brave News; turn relevant shifts into evergreen-slug operator angles when strong): ${JSON.stringify(newsResults)}
+- Timely B2B/market news (past 30 days; turn relevant shifts into evergreen-slug operator angles when strong): ${JSON.stringify(newsResults)}
 - Social post archive themes: ${JSON.stringify(socialSeeds.map((s) => s.title))}
 - GSC opportunities (pos 8-25): ${JSON.stringify(gscSeeds)}
 

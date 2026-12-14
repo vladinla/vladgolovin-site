@@ -1,4 +1,4 @@
-import { searchAuthoritySources } from './brave.mjs';
+import { searchAuthoritySources } from './search.mjs';
 
 /**
  * Authority-domain filter + live HTTP URL verifier.
@@ -332,10 +332,10 @@ export async function getVerifiedAuthoritySources(cluster, targetQuery, count = 
   const seen = new Set();
   const verified = [];
 
-  // 1. Live Brave Search discovery (fresh, topic-specific authority sources + grounded excerpts)
+  // 1. Live search discovery (Brave primary with extra_snippets; Serper automatic fallback)
   const rawCandidates = await searchAuthoritySources(cluster, targetQuery, 8);
-  const braveCandidates = rawCandidates.filter((r) => isHighAuthorityUrl(r.url).ok);
-  for (const candidate of braveCandidates) {
+  const liveCandidates = rawCandidates.filter((r) => isHighAuthorityUrl(r.url).ok);
+  for (const candidate of liveCandidates) {
     if (seen.has(candidate.url)) continue;
     seen.add(candidate.url);
     const check = await verifyUrl(candidate.url);
@@ -347,7 +347,7 @@ export async function getVerifiedAuthoritySources(cluster, targetQuery, count = 
         description: candidate.snippet || check.description || '',
         excerpts: candidate.extraSnippets || [],
         publishedAge: candidate.publishedAge || '',
-        origin: 'brave-live',
+        origin: candidate.origin || 'brave-live',
       });
       if (verified.length >= count) return verified;
     }

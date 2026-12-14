@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import ClosingCta from '../components/ClosingCta.astro';
+import contentHashes from '../data/content-hashes.json';
 import {
   FACTS,
   SITE,
@@ -66,6 +67,12 @@ const authorProofByCluster: Record<ClusterKey, string> = {
 };
 const articleUrl = `${SITE.domain}/notes/${noteSlug}/`;
 const ogImage = `/og/notes/${noteSlug}.png`;
+const hashRecord = (contentHashes as Record<string, { lastmod?: string }>)[`/notes/${noteSlug}/`];
+const effectiveDateModified =
+  [datePublished, dateModified, hashRecord?.lastmod]
+    .filter((d): d is string => Boolean(d))
+    .sort()
+    .at(-1) || datePublished;
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
@@ -86,7 +93,7 @@ const articleSchema = {
   author: PERSON_SCHEMA,
   publisher: PERSON_SCHEMA,
   datePublished,
-  dateModified: dateModified || datePublished,
+  dateModified: effectiveDateModified,
   inLanguage: 'en',
 };
 
@@ -140,10 +147,10 @@ if (faqs.length >= 3) {
       By <a href="/about/" rel="author">{SITE.name}</a>
       <span>·</span>
       <time datetime={datePublished}>Published {datePublished}</time>
-      {dateModified && dateModified !== datePublished && (
+      {effectiveDateModified && effectiveDateModified !== datePublished && (
         <>
           <span>·</span>
-          <time datetime={dateModified}>Updated {dateModified}</time>
+          <time datetime={effectiveDateModified}>Updated {effectiveDateModified}</time>
         </>
       )}
     </div>

@@ -15,9 +15,9 @@ export const BRAVE_DOMAIN_GROUPS = {
 };
 
 export const CLUSTER_NEWS_QUERIES = {
-  revenue: 'B2B enterprise sales OR pricing strategy OR revenue pipeline',
-  markets: 'US Japan trade OR industrial robotics market OR international B2B expansion',
-  systems: 'B2B CRM adoption OR AI sales automation OR sales marketing alignment',
+  revenue: 'B2B positioning OR demand generation OR enterprise pricing OR sales pipeline',
+  markets: 'US Japan trade OR international B2B marketing OR partner channels OR industrial robotics',
+  systems: 'B2B marketing attribution OR sales marketing alignment OR ABM OR AI sales automation',
 };
 
 function stripHtml(text) {
