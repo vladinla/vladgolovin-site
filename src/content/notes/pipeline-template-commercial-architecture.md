@@ -106,7 +106,7 @@ The workable rule is one stage per verified buyer commitment. Four or five gates
 
 Delete the rest. Stages that exist to make the forecast look busy are the most expensive furniture in the building, because they generate meetings about deals that were never real. Each one costs a rep an hour and a manager a false number.
 
-When the template problem runs deeper than the stage names, it is worth [scoping a revenue architecture rebuild](/work/revenue/) rather than editing a spreadsheet for a third quarter in a row. The stage list is usually a symptom, not the disease.
+When the template problem runs deeper than the stage names, it is worth [scoping a revenue architecture rebuild](/work/revenue/) rather than editing a spreadsheet for a third quarter in a row. The stage list is usually a symptom, not the disease, just as a [conversion rate is a lagging symptom](/notes/pipeline-conversion-rate-diagnosis/) rather than the diagnosis.
 
 One more thing worth watching: reps are rational about the fields you make them fill. If a stage exit protects their forecast position, they will produce the exit. That is [why reps protect leverage inside the CRM](/notes/crm-adoption-incentive-design/), and it is the same reason a badly designed gate gets gamed within a month.
 

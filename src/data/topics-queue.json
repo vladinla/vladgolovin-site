@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T07:00:55.287Z",
+  "updatedAt": "2026-12-14T07:05:55.111Z",
   "topics": [
     {
       "id": "revenue-pipeline-management-revenue-governance",
@@ -396,8 +396,9 @@
         "career-totals"
       ],
       "sourceType": "gsc",
-      "status": "pending",
-      "createdAt": "2026-12-09"
+      "status": "published",
+      "createdAt": "2026-12-09",
+      "publishedAt": "2026-12-14T07:09:54.119Z"
     },
     {
       "id": "revenue-revenue-forecast-commit-discipline",
@@ -500,8 +501,9 @@
         "hilti-se-asia"
       ],
       "sourceType": "brave-news",
-      "status": "pending",
-      "createdAt": "2026-12-09"
+      "status": "published",
+      "createdAt": "2026-12-09",
+      "publishedAt": "2026-12-14T07:13:30.059Z"
     },
     {
       "id": "markets-frontier-market-partner-diligence",
@@ -605,8 +607,9 @@
         "workshops-enablement"
       ],
       "sourceType": "gsc",
-      "status": "pending",
-      "createdAt": "2026-12-09"
+      "status": "published",
+      "createdAt": "2026-12-09",
+      "publishedAt": "2026-12-14T07:15:59.694Z"
     },
     {
       "id": "systems-commission-plan-margin-discipline",
@@ -627,6 +630,310 @@
       "sourceType": "autocomplete",
       "status": "pending",
       "createdAt": "2026-12-09"
+    },
+    {
+      "id": "revenue-sales-cycle-approval-chain-bottleneck",
+      "cluster": "revenue",
+      "articleType": "answer",
+      "targetQuery": "how to shorten b2b sales cycle",
+      "angle": "Sales cycle length is set by the buyer's signature chain, so rep speed and follow up volume cannot compress it.",
+      "suggestedSlug": "sales-cycle-approval-chain-bottleneck",
+      "h2Questions": [
+        "Why does my b2b sales cycle keep getting longer?",
+        "How do you shorten a sales cycle without discounting?",
+        "Who actually signs off enterprise purchases?",
+        "What deal evidence predicts a fast close?"
+      ],
+      "factIds": [
+        "shell-lng"
+      ],
+      "sourceType": "reddit",
+      "status": "pending",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "revenue-enterprise-discount-request-business-case",
+      "cluster": "revenue",
+      "articleType": "standard",
+      "targetQuery": "enterprise sales discounting strategy",
+      "angle": "A discount request is evidence the business case was never built, and approving it teaches the buyer to stall again.",
+      "suggestedSlug": "enterprise-discount-request-business-case",
+      "h2Questions": [
+        "Should sales reps give discounts when the buyer asks?",
+        "How do you handle a discount request in enterprise sales?",
+        "What discount policy protects margin and credibility?",
+        "Does discounting slow down enterprise deals?"
+      ],
+      "factIds": [
+        "gap-partnership-negotiation"
+      ],
+      "sourceType": "brave-news",
+      "status": "pending",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "revenue-qualification-framework-sponsor-power",
+      "cluster": "revenue",
+      "articleType": "answer",
+      "targetQuery": "b2b sales qualification framework",
+      "angle": "Qualification frameworks score the buyer while the deal is actually won or lost on whether your sponsor can carry it internally.",
+      "suggestedSlug": "qualification-framework-sponsor-power",
+      "h2Questions": [
+        "What is a sales qualification framework actually for?",
+        "Why do qualified deals still stall?",
+        "How do you test if your champion has internal power?",
+        "Which qualification questions reveal real budget authority?"
+      ],
+      "factIds": [
+        "career-totals"
+      ],
+      "sourceType": "autocomplete",
+      "status": "pending",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "revenue-product-led-growth-sales-led-verdict",
+      "cluster": "revenue",
+      "articleType": "comparison",
+      "targetQuery": "product led growth vs sales led growth b2b",
+      "angle": "Product led growth and sales led growth are pricing and packaging choices, not competing marketing motions.",
+      "suggestedSlug": "product-led-growth-sales-led-verdict",
+      "h2Questions": [
+        "Is product led growth better than sales led growth for b2b?",
+        "When should a b2b company hire sales reps instead of self serve?",
+        "How does pricing change between PLG and SLG?",
+        "What signals show a PLG motion needs a sales team?"
+      ],
+      "factIds": [
+        "b2b-payments-infra-gtm",
+        "tokenized-real-estate-gtm"
+      ],
+      "sourceType": "brave-news",
+      "status": "pending",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "revenue-pipeline-coverage-ratio-stage-inflation",
+      "cluster": "revenue",
+      "articleType": "standard",
+      "targetQuery": "b2b sales pipeline coverage ratio",
+      "angle": "Pipeline coverage ratios reward stage inflation, so coverage must count only deals with buyer verified next steps.",
+      "suggestedSlug": "pipeline-coverage-ratio-stage-inflation",
+      "h2Questions": [
+        "What is a healthy pipeline coverage ratio?",
+        "Why does pipeline coverage look good while revenue misses?",
+        "How do you calculate coverage with verified buyer commitments?",
+        "How many deals should sit in each pipeline stage?"
+      ],
+      "factIds": [
+        "shell-lng"
+      ],
+      "sourceType": "social-archive",
+      "status": "pending",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "markets-us-entry-hiring-before-reference-account",
+      "cluster": "markets",
+      "articleType": "answer",
+      "targetQuery": "us market entry mistakes",
+      "angle": "The expensive US entry mistake is hiring quota carrying reps before a single US reference account exists.",
+      "suggestedSlug": "us-entry-hiring-before-reference-account",
+      "h2Questions": [
+        "What are the most common us market entry mistakes?",
+        "Do you need a US reference customer before hiring reps?",
+        "How much does US market entry cost before first revenue?",
+        "Should you hire a US sales team or a partner first?"
+      ],
+      "factIds": [
+        "lexxpluss-us-entry"
+      ],
+      "sourceType": "autocomplete",
+      "status": "pending",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "markets-japan-distributor-direct-sales-verdict",
+      "cluster": "markets",
+      "articleType": "comparison",
+      "targetQuery": "japan market entry distributor or direct sales",
+      "angle": "In Japan your distributor is not a channel, it is a portfolio manager that decides whether your line card gets attention.",
+      "suggestedSlug": "japan-distributor-direct-sales-verdict",
+      "h2Questions": [
+        "Should you use a distributor or direct sales in Japan?",
+        "How do Japanese distributors choose which products to push?",
+        "What does a Japanese distributor expect from a new vendor?",
+        "How long does Japan distributor onboarding take?"
+      ],
+      "factIds": [
+        "nippon-oil-eneos"
+      ],
+      "sourceType": "brave-news",
+      "status": "pending",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "markets-industrial-distributor-selection-installed-base",
+      "cluster": "markets",
+      "articleType": "standard",
+      "targetQuery": "industrial automation distributor selection criteria",
+      "angle": "Industrial distributors pick lines by installed base economics, so product novelty loses to service revenue potential.",
+      "suggestedSlug": "industrial-distributor-selection-installed-base",
+      "h2Questions": [
+        "How do industrial automation distributors select new product lines?",
+        "What makes a robotics line card attractive to a distributor?",
+        "How do you compare industrial distributors in Europe?",
+        "What margin structure do industrial distributors expect?"
+      ],
+      "factIds": [
+        "hilti-se-asia"
+      ],
+      "sourceType": "brave-news",
+      "status": "pending",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "markets-mena-entry-mandate-verification",
+      "cluster": "markets",
+      "articleType": "standard",
+      "targetQuery": "mena market entry strategy",
+      "angle": "MENA deals are won or lost on whether the intermediary's mandate can be verified in writing before any pilot spend.",
+      "suggestedSlug": "mena-entry-mandate-verification",
+      "h2Questions": [
+        "How do you verify a MENA partner's mandate?",
+        "What does market entry in the Middle East actually cost?",
+        "Which MENA intermediaries add real commercial value?",
+        "How do you structure a MENA pilot without losing control?"
+      ],
+      "factIds": [
+        "mena-frontier-deals"
+      ],
+      "sourceType": "reddit",
+      "status": "pending",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "markets-eastern-europe-partner-margin-structure",
+      "cluster": "markets",
+      "articleType": "answer",
+      "targetQuery": "eastern europe market entry strategy",
+      "angle": "Eastern Europe is a distributor led margin market, not a cheap laboratory for testing Western pricing.",
+      "suggestedSlug": "eastern-europe-partner-margin-structure",
+      "h2Questions": [
+        "How does market entry in Eastern Europe work?",
+        "What margin do distributors expect in Eastern Europe?",
+        "Is a regional partner model faster than direct sales?",
+        "How do you protect pricing with regional distributors?"
+      ],
+      "factIds": [
+        "petrofac-cis"
+      ],
+      "sourceType": "autocomplete",
+      "status": "pending",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "systems-revops-sales-ops-ownership-split",
+      "cluster": "systems",
+      "articleType": "answer",
+      "targetQuery": "revops vs sales ops",
+      "angle": "RevOps is a P&L ownership question, and most companies rename sales ops without moving a single decision right.",
+      "suggestedSlug": "revops-sales-ops-ownership-split",
+      "h2Questions": [
+        "What is the difference between RevOps and sales ops?",
+        "Should RevOps report to the CRO or the CFO?",
+        "Which decisions should RevOps own?",
+        "How do you restructure sales ops without losing forecast control?"
+      ],
+      "factIds": [
+        "powering-leadership"
+      ],
+      "sourceType": "reddit",
+      "status": "pending",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "systems-enablement-platform-workshops-verdict",
+      "cluster": "systems",
+      "articleType": "comparison",
+      "targetQuery": "sales enablement platform vs workshops",
+      "angle": "Enablement platforms store content while workshops change rep judgment, and buyers only notice the second one.",
+      "suggestedSlug": "enablement-platform-workshops-verdict",
+      "h2Questions": [
+        "Are sales enablement platforms worth the spend?",
+        "What does enablement look like without a platform?",
+        "How do you measure whether enablement changed rep behavior?",
+        "Which enablement work should be workshops instead of content?"
+      ],
+      "factIds": [
+        "workshops-enablement",
+        "powering-leadership"
+      ],
+      "sourceType": "brave-news",
+      "status": "pending",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "systems-sales-ramp-time-deal-exposure",
+      "cluster": "systems",
+      "articleType": "standard",
+      "targetQuery": "sales rep ramp time b2b",
+      "angle": "Ramp time is set by how early a rep sits in real deals, not by how many onboarding modules they complete.",
+      "suggestedSlug": "sales-ramp-time-deal-exposure",
+      "h2Questions": [
+        "How long should it take a sales rep to ramp?",
+        "What actually reduces sales ramp time?",
+        "How do you measure ramp without activity metrics?",
+        "When should a new rep own a live deal?"
+      ],
+      "factIds": [
+        "workshops-enablement",
+        "career-totals"
+      ],
+      "sourceType": "reddit",
+      "status": "pending",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "systems-ai-crm-activity-data-trap",
+      "cluster": "systems",
+      "articleType": "answer",
+      "targetQuery": "ai crm for small business",
+      "angle": "AI CRM cleans activity data but cannot invent buyer commitment data, so the forecast stays fiction.",
+      "suggestedSlug": "ai-crm-activity-data-trap",
+      "h2Questions": [
+        "Can AI clean up CRM data quality?",
+        "Why does CRM data stay unreliable even with automation?",
+        "What should an AI CRM never decide on its own?",
+        "How do you get reps to log buyer commitments?"
+      ],
+      "factIds": [
+        "career-totals"
+      ],
+      "sourceType": "brave-news",
+      "status": "pending",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "systems-sales-coaching-deal-evidence-cadence",
+      "cluster": "systems",
+      "articleType": "answer",
+      "targetQuery": "sales manager coaching cadence",
+      "angle": "Sales coaching fails when managers review numbers instead of the evidence behind each deal.",
+      "suggestedSlug": "sales-coaching-deal-evidence-cadence",
+      "h2Questions": [
+        "How often should sales managers coach reps?",
+        "Why does sales coaching fail to change results?",
+        "What should a coaching session review besides the forecast?",
+        "How do you coach deal evidence instead of activity?"
+      ],
+      "factIds": [
+        "powering-leadership",
+        "workshops-enablement"
+      ],
+      "sourceType": "social-archive",
+      "status": "pending",
+      "createdAt": "2026-12-14"
     }
   ]
 }

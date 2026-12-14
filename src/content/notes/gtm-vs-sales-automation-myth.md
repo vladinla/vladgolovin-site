@@ -54,7 +54,7 @@ Buying software feels like progress without political risk. Leadership can appro
 
 That habit shows up across every industry, from early-stage tech to legacy retail. When I solo-led a six-branch commercial turnaround for a major French DIY retailer under intense Chinese competitive pressure, leadership initially wanted quick tactical fixes.
 
-Nothing moved until we sat on-site and rebuilt the unglamorous core: GTM structure, pricing discipline, distribution mechanics, partner agreements, CRM standards, and frontline sales training. No automation tool on earth could have renegotiated distributor terms or repaired broken branch economics.
+Nothing moved until we sat on-site and rebuilt the unglamorous core: GTM structure, pricing discipline, distribution mechanics, [partner enablement and readiness](/notes/channel-enablement-partner-readiness/), CRM standards, and frontline sales training. No automation tool on earth could have renegotiated distributor terms or repaired broken branch economics.
 
 The same pattern held when I built global B2B sales, marketing, and go-to-market execution from scratch for a digital-asset payments infrastructure provider, and when I helped a tokenized real estate platform move upmarket. In both cases, pipeline materialized only after the offer, buyer profile, and commercial ownership were stripped down to what buyers actually paid for.
 

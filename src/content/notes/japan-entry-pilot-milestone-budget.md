@@ -94,7 +94,7 @@ The structure question sits downstream of a simpler one: who owns the buyer rela
 
 Most vendors answer it backwards. They incorporate, hire a country manager, print cards, and only then discover that the person they hired has no access to the buyers who matter.
 
-Channel access is the asset. A distributor already has it, which is why every serious conversation about Japan starts with the partner and not with the lease.
+Channel access is the asset, not the market headline, a point [reachable demand in industrial robotics](/notes/industrial-robotics-demand-signals/) makes concrete. A distributor already has it, which is why every serious conversation about Japan starts with the partner and not with the lease.
 
 Exclusivity requests arrive early and should be priced. A distributor asking for sole rights before the first purchase order is asking you to fund their pipeline with your optionality.
 
