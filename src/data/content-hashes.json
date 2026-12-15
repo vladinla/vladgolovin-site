@@ -124,8 +124,8 @@
     "lastmod": "2026-12-13"
   },
   "/notes/pipeline-conversion-rate-diagnosis/": {
-    "hash": "1acecbaed3f9ff9a1ea1a5ee2164e71c7625c3a9f27a4575b6d2a2b1d269b602",
-    "lastmod": "2026-12-14"
+    "hash": "6ef2cf79b8b651046c4f98d411512329dd26ca16bfe4c11264c7b1a5b613072b",
+    "lastmod": "2026-12-15"
   },
   "/notes/industrial-robotics-demand-signals/": {
     "hash": "1f26577e770d0d903dcbdabc5694e5a93a35d7b9a54cf1bc2713a4503b151ce7",
@@ -134,5 +134,9 @@
   "/notes/channel-enablement-partner-readiness/": {
     "hash": "e58f152a87a82ff0bb0fdc260f5556bce1f546e15eb89da7d80fad818f19015e",
     "lastmod": "2026-12-14"
+  },
+  "/notes/b2b-positioning-before-demand-spend/": {
+    "hash": "8e0994a0d32b0c7d2d3c6dceb8ba2324d9c2c98e8a24cf08c31c2b4ffaecf6bd",
+    "lastmod": "2026-12-15"
   }
 }

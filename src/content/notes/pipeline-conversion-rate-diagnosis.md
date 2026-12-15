@@ -92,8 +92,10 @@ The [buyer commitment evidence behind each stage exit](/notes/pipeline-stages-bu
 
 Segment and source first, rep ranking second. A rep working warm inbound renewals and a rep cold-calling a new industrial category are not running the same race, and averaging them produces a number nobody can act on.
 
-The [Salesforce conversion rate guide](https://www.salesforce.com/sales/analytics/sales-conversion-rate/?bc=OTH) notes that conversion rate helps set pipeline goals at three or five times target. That is planning math. It tells you how much pipeline to build, not why last quarter's pipeline evaporated.
+The [Salesforce conversion rate guide](https://www.salesforce.com/sales/analytics/sales-conversion-rate/?bc=OTH) notes that conversion rate helps set pipeline goals at three or five times target. That is planning math. It tells you how much pipeline to build, not why revenue evaporates when [positioning breaks before demand spend scales](/notes/b2b-positioning-before-demand-spend/).
 
 Rep-level conversion without segment context rewards easy territories and hides a broken qualification standard. If one rep's numbers look beautiful and their segment is warm inbound, you learned something about the lead source.
 
 The broader [B2B revenue system field notes](/notes/revenue/) show how this fits into forecasting and coverage. When you want to [scope a pipeline conversion diagnosis](/work/revenue/) on your own numbers, bring the closed-lost notes, not the dashboard.
+
+Tool call unknown:
