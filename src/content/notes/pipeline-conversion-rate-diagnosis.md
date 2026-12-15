@@ -86,7 +86,7 @@ Five things count as evidence, and all five are checkable after the fact.
 
 Then add disqualification rate to the stage conversion report. A pipeline with strong conversion and zero disqualifications is usually a reporting museum, not a sales operation.
 
-The [buyer commitment evidence behind each stage exit](/notes/pipeline-stages-buyer-commitment/) is the number worth counting. A [weekly pipeline review that audits buyer commitments](/notes/pipeline-inspection-cadence/) surfaces it faster than any dashboard rebuild.
+The [buyer commitment evidence behind each stage exit](/notes/pipeline-stages-buyer-commitment/) is the number worth counting. A [weekly pipeline review that audits buyer commitments](/notes/pipeline-inspection-cadence/) surfaces it faster than any dashboard rebuild, and a full map of [sales process exit criteria and handoff owners](/notes/b2b-sales-process-exit-criteria/) keeps early qualification tied to later stages.
 
 ## Should you measure conversion by rep or by segment?
 
