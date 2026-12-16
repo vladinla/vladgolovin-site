@@ -99,7 +99,7 @@ Preference marketing sets the shortlist early. Proof marketing decides who wins 
 
 The operating order is boring and it does not bend. Fix the claim, prove it in buyer language, install commitment gates, then turn on the demand budget.
 
-Teams get this backwards because reach is measurable and preference is argued about. A media plan has a number attached by Friday. A positioning claim has a debate attached and an owner nobody can find.
+Teams get this backwards because reach is measurable and preference is argued about. A media plan has a number attached by Friday. A positioning claim has a debate attached and an owner nobody can find. Meanwhile, [gated lead capture inflates mql volume](/notes/demand-generation-lead-capture-verdict/) while enterprise pipeline starves.
 
 ### Fix the claim before the budget
 
@@ -118,5 +118,3 @@ Stage labels are internal optimism. [Stage exits that require documented buyer c
 Turn on reach last. When the claim is repeatable and the gates hold, more ads and outbound multiply a decision buyers already prefer instead of teaching them to forget you.
 
 If you want a second set of eyes on the sequence, [scope a positioning before demand audit](/work/revenue/) and we will test the claim against real buyer recall before anyone touches the budget.
-
-Tool call unknown:

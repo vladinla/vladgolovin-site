@@ -20,8 +20,8 @@
     "lastmod": "2026-11-24"
   },
   "/notes/b2b-positioning-before-demand-spend/": {
-    "hash": "8e0994a0d32b0c7d2d3c6dceb8ba2324d9c2c98e8a24cf08c31c2b4ffaecf6bd",
-    "lastmod": "2026-12-15"
+    "hash": "74d12423e98c41cf56abac3c7d759c51819a98aad7feb78acd52169c0c5560f6",
+    "lastmod": "2026-12-16"
   },
   "/notes/b2b-sales-process-exit-criteria/": {
     "hash": "d9405fa5993495c26b939be09ff8cdd41ddbaed259429ace8a0d4a740bba8938",
@@ -32,8 +32,8 @@
     "lastmod": "2026-12-12"
   },
   "/notes/channel-enablement-partner-readiness/": {
-    "hash": "e58f152a87a82ff0bb0fdc260f5556bce1f546e15eb89da7d80fad818f19015e",
-    "lastmod": "2026-12-14"
+    "hash": "62557790d1123f6d1f501173b0372319e3c6f7e2a2927eaa1d958e44c472f1e2",
+    "lastmod": "2026-12-16"
   },
   "/notes/commercial-systems-beat-heroics/": {
     "hash": "d9a5f3cb4bf8fde445b1c437c5a4fea730594146b086f3b3e7aea7715d354f7d",
@@ -141,6 +141,14 @@
   },
   "/notes/international-b2b-messaging-localization-trap/": {
     "hash": "623dfc3128d1e6a9e76b016141430ca1dd4392447c0d97d0263842e71e274ced",
+    "lastmod": "2026-12-16"
+  },
+  "/notes/demand-generation-lead-capture-verdict/": {
+    "hash": "8f03cdf7fc48adb38753b5d53225970df0592a653a1a6bc640a3c1c39e088364",
+    "lastmod": "2026-12-16"
+  },
+  "/notes/mql-sql-handoff-revenue-leak/": {
+    "hash": "9b246c8e661e8f4d9d921b9dfddd18704ff46c1625b7fc6164d62170377e3e32",
     "lastmod": "2026-12-16"
   }
 }

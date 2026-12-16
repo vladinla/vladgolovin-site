@@ -629,8 +629,9 @@
         "workshops-enablement"
       ],
       "sourceType": "editorial-mix",
-      "status": "pending",
-      "createdAt": "2026-12-14"
+      "status": "published",
+      "createdAt": "2026-12-14",
+      "publishedAt": "2026-12-16T19:04:40.004Z"
     },
     {
       "id": "revenue-revenue-forecast-commit-discipline",
@@ -710,8 +711,9 @@
         "b2b-payments-infra-gtm"
       ],
       "sourceType": "editorial-mix",
-      "status": "pending",
-      "createdAt": "2026-12-14"
+      "status": "published",
+      "createdAt": "2026-12-14",
+      "publishedAt": "2026-12-16T19:01:34.326Z"
     },
     {
       "id": "markets-b2b-partner-marketing-pipeline-discipline",

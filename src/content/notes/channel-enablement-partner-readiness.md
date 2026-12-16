@@ -103,7 +103,7 @@ This matters more when you are dealing with [distributors who already own the bu
 
 Split the dashboard in half and be honest about which half you have been reporting. Attendance metrics measure your own activity routed through a partner logo: completion rates, logins, badge counts, downloads, satisfaction scores. None of them say whether a rep can close.
 
-Readiness metrics live inside deals. Solo-close ratio, share of partner-led calls with nobody from your team present, discount depth on partner-led deals, escalation rate to your team, win rate against the named competitor, time from first contact to first unassisted close. Pick two and stop reporting the rest.
+Readiness metrics live inside deals, much like the discipline behind closing the [marketing to sales handoff gap](/notes/mql-sql-handoff-revenue-leak/). Solo-close ratio, share of partner-led calls with nobody from your team present, discount depth on partner-led deals, escalation rate to your team, win rate against the named competitor, time from first contact to first unassisted close. Pick two and stop reporting the rest.
 
 The table reinterprets the numbers most channel dashboards already produce. Read the third column slowly. It usually explains why the first column keeps looking fine.
 
