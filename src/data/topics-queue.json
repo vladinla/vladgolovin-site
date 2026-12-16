@@ -608,8 +608,9 @@
         "lexxpluss-us-entry"
       ],
       "sourceType": "editorial-mix",
-      "status": "pending",
-      "createdAt": "2026-12-14"
+      "status": "published",
+      "createdAt": "2026-12-14",
+      "publishedAt": "2026-12-16T07:05:15.787Z"
     },
     {
       "id": "systems-mql-sql-handoff-revenue-leak",

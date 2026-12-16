@@ -84,7 +84,7 @@ The integrator row is the one people skip. In most industrial sales the integrat
 
 Domestic supply share is the filter nobody puts on slide one. Chinese manufacturers now supply more than half of their home market, up from roughly a quarter a decade earlier.
 
-At Hilti's Liechtenstein headquarters I ran energy-sector business across six Southeast Asian countries. The regional slide showed one number. Those six countries behaved like six markets with six buying calendars.
+At Hilti's Liechtenstein headquarters I ran energy-sector business across six Southeast Asian countries. The regional slide showed one number. Those six countries behaved like six markets with six buying calendars, where [translated copy is not buyer proof](/notes/international-b2b-messaging-localization-trap/).
 
 To [scope a territory demand audit](/work/markets/) that survives contact with a regional sales team, start with accounts rather than aggregates.
 
