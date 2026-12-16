@@ -88,9 +88,9 @@ async function callOpenAICompatible({
 
 /**
  * 3-tier failover chain:
- * 1. PlusVibe deepseek-v4.1-flash-1017
- * 2. Refuseless deepseek-v4.1-flash-fast
- * 3. CloseRouter deepseek/deepseek-v4.1-flash-1017
+ * 1. Refuseless deepseek-v4.1-flash-1214
+ * 2. PlusVibe deepseek-v4.1-flash-1214
+ * 3. CloseRouter deepseek/deepseek-v4.1-flash-1214
  */
 async function callWithFallback({ system, user, temperature, maxTokens, json = false }) {
   const cfg = getPipelineConfig();

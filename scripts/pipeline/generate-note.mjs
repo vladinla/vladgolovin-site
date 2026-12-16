@@ -224,8 +224,8 @@ export async function generateNextNote({ cluster = null, topicId = null, publish
 
   const today = new Date().toISOString().slice(0, 10);
 
-  // Step 2: Stage 1 Blueprint (PlusVibe deepseek-v4.1-flash-1017 at temp 0.5, failover to Refuseless)
-  console.log('[generate] Stage 1: Building commercial blueprint via PRIMARY (temp 0.5)...');
+  // Step 2: Stage 1 Blueprint (Refuseless deepseek-v4.1-flash-1214 at temp 0.5, failover to PlusVibe)
+  console.log(`[generate] Stage 1: Building commercial blueprint via ${cfg.primary.name}/${cfg.primary.model} (temp 0.5)...`);
   const stage1System = `You are Vlad Golovin's Stage 1 Commercial Architect.
 Use this Cognitive DNA to structure a sharp, evidence-first B2B article blueprint (no prose yet):
 
@@ -285,8 +285,8 @@ Output a crisp blueprint containing:
   });
   console.log(`[generate] Stage 1 complete via ${stage1Res.provider}/${stage1Res.model}.`);
 
-  // Step 3: Stage 2 Native EN Prose (PlusVibe deepseek-v4.1-flash-1017 at temp 1.0, failover to Refuseless)
-  console.log(`[generate] Stage 2: Rendering full Astro markdown article via PRIMARY (temp ${cfg.copyTemperature})...`);
+  // Step 3: Stage 2 Native EN Prose (Refuseless deepseek-v4.1-flash-1214 at temp 1.0, failover to PlusVibe)
+  console.log(`[generate] Stage 2: Rendering full Astro markdown article via ${cfg.primary.name}/${cfg.primary.model} (temp ${cfg.copyTemperature})...`);
   const stage2System = `You are writing as Vlad Golovin for vladgolovin.com. Follow this English voice spec natively:
 
 ${voiceEn}

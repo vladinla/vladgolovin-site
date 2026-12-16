@@ -13,7 +13,7 @@ const CLUSTERS = ['revenue', 'markets', 'systems'];
 function humanizeError(rawErr) {
   const msg = String(rawErr || '');
   if (/All configured LLM providers failed/i.test(msg)) {
-    return 'All three AI writing providers (PlusVibe, Refuseless, CloseRouter) failed or timed out. Check API balances or provider status.';
+    return 'All three AI writing providers (Refuseless, PlusVibe, CloseRouter) failed or timed out. Check API balances or provider status.';
   }
   if (/HTTP 401|HTTP 403|Missing API key/i.test(msg)) {
     return 'An AI provider rejected the API key (or a key is missing). Check the API keys on the server.';

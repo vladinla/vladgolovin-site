@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getPipelineConfig } from './env.mjs';
 import { callOps, extractJson } from './llm.mjs';
 import { searchClusterNews, searchClusterPaa } from './search.mjs';
 
@@ -280,7 +281,8 @@ RAW SEEDS:
 
 Return the JSON object with "topics" now.`;
 
-  console.log('[radar] Filtering and structuring topics via OPS_MODEL (PlusVibe deepseek-v4.1-flash-1017)...');
+  const cfg = getPipelineConfig();
+  console.log(`[radar] Filtering and structuring topics via OPS_MODEL (${cfg.primary.name}/${cfg.primary.model})...`);
   const res = await callOps({
     system: systemPrompt,
     user: userPrompt,
@@ -288,6 +290,7 @@ Return the JSON object with "topics" now.`;
     maxTokens: 16000,
     json: true,
   });
+  console.log(`[radar] Topic structuring complete via ${res.provider}/${res.model}.`);
 
   const parsed = extractJson(res.text);
   const rawTopics = Array.isArray(parsed?.topics) ? parsed.topics : [];

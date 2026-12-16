@@ -27,26 +27,39 @@ export function loadEnv(envPath = path.resolve('.env')) {
   }
 }
 
+function resolveProviderApiKey(providerName) {
+  const normalized = String(providerName || '')
+    .trim()
+    .toUpperCase()
+    .replace(/[^A-Z0-9]+/g, '_');
+  if (!normalized) return '';
+  return process.env[`${normalized}_API_KEY`] || '';
+}
+
 export function getPipelineConfig() {
   loadEnv();
+  const primaryName = process.env.PRIMARY_PROVIDER || 'refuseless';
+  const fallback1Name = process.env.FALLBACK1_PROVIDER || 'plusvibe';
+  const fallback2Name = process.env.FALLBACK2_PROVIDER || 'closerouter';
+
   const providers = [
     {
-      name: process.env.PRIMARY_PROVIDER || 'plusvibe',
-      baseUrl: (process.env.PRIMARY_BASE_URL || 'https://plusvibeapi.ru/v1').replace(/\/+$/, ''),
-      model: process.env.PRIMARY_MODEL || 'deepseek-v4.1-flash-1017',
-      apiKey: process.env.PLUSVIBE_API_KEY || '',
+      name: primaryName,
+      baseUrl: (process.env.PRIMARY_BASE_URL || 'https://api.refuseless.com/v1').replace(/\/+$/, ''),
+      model: process.env.PRIMARY_MODEL || 'deepseek-v4.1-flash-1214',
+      apiKey: resolveProviderApiKey(primaryName),
     },
     {
-      name: process.env.FALLBACK1_PROVIDER || 'refuseless',
-      baseUrl: (process.env.FALLBACK1_BASE_URL || 'https://api.refuseless.com/v1').replace(/\/+$/, ''),
-      model: process.env.FALLBACK1_MODEL || 'deepseek-v4.1-flash-fast',
-      apiKey: process.env.REFUSELESS_API_KEY || '',
+      name: fallback1Name,
+      baseUrl: (process.env.FALLBACK1_BASE_URL || 'https://plusvibeapi.ru/v1').replace(/\/+$/, ''),
+      model: process.env.FALLBACK1_MODEL || 'deepseek-v4.1-flash-1214',
+      apiKey: resolveProviderApiKey(fallback1Name),
     },
     {
-      name: process.env.FALLBACK2_PROVIDER || 'closerouter',
+      name: fallback2Name,
       baseUrl: (process.env.FALLBACK2_BASE_URL || 'https://api.closerouter.dev/v1').replace(/\/+$/, ''),
-      model: process.env.FALLBACK2_MODEL || 'deepseek/deepseek-v4.1-flash-1017',
-      apiKey: process.env.CLOSEROUTER_API_KEY || '',
+      model: process.env.FALLBACK2_MODEL || 'deepseek/deepseek-v4.1-flash-1214',
+      apiKey: resolveProviderApiKey(fallback2Name),
     },
   ];
 
