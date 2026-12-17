@@ -144,11 +144,15 @@
     "lastmod": "2026-12-16"
   },
   "/notes/demand-generation-lead-capture-verdict/": {
-    "hash": "8f03cdf7fc48adb38753b5d53225970df0592a653a1a6bc640a3c1c39e088364",
-    "lastmod": "2026-12-16"
+    "hash": "4a741ace08282bebd30c20f47102e68d32c8157e14df7d5f40ae6f531de27abc",
+    "lastmod": "2026-12-17"
   },
   "/notes/mql-sql-handoff-revenue-leak/": {
     "hash": "9b246c8e661e8f4d9d921b9dfddd18704ff46c1625b7fc6164d62170377e3e32",
     "lastmod": "2026-12-16"
+  },
+  "/notes/revenue-forecast-commit-discipline/": {
+    "hash": "1cc9ebd015b52239b90439dd9e19670e83fd109279925b9b2f84a5980b6c6c96",
+    "lastmod": "2026-12-17"
   }
 }

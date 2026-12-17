@@ -58,7 +58,7 @@ The first two conditions describe most enterprise deals. When I built B2B sales,
 
 The gate captured the analyst. The analyst did not carry the deal. Somewhere in the CRM sat a record with a timestamp proving curiosity, and no evidence that anyone with signing authority had read the thing.
 
-Follow the record downstream and the damage compounds. A form-sourced lead arrives with no committed next step, so the first qualification call quietly turns into a discovery call at your expense. Sales ends up paying for marketing's missing homework, and the postmortem blames lead quality.
+Follow the record downstream and the damage compounds. A form-sourced lead arrives with no committed next step, so the first qualification call becomes a discovery call, and [if reps grade their own deals](/notes/revenue-forecast-commit-discipline/) the forecast is an opinion with a spreadsheet. Sales ends up paying for marketing's missing homework, and the postmortem blames lead quality.
 
 Buyers also research you long before a rep is in the room, which every seller who has taken an inbound call already knows. The form did not reveal intent. It confirmed intent you could have earned by being findable.
 
