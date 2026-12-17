@@ -103,7 +103,7 @@ The diagnostic that matters is the gap between what leadership sees and what the
 
 Marketing is paid for records, sales is paid for closed revenue. That is not a personality conflict, it is a scoreboard conflict, and no alignment workshop outranks a bonus plan. Change the payout or change the metric, otherwise you keep paying for the behavior you complain about in the review.
 
-The other half of the fix sits upstream. No amount of demand spend rescues a story the market cannot repeat, which is [why positioning has to be settled before the demand budget scales](/notes/b2b-positioning-before-demand-spend/).
+The other half of the fix sits upstream. No amount of demand spend rescues a story the market cannot repeat, which is [why positioning has to be settled before the demand budget scales](/notes/b2b-positioning-before-demand-spend/). Adding more leads also stalls when delivery capacity is the binding constraint, the same reason [realistic business coach revenue growth expectations](/notes/business-coach-revenue-growth-expectations/) start with capacity and decision ownership rather than promised percentages.
 
 If a metric can be produced by a gate and an intern, it will be.
 
