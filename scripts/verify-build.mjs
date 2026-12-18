@@ -112,6 +112,18 @@ function extractBalancedDiv(html, className) {
   return null;
 }
 
+function resolveDistTarget(pathname) {
+  const clean = pathname.split('#')[0].split('?')[0];
+  if (!clean || clean === '/') {
+    return fs.existsSync(path.join(distDir, 'index.html'));
+  }
+  const relPath = clean.replace(/^\//, '');
+  const asFile = path.join(distDir, relPath);
+  if (fs.existsSync(asFile) && fs.statSync(asFile).isFile()) return true;
+  if (fs.existsSync(path.join(distDir, relPath, 'index.html'))) return true;
+  return false;
+}
+
 const files = walk(distDir);
 const articleInboundCount = new Map();
 const articleDates = new Map();
@@ -247,6 +259,53 @@ for (const file of files) {
   if (html.includes('example.com')) errors.push(`${rel}: placeholder example.com found`);
   if (/\bRussia\b|\bРоссия\b|\bРоссии\b|\bРоссию\b|\bOKA\b|\bОКА\b/i.test(html)) {
     errors.push(`${rel}: contains forbidden location/agency mention`);
+  }
+
+  // 7b. Site-wide internal link, trailing slash, and local asset existence checks
+  for (const m of html.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+    const href = m[1].trim();
+    const anchor = stripTags(m[2]);
+    if (
+      !href ||
+      href.startsWith('#') ||
+      href.startsWith('mailto:') ||
+      href.startsWith('tel:') ||
+      href.startsWith('javascript:')
+    ) {
+      continue;
+    }
+    if (href.startsWith('/')) {
+      const clean = href.split('#')[0].split('?')[0];
+      if (!resolveDistTarget(clean)) {
+        errors.push(`${rel}: broken internal link "${href}" (anchor: "${anchor}") -> target does not exist in dist/`);
+      } else if (clean !== '/' && !/\.[a-z0-9]+$/i.test(clean) && !clean.endsWith('/')) {
+        errors.push(`${rel}: internal link missing trailing slash "${href}" (expected "${clean}/")`);
+      }
+    } else if (/^https?:\/\/vladgolovin\.com(\/|$)/i.test(href)) {
+      if (href.toLowerCase().startsWith('http://')) {
+        errors.push(`${rel}: insecure http:// self-link "${href}" (use https:// or root-relative)`);
+      }
+      try {
+        const u = new URL(href);
+        if (!resolveDistTarget(u.pathname)) {
+          errors.push(`${rel}: broken internal link "${href}" (anchor: "${anchor}") -> target does not exist in dist/`);
+        } else if (u.pathname !== '/' && !/\.[a-z0-9]+$/i.test(u.pathname) && !u.pathname.endsWith('/')) {
+          errors.push(`${rel}: internal link missing trailing slash "${href}" (expected "${u.pathname}/")`);
+        }
+      } catch {
+        errors.push(`${rel}: malformed self-link "${href}"`);
+      }
+    } else if (!/^https?:\/\//i.test(href)) {
+      errors.push(`${rel}: malformed or relative href "${href}" (use root-relative /path/ or full https:// URL)`);
+    }
+  }
+
+  for (const m of html.matchAll(/<(?:img|script|link)\b[^>]*(?:src|href)="(\/[^"#?]+)"/gi)) {
+    const ref = m[1].trim();
+    if (ref === '/') continue;
+    if (!resolveDistTarget(ref)) {
+      errors.push(`${rel}: missing local asset or route reference "${ref}"`);
+    }
   }
 
   // 8. Article-specific hard rules
@@ -416,10 +475,16 @@ for (const file of files) {
       }
 
       // Contextual internal links inside .article-body
-      const internalLinks = [...bodyHtml.matchAll(/<a\b[^>]*href="(\/[^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)].map((m) => ({
-        href: m[1].endsWith('/') ? m[1] : `${m[1]}/`,
-        anchor: stripTags(m[2]),
-      }));
+      const internalLinks = [...bodyHtml.matchAll(/<a\b[^>]*href="(\/[^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)].map((m) => {
+        const rawHref = m[1].trim();
+        const cleanHref = rawHref.split('#')[0].split('?')[0];
+        const normalizedHref = cleanHref.endsWith('/') ? cleanHref : `${cleanHref}/`;
+        return {
+          rawHref,
+          href: normalizedHref,
+          anchor: stripTags(m[2]),
+        };
+      });
 
       const uniqueTargets = new Set(internalLinks.map((l) => l.href));
       if (internalLinks.length < 4 || internalLinks.length > 7) {
@@ -429,7 +494,7 @@ for (const file of files) {
       const hasHub = [...uniqueTargets].some((h) => /^\/notes\/(revenue|markets|systems)\/$/.test(h));
       const hasWork = [...uniqueTargets].some((h) => /^\/work\/(revenue|markets|systems)\/$/.test(h));
       const siblingLinks = [...uniqueTargets].filter(
-        (h) => /^\/notes\/[a-z0-9-]+\/$/.test(h) && !/^\/notes\/(revenue|markets|systems)\/$/.test(h) && h !== expectedPath
+        (h) => articleInboundCount.has(h) && h !== expectedPath
       );
 
       if (!hasHub) errors.push(`${rel}: missing contextual link up to cluster hub (/notes/{cluster}/)`);
@@ -497,6 +562,18 @@ if (fs.existsSync(robotsPath)) {
   for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Bingbot']) {
     if (!robotsTxt.includes(bot)) {
       errors.push(`dist/robots.txt missing explicit crawler allow entry for ${bot}`);
+    }
+  }
+}
+
+for (const manifestName of ['llms.txt', 'rss.xml']) {
+  const manifestPath = path.join(distDir, manifestName);
+  if (!fs.existsSync(manifestPath)) continue;
+  const manifestContent = fs.readFileSync(manifestPath, 'utf8');
+  for (const m of manifestContent.matchAll(/https?:\/\/vladgolovin\.com(\/[^\s)"'<]*)/gi)) {
+    const pathname = m[1].split('#')[0].split('?')[0] || '/';
+    if (!resolveDistTarget(pathname)) {
+      errors.push(`dist/${manifestName}: broken internal URL "https://vladgolovin.com${m[1]}" -> target does not exist in dist/`);
     }
   }
 }

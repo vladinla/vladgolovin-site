@@ -194,6 +194,11 @@ export async function generateNextNote({ cluster = null, topicId = null, publish
   console.log(`========================================`);
 
   const { notes: corpusNotes, usedAnchorPairs } = scanCorpus();
+  const validInternalHrefs = [
+    `/notes/${topic.cluster}/`,
+    `/work/${topic.cluster}/`,
+    ...corpusNotes.map((n) => `/notes/${n.slug}/`),
+  ];
 
   // Step 1: Live-verify 3 high-authority external URLs
   console.log('[generate] Live-verifying high-authority external sources (HTTP 200 check)...');
@@ -249,6 +254,8 @@ TOPIC:
 
 VERIFIED VLAD FACTS TO WEAVE IN (declare these exact factIds in frontmatter):
 ${JSON.stringify(selectedFacts, null, 2)}
+
+CRITICAL: factIds (such as "lexxpluss-us-entry" or "nippon-oil-brazil") are ONLY YAML metadata keys from facts.json. They are NOT article URLs. NEVER link to /notes/<factId>/. Every internal link MUST be copied verbatim (including trailing slash) from EXISTING SITE PAGES below.
 
 LIVE-VERIFIED HIGH-AUTHORITY EXTERNAL SOURCES (use 1 to 3 of these exact URLs; use their excerpts/descriptions for real verified numbers):
 ${JSON.stringify(verifiedSources, null, 2)}
@@ -324,13 +331,16 @@ HARD BUILD-GATE RULES (YOUR OUTPUT IS TESTED BY AN AUTOMATED COMPILER):
 4. Visuals: Include ONE semantic <figure> containing an inline <svg viewBox="0 0 680 180" role="img" xmlns="http://www.w3.org/2000/svg">...</svg> and a <figcaption>...</figcaption>, PLUS one rich 4-column markdown <table> (like Signal | What Leadership Sees | What Is Actually Happening | Structural Fix) AND one <div class="callout"> diagnostic box. HARD THEME RULE: NEVER put a dark background <rect> inside <svg> (keep SVG background transparent/white, use #0B1221 dark ink/primary bars, #2563EB accent blue bars, #3B475C labels, #6B788E IBM Plex Mono footnotes).
 5. Voice calibration: Do NOT sound like a corporate memo or management consultant. Write like a sharp, slightly amused B2B operator talking over coffee: concrete scenes, blunt verbs, dry understatement, human absurdity.
 5. External links: Include 1 to 3 inline markdown links ONLY from the verified live URLs provided in the blueprint. NEVER invent or guess any other external URL. Any paragraph with a percentage (%), $M/$B figure (other than Vlad's $10M+ / $20B), or "survey"/"study"/"according to" MUST contain an inline https:// link in that same paragraph. If a specific statistic is not backed by the verified live URLs provided, do NOT include that number; instead either use a stat that IS in the verified URLs or state the point qualitatively without numbers or "survey"/"study"/"according to" phrasing.
-6. Internal links: Include 4 to 6 contextual markdown links SPREAD NATURALLY ACROSS DIFFERENT SECTIONS (never dump multiple links into the final sentence): 1 to /notes/${topic.cluster}/, 1 to /work/${topic.cluster}/, and 2 to 3 to existing /notes/[slug]/ articles. Use fresh descriptive anchors (never "read more", "click here", "here", "this article").
+6. Internal links: Include 4 to 6 contextual markdown links SPREAD NATURALLY ACROSS DIFFERENT SECTIONS (never dump multiple links into the final sentence): 1 to /notes/${topic.cluster}/, 1 to /work/${topic.cluster}/, and 2 to 3 to existing /notes/[slug]/ articles. Every internal href MUST include a trailing slash and MUST be copied verbatim from the VALID INTERNAL URLS list in the user prompt. NEVER invent a /notes/[slug]/ URL or turn a factId into a URL. Use fresh descriptive anchors (never "read more", "click here", "here", "this article").
 7. Independent quotability: Never write "as mentioned above", "as stated earlier", "as noted above", "see above", or "as discussed above".
 8. Language & formatting bans: Use American English spelling (behavior, organization, color, theater). ZERO em dashes (—), ZERO guillemets («/»), ZERO mentions of Russia or OKA, ZERO career years/timelines, ZERO invented percentages in prose paragraphs.`;
 
   const stage2User = `Render the complete, publication-ready Astro markdown file from this Stage 1 Blueprint:
 
-${stage1Res.text}`;
+${stage1Res.text}
+
+VALID INTERNAL URLS (COPY VERBATIM WITH TRAILING SLASH; NEVER INVENT SLUGS OR USE factIds AS URLS):
+${JSON.stringify(validInternalHrefs)}`;
 
   const stage2Res = await callCopy({
     system: stage2System,
@@ -405,6 +415,7 @@ HARD RULES:
 - Paragraphs: max 4 sentences and under 65 words.
 - Zero em dashes, zero guillemets, zero Russia/OKA mentions.
 - Only use external URLs from the verified list below.
+- For any broken internal link or missing trailing slash error, replace the href with an exact valid URL (with trailing slash) from VALID INTERNAL URLS below. Never turn a factId into a /notes/ URL.
 - For any "unsourced statistical claim" error: if a URL in LIVE VERIFIED EXTERNAL URLS directly supports that claim, add the inline https:// markdown link in that same paragraph. Otherwise, do NOT keep an unlinked statistic: either swap it for a verified fact + link from LIVE VERIFIED EXTERNAL URLS, or rewrite that sentence/paragraph into a qualitative operator point with zero percentages (%), zero $M/$B figures, and zero "according to" / "survey" / "study" phrasing.
 Return ONLY the full corrected markdown file (no fences, no commentary).`;
 
@@ -413,6 +424,9 @@ ${buildResult.output.slice(-2500)}
 
 LIVE VERIFIED EXTERNAL URLS:
 ${JSON.stringify(verifiedSources)}
+
+VALID INTERNAL URLS (COPY VERBATIM WITH TRAILING SLASH):
+${JSON.stringify(validInternalHrefs)}
 
 ALREADY USED SITE-WIDE ANCHOR PAIRS (DO NOT DUPLICATE):
 ${JSON.stringify([...usedAnchorPairs])}

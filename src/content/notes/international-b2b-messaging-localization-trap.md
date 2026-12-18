@@ -97,9 +97,9 @@ In practice that means the US version leads with references and pilot economics,
 
 Assuming market conditions is how a regional plan gets expensive fast. The [ITA Country Commercial Guides](https://www.trade.gov/country-commercial-guides) cover market conditions, opportunities, and regulations across more than 70 major markets. Read the relevant guide before rewriting a single page, because it tells you what local buyers benchmark and which regulations they expect you to have already handled.
 
-The US entry work for an industrial hybrid AMR maker was the clearest version of this lesson I have seen up close. Zero to one meant owning sales, marketing, strategy, hiring, and partner channels at the same time. None of it moved until the proof sat on American ground, and the [US entry notes](/notes/lexxpluss-us-entry) trace that rebuild.
+The US entry work for an industrial hybrid AMR maker was the clearest version of this lesson I have seen up close. Zero to one meant owning sales, marketing, strategy, hiring, and partner channels at the same time. None of it moved until the proof sat on American ground, and the [US entry notes](/notes/us-entry-commercial-proof-sequence/) trace that rebuild.
 
-The Brazil engagement ran the same principle from the distribution side. Building distribution channels and local marketing execution on the ground in South America meant the proof had to sit with people physically present in the region. The [Brazil distribution work](/notes/nippon-oil-brazil) is a decent template for that pattern.
+The Brazil engagement ran the same principle from the distribution side. Building distribution channels and local marketing execution on the ground in South America meant the proof had to sit with people physically present in the region. The [Brazil distribution work](/notes/international-business-expansion-strategy-guide/) is a decent template for that pattern.
 
 ## What local proof assets close the first regional accounts?
 
