@@ -672,8 +672,9 @@
         "petrofac-cis"
       ],
       "sourceType": "social-archive",
-      "status": "pending",
-      "createdAt": "2026-12-09"
+      "status": "published",
+      "createdAt": "2026-12-09",
+      "publishedAt": "2026-12-18T07:04:52.939Z"
     },
     {
       "id": "systems-commission-plan-margin-discipline",

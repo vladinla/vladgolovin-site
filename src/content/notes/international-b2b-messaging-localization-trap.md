@@ -115,7 +115,7 @@ Buyers want to know who installs the system and who fixes it at two in the morni
 
 ### Proof asset 3: channel proof and partner readiness
 
-Partners matter when they open doors and carry service capability. A signed agreement with a partner who will never let you near the account is decoration. Test readiness with a direct question about who they will introduce you to in the first two weeks.
+Partners matter when they open doors and carry service capability. A signed agreement with a partner who will never let you near the account is decoration, and so is [a distributor promising the whole region](/notes/frontier-market-partner-diligence/). Test readiness with a direct question about who they will introduce you to in the first two weeks.
 
 ### Proof asset 4: risk language for the buying committee
 
