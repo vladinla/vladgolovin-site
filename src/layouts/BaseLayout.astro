@@ -54,7 +54,7 @@ const allSchemas = hasPersonSchema ? schemas : [PERSON_SCHEMA, ...schemas];
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="yandex-verification" content="c670c59a18b165d5" />
+  {pathname === '/' && <meta name="yandex-verification" content="c670c59a18b165d5" />}
   {noindex ? (
     <meta name="robots" content="noindex, follow" />
   ) : (
