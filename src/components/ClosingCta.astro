@@ -1,6 +1,6 @@
 ---
 import { SITE, UI } from '../config/site';
-import { RU, type Locale } from '../i18n/locale';
+import { dictFor, type Locale } from '../i18n/locale';
 
 interface Props {
   heading: string;
@@ -11,15 +11,15 @@ interface Props {
 }
 
 const { heading, body, showLinkedin = true, showReassurance = true, locale = 'en' } = Astro.props;
-const t = locale === 'ru' ? RU : UI;
-const reassuranceMain =
-  locale === 'ru'
-    ? RU.closing.reassuranceMain
-    : 'No polished brief needed. Send the problem as it stands. Direct email is fastest; I usually reply within 48 hours.';
-const reassuranceFilter =
-  locale === 'ru'
-    ? RU.closing.reassuranceFilter
-    : 'Best for founders and commercial leaders facing a live revenue, market-entry, or sales-system bottleneck.';
+const d = dictFor(locale);
+const ctaLabel = d ? d.ctaLabel : UI.ctaLabel;
+const linkedinLabel = d ? d.linkedinLabel : UI.linkedinLabel;
+const reassuranceMain = d
+  ? d.closing.reassuranceMain
+  : 'No polished brief needed. Send the problem as it stands. Direct email is fastest; I usually reply within 48 hours.';
+const reassuranceFilter = d
+  ? d.closing.reassuranceFilter
+  : 'Best for founders and commercial leaders facing a live revenue, market-entry, or sales-system bottleneck.';
 ---
 <section>
   <div class="wrap">
@@ -39,10 +39,10 @@ const reassuranceFilter =
         )}
       </div>
       <div class="closing-actions">
-        <a class="btn btn-chat" href={SITE.ctaHref}>{t.ctaLabel} ↗</a>
+        <a class="btn btn-chat" href={SITE.ctaHref}>{ctaLabel} ↗</a>
         {showLinkedin && (
           <a class="btn btn-ghost" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
-            {t.linkedinLabel} ↗
+            {linkedinLabel} ↗
           </a>
         )}
       </div>

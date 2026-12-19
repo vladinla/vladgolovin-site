@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ClosingCta from '../../../components/ClosingCta.astro';
+import Testimonials from '../../../components/Testimonials.astro';
+import Icons from '../../../components/Icons.astro';
+import { buildBreadcrumbSchema } from '../../../config/site';
+import { JA } from '../../../i18n/locale';
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'ホーム', href: '/ja/' },
+  { name: 'サービス', href: '/ja/work/' },
+]);
+---
+<BaseLayout
+  title="B2B向け商業サービス：売上診断・海外市場参入・営業仕組みの再構築"
+  description="範囲を固定した3つの仕事：売上エンジン診断、ゼロからの海外市場参入、そして商業の仕組みの再構築。売上$1Mから$20MのB2B企業向けに、まず制約を見つけ、次に作り直します。提案の演出も、曖昧な月額契約もありません。まず制約を見つけ、チームが実行できる計画に落とし込みます。診断から始めることも可能です。"
+  ogImage="/og/work.png"
+  schemas={[breadcrumbSchema]}
+  locale="ja"
+>
+  <section class="sec">
+    <div class="wrap">
+      <div class="kicker">サービス</div>
+      <h1 class="page-h1">3つの入口。1つの方法。</h1>
+      <p class="sec-sub">
+        売上$1Mから$20MのB2B企業向けに、範囲を固定した商業コンサルティングを提供します。止まったパイプライン、新しく開く地域、創業者で詰まっている営業チーム。まず制約を見つけ、次に作り直します。提案の演出も、曖昧な月額契約もありません。
+      </p>
+      <h2 class="sub-h2">範囲を固定した商業プロジェクト</h2>
+      <ul class="doors">
+        <li>
+          <a class="door door-revenue" href="/ja/work/revenue/">
+            <Icons name="gauge" />
+            <span class="num">01 / 売上エンジン</span>
+            <h3>止まったパイプラインを診断する</h3>
+            <p>2週間、固定範囲。本当の制約、作り直した商談プロセス、チームが実行できる90日計画を渡します。</p>
+            <span class="go">開く →</span>
+          </a>
+        </li>
+        <li>
+          <a class="door door-markets" href="/ja/work/markets/">
+            <Icons name="globe" />
+            <span class="num">02 / 海外市場参入</span>
+            <h3>新しい地域を正しく開く</h3>
+            <p>流通の設計、パートナーマップ、価格の考え方、最初の売上までの計画。米国、日本、東南アジアの現場から。</p>
+            <span class="go">開く →</span>
+          </a>
+        </li>
+        <li>
+          <a class="door door-systems" href="/ja/work/systems/">
+            <Icons name="gear" />
+            <span class="num">03 / 仕組み</span>
+            <h3>あなたがいなくても回る仕組みにする</h3>
+            <p>営業プロセス、CRM、現場の武器、自動化。創業者がボトルネックでなくなる状態を、根性ではなく設計で作ります。</p>
+            <span class="go">開く →</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <Testimonials surface kicker={JA.testimonials.kicker} heading={JA.testimonials.heading} note={JA.testimonials.note} />
+
+  <ClosingCta
+    locale="ja"
+    heading="どの入口か分かりませんか？"
+    body="そのための診断です。2週間、1つの制約、演出はゼロ。"
+  />
+</BaseLayout>

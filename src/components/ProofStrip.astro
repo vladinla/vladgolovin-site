@@ -1,6 +1,6 @@
 ---
 import { FACTS, type ClusterKey } from '../config/site';
-import { RU, type Locale } from '../i18n/locale';
+import { dictFor, type Locale } from '../i18n/locale';
 
 type FactId = keyof typeof FACTS.verifiedFacts;
 
@@ -12,21 +12,22 @@ interface Props {
 }
 
 const { cluster, heading = 'Relevant proof', factIds, locale = 'en' } = Astro.props;
+const d = dictFor(locale);
 
 const items = factIds
   .map((id) => {
     const base = FACTS.verifiedFacts[id];
-    const ru = locale === 'ru' ? RU.proof.facts[id] : undefined;
+    const localized = d ? d.proof.facts[id] : undefined;
     return {
       id,
       organization: base.organization,
-      market: ru ? ru.market : base.market,
-      summary: ru ? ru.summary : base.summary,
+      market: localized ? localized.market : base.market,
+      summary: localized ? localized.summary : base.summary,
     };
   })
   .filter((item) => Boolean(item.organization));
 
-const eyebrow = locale === 'ru' ? RU.proof.eyebrow : 'VERIFIED RECORD';
+const eyebrow = d ? d.proof.eyebrow : 'VERIFIED RECORD';
 ---
 <section class={`proof-block proof-${cluster}`} aria-label={heading}>
   <div class="proof-head">

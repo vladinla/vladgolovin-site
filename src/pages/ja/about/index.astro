@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ClosingCta from '../../../components/ClosingCta.astro';
+import Testimonials from '../../../components/Testimonials.astro';
+import Flags from '../../../components/Flags.astro';
+import { buildBreadcrumbSchema } from '../../../config/site';
+import { JA } from '../../../i18n/locale';
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'ホーム', href: '/ja/' },
+  { name: 'プロフィール', href: '/ja/about/' },
+]);
+---
+<BaseLayout
+  title="Vlad Golovinの経歴：B2B営業と海外市場参入の実績"
+  description="ヴラド・ゴロヴィンの経歴：20年以上、約20カ国、$10M+のB2B成約、The Gap Partnershipでの交渉研修、Shell LNG、Hilti、LexxPlussでの実務をまとめています。石油・ガスからSaaS、ロボティクスまで、現場で売上を動かしてきた記録です。具体的な数字で示します。"
+  ogImage="/og/about.png"
+  schemas={[breadcrumbSchema]}
+  locale="ja"
+>
+  <section class="sec">
+    <div class="wrap">
+      <div class="kicker">プロフィール</div>
+      <h1 class="page-h1">パンフレットの言葉ではなく、実績で。</h1>
+      <p class="sec-sub">肩書きは人を枠に押し込みます。この数字は、実際に何を作ったかを示しています。</p>
+      <div class="stats">
+        <div class="stat"><b>20+</b><span>年：営業、マーケティング、BD、GTM</span></div>
+        <div class="stat"><b>$10M+</b><span>B2B、SaaS、ロボティクス、産業機器で成約した案件</span></div>
+        <div class="stat"><b>約20</b><span>カ国：米国、日本、英国、UAE、DACH、東南アジア、ブラジル、CIS</span></div>
+        <div class="stat"><b>3</b><span>言語：英語、日本語、ロシア語</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-surface">
+    <div class="wrap">
+      <div class="kicker">実績</div>
+      <h2>断層をまたいで築いたキャリア。</h2>
+      <p class="sec-sub">石油・ガスからSaaS、ロボティクスまで。日本から米国、ドバイから東南アジアまで。業界は違っても、問いは一つです。何が本当に売上を動かすのか。</p>
+      <div class="record-grid">
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">米国・南米 · Nippon Oil</div>
+            <Flags codes={['us', 'br']} />
+          </div>
+          <h3>ENEOSをゼロから</h3>
+          <p>プレミアムな日本のモーターオイルをシカゴとロサンゼルスのB2B・B2Cチャネルに導入し、ブラジルでは現地で流通とマーケティングを構築。</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">グローバルLNG · Shell</div>
+            <Flags codes={['globe']} />
+          </div>
+          <h3>総額$20Bの現場</h3>
+          <p>大型LNGプロジェクトの商業マネージャー。グローバルBDと契約交渉で、商業チームと技術チームを橋渡しした。</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">ドバイ・CIS · Petrofac</div>
+            <Flags codes={['ae', 'globe']} />
+          </div>
+          <h3>数百万ドルのエンジニアリング契約</h3>
+          <p>東欧とCISでエンジニアリングおよび研修契約を成約した。</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">リヒテンシュタイン本社・東南アジア · Hilti</div>
+            <Flags codes={['li', 'sg', 'th']} />
+          </div>
+          <h3>6カ国のエネルギー担当</h3>
+          <p>Hiltiのリヒテンシュタイン本社（DACH）を拠点に、東南アジア6カ国のエネルギー分野ビジネスを統括した。</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">北米 · The Gap Partnership</div>
+            <Flags codes={['us', 'ca']} />
+          </div>
+          <h3>圧力下の企業間交渉</h3>
+          <p>常勤シニアコンサルタントとして、米国とカナダで大手グローバル企業向けの高強度な交渉研修を実施。ファシリテーション、実践テスト、行動フィードバックまで一貫して担当した。</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">米国・日本・CIS · Powering</div>
+            <Flags codes={['us', 'jp', 'globe']} />
+          </div>
+          <h3>営業・マーケティング効率化のディレクター</h3>
+          <p>営業、CRM、GTMの大規模プロジェクトを複数業界で設計・主導。中国勢の厳しい価格圧力の下、フランス大手DIY小売チェーンの6拠点で単独の商業立て直しも実行した。この現場のパターンが、2週間の<a href="/ja/work/revenue/">売上エンジン診断</a>の土台になっている。</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">日本 → 米国 · LexxPluss</div>
+            <Flags codes={['jp', 'us']} />
+          </div>
+          <h3>ロボットがアメリカへ</h3>
+          <p>産業用ハイブリッドAMRの米国市場進出をゼロから担当。営業、マーケティング、戦略、採用、パートナーシップを主導した。この進め方が<a href="/ja/work/markets/">海外市場参入プロジェクト</a>の構造になっている。</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">グローバル · 助言</div>
+            <Flags codes={['globe']} />
+          </div>
+          <h3>独立した実務</h3>
+          <p>途中で止まっているB2B企業向けの助言、商談のクロージング、商業研修。</p>
+        </div>
+      </div>
+
+      <h2 class="sub-h2">交渉と商業現場の研修</h2>
+      <p class="sub-p">
+        助言と商談の現場対応に加えて、企業間交渉、B2B営業、商業オンボーディング、デジタルマーケティングの現場研修を設計・実施しています。これは<a href="/ja/work/systems/">仕組みの再構築</a>の一部です。土台はThe Gap Partnershipの高強度メソッドと、9年間の営業暫定リーダーとしての経験。どのセッションも、一般的なスライドではなく、チームの実際のパイプラインと実際の反論を使って進めます。
+      </p>
+    </div>
+  </section>
+
+  <Testimonials kicker={JA.testimonials.kicker} heading={JA.testimonials.heading} note={JA.testimonials.note} />
+
+  <ClosingCta
+    locale="ja"
+    heading="面倒ごとを、そのまま持ってきてください。"
+    body="素早い明確さ。率直なコミュニケーション。提案の演出はありません。"
+  />
+</BaseLayout>

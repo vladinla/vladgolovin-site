@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ClosingCta from '../../../components/ClosingCta.astro';
+import Icons from '../../../components/Icons.astro';
+import { buildBreadcrumbSchema } from '../../../config/site';
+import { JA } from '../../../i18n/locale';
+
+const notes = (await getCollection('notes')).sort((a, b) =>
+  b.data.datePublished.localeCompare(a.data.datePublished)
+);
+
+const clusterIcon = {
+  revenue: 'chart',
+  markets: 'pin',
+  systems: 'wrench',
+} as const;
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'ホーム', href: '/ja/' },
+  { name: 'ノート', href: '/ja/notes/' },
+]);
+---
+<BaseLayout
+  title="B2Bビジネスノート：パイプライン、海外進出、営業の仕組みと自動化"
+  description="20年以上のB2B営業とGTMから生まれた現場ノート。パイプラインの診断、米国や海外市場への参入、属人的な頑張りに頼らず回る商業の仕組みと自動化について書いています。実際の商談と失敗から生まれたパターンだけを公開。本文は英語で、3つのクラスターから読めます。まずは3つの入口から読んでください。"
+  ogImage="/og/notes.png"
+  schemas={[breadcrumbSchema]}
+  locale="ja"
+>
+  <section class="sec">
+    <div class="wrap">
+      <div class="kicker">ノート</div>
+      <h1 class="page-h1">現場と商談から書いたビジネスノート。</h1>
+      <p class="sec-sub">
+        B2Bで20年やって残った習慣が一つあります。痛いうちに書くことです。ここにあるノートはすべて、実際の商談、実際の市場、実際の失敗から生まれています。どこかでお金を失わせたパターンでなければ公開しません。
+      </p>
+      <p class="sec-sub" style="margin-top:10px">
+        3つのクラスター、1つの方法。制約を見つけ、仕組みを説明し、腕の良いオペレーターが月曜日に何を変えるかを示します。
+      </p>
+      <p class="sec-sub" style="margin-top:10px">{JA.notes.englishNotice}</p>
+      <h2 class="sub-h2">クラスターから読む</h2>
+      <ul class="doors">
+        <li>
+          <a class="door door-revenue" href="/ja/notes/revenue/">
+            <Icons name="chart" />
+            <span class="num">{JA.clusters.revenue.kicker}</span>
+            <h3>{JA.clusters.revenue.title}</h3>
+            <p>{JA.clusters.revenue.description}</p>
+            <span class="go">クラスターを開く →</span>
+          </a>
+        </li>
+        <li>
+          <a class="door door-markets" href="/ja/notes/markets/">
+            <Icons name="pin" />
+            <span class="num">{JA.clusters.markets.kicker}</span>
+            <h3>{JA.clusters.markets.title}</h3>
+            <p>{JA.clusters.markets.description}</p>
+            <span class="go">クラスターを開く →</span>
+          </a>
+        </li>
+        <li>
+          <a class="door door-systems" href="/ja/notes/systems/">
+            <Icons name="wrench" />
+            <span class="num">{JA.clusters.systems.kicker}</span>
+            <h3>{JA.clusters.systems.title}</h3>
+            <p>{JA.clusters.systems.description}</p>
+            <span class="go">クラスターを開く →</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec-surface">
+    <div class="wrap">
+      <div class="kicker">すべてのノート</div>
+      <h2>公開中のノート。</h2>
+      <ul class="notes-grid">
+        {notes.map((note) => (
+          <li>
+            <a class={`note note-${note.data.cluster}`} href={`/notes/${note.data.noteSlug}/`}>
+              <Icons name={clusterIcon[note.data.cluster]} />
+              <span class="tag">{JA.clusters[note.data.cluster].label} · {JA.notes.englishTag}</span>
+              <h3>{note.data.h1}</h3>
+              <p>{note.data.summary}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ClosingCta
+    locale="ja"
+    heading="面倒ごとを、そのまま持ってきてください。"
+    body="止まったパイプライン、開かない市場、あるいは研修ではなく仕組みを必要としているチーム。素早く明確にします。提案の演出はありません。"
+  />
+</BaseLayout>

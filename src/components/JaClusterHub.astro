@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClosingCta from './ClosingCta.astro';
+import Icons from './Icons.astro';
+import { buildBreadcrumbSchema, type ClusterKey } from '../config/site';
+import { JA } from '../i18n/locale';
+
+interface Props {
+  cluster: ClusterKey;
+}
+
+const { cluster } = Astro.props;
+const info = JA.clusters[cluster];
+
+const notes = (await getCollection('notes', ({ data }) => data.cluster === cluster)).sort((a, b) =>
+  b.data.datePublished.localeCompare(a.data.datePublished)
+);
+
+const clusterIcon = {
+  revenue: 'chart',
+  markets: 'pin',
+  systems: 'wrench',
+} as const;
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'ホーム', href: '/ja/' },
+  { name: 'ノート', href: '/ja/notes/' },
+  { name: info.title, href: `/ja/notes/${cluster}/` },
+]);
+---
+<BaseLayout
+  title={info.seoTitle}
+  description={info.description}
+  ogImage={`/og/notes/${cluster}.png`}
+  schemas={[breadcrumbSchema]}
+  locale="ja"
+>
+  <section class="sec">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="パンくずリスト">
+        <a href="/ja/">ホーム</a>
+        <span aria-hidden="true">/</span>
+        <a href="/ja/notes/">ノート</a>
+        <span aria-hidden="true">/</span>
+        <span>{info.title}</span>
+      </nav>
+      <div class="kicker">ノート · {info.kicker}</div>
+      <h1 class="page-h1">{info.title}</h1>
+      <p class="sec-sub">{info.description}</p>
+      <p class="sec-sub" style="margin-top:10px">{JA.notes.englishNotice}</p>
+      <h2 class="sub-h2">公開中のノート：{info.title}</h2>
+      <ul class="notes-grid">
+        {notes.map((note) => (
+          <li>
+            <a class={`note note-${cluster}`} href={`/notes/${note.data.noteSlug}/`}>
+              <Icons name={clusterIcon[cluster]} />
+              <span class="tag">{info.label} · {JA.notes.englishTag}</span>
+              <h3>{note.data.h1}</h3>
+              <p>{note.data.summary}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="sub-p" style="margin-top:28px">
+        <a href="/ja/notes/" style="color:var(--blue);font-weight:600">← すべてのノート</a>
+        &nbsp;·&nbsp;
+        <a href={info.serviceHref} style="color:var(--blue);font-weight:600">{info.serviceLabel} →</a>
+      </p>
+    </div>
+  </section>
+
+  <ClosingCta
+    locale="ja"
+    heading="数字を直接見てほしいですか。"
+    body="プロセスのどこで詰まっているかを教えてください。2週間で本当の制約を見つけます。提案書の演出は不要です。"
+  />
+</BaseLayout>

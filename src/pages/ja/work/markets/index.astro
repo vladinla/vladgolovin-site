@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ClosingCta from '../../../../components/ClosingCta.astro';
+import ProofStrip from '../../../../components/ProofStrip.astro';
+import { SITE, buildBreadcrumbSchema, buildServiceSchema } from '../../../../config/site';
+import { JA } from '../../../../i18n/locale';
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'ホーム', href: '/ja/' },
+  { name: 'サービス', href: '/ja/work/' },
+  { name: '海外市場参入プロジェクト', href: '/ja/work/markets/' },
+]);
+
+const serviceSchema = buildServiceSchema({
+  name: 'B2B海外市場参入の支援',
+  serviceType: 'ゼロからの海外市場参入とGTM実行',
+  description:
+    '米国、日本、東南アジア、欧州への進出を目指す企業向けの、範囲を固定した市場参入プロジェクト。検証済みの参入テーゼ、パートナー候補リスト、現地の価格ロジック、最初の売上までの90日計画を作成します。',
+  href: '/ja/work/markets/',
+  areaServed: ['米国', '日本', '東南アジア', '欧州', 'UAE'],
+});
+---
+<BaseLayout
+  title="B2B海外市場参入：米国・日本・東南アジアでの立ち上げ支援（90日計画）"
+  description="視察で終わらせないB2Bの海外市場参入。検証済みの参入テーゼ、パートナー候補リスト、現地の価格ロジック、最初の売上までの90日計画を作成し、現地コストを燃やす前に進め方を固めます。直販と代理店の選択、失敗の事前検証まで含みます。現地のパートナー選びと価格の決め方まで、実行順序を具体的に固めます。"
+  ogImage="/og/work/markets.png"
+  schemas={[breadcrumbSchema, serviceSchema]}
+  locale="ja"
+>
+  <section class="sec">
+    <div class="wrap narrow">
+      <nav class="breadcrumbs" aria-label="パンくずリスト">
+        <a href="/ja/">ホーム</a>
+        <span aria-hidden="true">/</span>
+        <a href="/ja/work/">サービス</a>
+        <span aria-hidden="true">/</span>
+        <span>海外市場参入プロジェクト</span>
+      </nav>
+      <div class="kicker">02 / 海外市場参入</div>
+      <h1 class="page-h1">新しい国は、売上が証明するまで新しい市場ではありません。</h1>
+      <p class="sec-sub">
+        これは産業機器、SaaS、ロボティクスの企業が米国、日本、東南アジア、欧州へ進出するための、範囲を固定した市場参入プロジェクトです。約20カ国でのゼロからの立ち上げ経験をもとに、現地コストを燃やす前に、検証済みの参入テーゼ、パートナー候補リスト、現地の価格ロジック、最初の売上までの90日手順を渡します。
+      </p>
+
+      <div class="price-box">
+        <span class="mono" style="font-size:12px;color:var(--ink-3)">海外市場参入プロジェクト</span>
+        <div class="amount">1市場ごと <span>/ 範囲を固定したプロジェクト</span></div>
+        <ul>
+          <li><b>参入テーゼと現地ポジショニング：</b>なぜこの市場か、なぜ今か、現地の購買担当者が本当に信じるカテゴリーの証拠は何か</li>
+          <li><b>流通とパートナーマーケティング：</b>直販、パートナー、ハイブリッドの選択と、パートナー候補リスト、チャネル研修</li>
+          <li><b>価格のロジック：</b>為替換算ではなく、現地の価格構造</li>
+          <li><b>最初の売上計画：</b>最初のオフィスではなく、最初の有償契約までの90日手順</li>
+          <li><b>失敗の事前検証：</b>この参入が通常死ぬ3つのパターンを、事前に代償込みで特定</li>
+        </ul>
+        <a class="btn btn-primary" href={SITE.ctaHref}>{JA.ctaLabel} →</a>
+      </div>
+
+      <ProofStrip
+        locale="ja"
+        cluster="markets"
+        heading="関連実績：ゼロからの市場参入"
+        factIds={['lexxpluss-us-entry', 'nippon-oil-brazil', 'hilti-se-asia', 'mena-frontier-deals']}
+      />
+
+      <h2 class="sub-h2">こんな企業向けです</h2>
+      <p class="sub-p">
+        自国市場で実績のあるB2B製品を持ち、米国、日本、東南アジアへの進出を準備している創業者や事業責任者。すでに進出して半年が経ち、展示会の活動はあるのに現地で再現できる商談がゼロという企業も対象です。
+      </p>
+
+      <h2 class="sub-h2">進め方</h2>
+      <ol class="run-steps">
+        <li><b>1 to 2週目（市場と購買担当者の現実確認）：</b>ポジショニング、カテゴリーの証拠、現地の価格基準を、実際のターゲット購買担当者とチャネル経済性に照らして検証します。</li>
+        <li><b>3 to 4週目（チャネルとパートナーの設計）：</b>直販、代理店、ハイブリッドのどれで入るかを決め、検証済みのパートナー候補リストを作り、現地パートナー条件の草案を作ります。</li>
+        <li><b>5 to 6週目（最初の売上の手順と事前検証）：</b>最初の現地有償顧客までの90日手順を確定し、事前に潰すべき3つの失敗パターンを文書化します。</li>
+      </ol>
+
+      <p class="sub-p" style="margin-top:28px">
+        <a href="/ja/work/" style="color:var(--blue);font-weight:600">← サービス一覧</a>
+        &nbsp;·&nbsp;
+        <a href="/notes/market-entry-strategy-framework/" style="color:var(--blue);font-weight:600">90日市場参入フレームワークを読む（英語） →</a>
+        &nbsp;·&nbsp;
+        <a href="/ja/notes/markets/" style="color:var(--blue);font-weight:600">海外進出のノート →</a>
+      </p>
+    </div>
+  </section>
+
+  <ClosingCta
+    locale="ja"
+    heading="視察は進出ではありません。"
+    body="航空券を予約する前に、参入テーゼを作りましょう。"
+  />
+</BaseLayout>

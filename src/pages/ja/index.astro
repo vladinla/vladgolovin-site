@@ -1,0 +1,216 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClosingCta from '../../components/ClosingCta.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import Icons from '../../components/Icons.astro';
+import Flags from '../../components/Flags.astro';
+import { FACTS, SITE } from '../../config/site';
+import { JA } from '../../i18n/locale';
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.domain}/ja/#website`,
+  url: `${SITE.domain}/ja/`,
+  name: SITE.name,
+  alternateName: SITE.brand,
+  description: FACTS.entity.bio,
+  inLanguage: 'ja',
+  publisher: {
+    '@id': FACTS.entity.id,
+  },
+};
+
+const notes = (await getCollection('notes'))
+  .sort((a, b) => b.data.datePublished.localeCompare(a.data.datePublished))
+  .slice(0, 3);
+
+const clusterIcon = {
+  revenue: 'chart',
+  markets: 'pin',
+  systems: 'wrench',
+} as const;
+---
+<BaseLayout
+  title="Vlad Golovin：止まったB2Bの売上と海外進出を立て直す"
+  description="ヴラド・ゴロヴィン（Vlad Golovin）は止まったB2Bパイプラインを動かし、新しい市場を開き、営業の仕組みを再構築します。20年以上の実務、約20カ国、$10M+の成約実績。米国・日本・欧州を舞台に、製品と売上の間の障害を取り除きます。提案の演出はありません。まずは現状の整理から始めます。"
+  ogImage="/og/home.png"
+  schemas={[websiteSchema]}
+  locale="ja"
+>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">商業オペレーター · グローバル</div>
+          <h1>止まったB2Bの売上を動かし、企業の<em>新市場進出を支援します。</em></h1>
+          <p class="lede">
+            ヴラド・ゴロヴィン（Vlad Golovin）です。市場を開き、複雑な商談をまとめ、
+            <b>「製品はある」</b>と<b>「売上がある」</b>の間にある仕組みを直します。
+          </p>
+          <div class="hero-chips">
+            <span>$10M+ のB2B成約</span>
+            <span>約20カ国での実務</span>
+            <span>米国 · 日本 · 英国 · UAE · DACH · CIS</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href={SITE.ctaHref}>{JA.ctaLabel} →</a>
+            <a class="btn btn-ghost" href="/ja/notes/">ノートを読む</a>
+          </div>
+        </div>
+        <div class="portrait-card">
+          <div class="portrait-frame">
+            <img
+              src="/assets/vlad-golovin.jpg"
+              alt="商業オペレーター、ヴラド・ゴロヴィン"
+              width="640"
+              height="640"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="portrait-cap">
+            <strong>Vlad Golovin</strong>
+            <span>理論ではなく、現場で検証済み</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="kicker">3つの入口</div>
+      <h2>どれが刺さっていますか？</h2>
+      <p class="sec-sub">多くの経営者は、どこが痛いかをすでに知っています。ここで3分使うと、3か月の試行錯誤が省けます。</p>
+      <ul class="doors">
+        <li>
+          <a class="door door-revenue" href="/ja/work/revenue/">
+            <Icons name="gauge" />
+            <span class="num">01 / 止まった売上</span>
+            <h3>パイプラインは動いている。口座残高は同意しない。</h3>
+            <p>活動量は多いのに商談が進まない。ポジショニング、オファーの明確さ、パイプラインの診断、そして本当の制約を中心に据えた難しい交渉。</p>
+            <span class="go">詳しく見る →</span>
+          </a>
+        </li>
+        <li>
+          <a class="door door-markets" href="/ja/work/markets/">
+            <Icons name="globe" />
+            <span class="num">02 / 新市場</span>
+            <h3>進出しただけでは、戦略にはならない。</h3>
+            <p>現地で勝つ理論がない進出は観光です。現地のポジショニング、流通、パートナーマーケティング、価格、そして最初の売上を順番に作ります。</p>
+            <span class="go">詳しく見る →</span>
+          </a>
+        </li>
+        <li>
+          <a class="door door-systems" href="/ja/work/systems/">
+            <Icons name="gear" />
+            <span class="num">03 / 仕組み</span>
+            <h3>チームは頑張っている。仕組みが努力を無駄にしている。</h3>
+            <p>営業とマーケティングの連携、CRM、購買担当者の意思決定支援、自動化、現場研修。壊れた仕組みの中で人を鼓舞するのではなく、仕組み自体を直します。</p>
+            <span class="go">詳しく見る →</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec-surface">
+    <div class="wrap">
+      <div class="kicker">実績</div>
+      <h2>形容詞ではなく、事実で。</h2>
+      <div class="stats">
+        <div class="stat"><b>$10M+</b><span>B2B、SaaS、ロボティクス、産業機器で成約した案件</span></div>
+        <div class="stat"><b>20+</b><span>年：営業、マーケティング、BD、GTM</span></div>
+        <div class="stat"><b>約20</b><span>カ国：米国、日本、英国、UAE、DACH、東南アジア、ブラジル、CIS</span></div>
+        <div class="stat"><b>3</b><span>言語：英語、日本語、ロシア語</span></div>
+      </div>
+      <div class="record-grid">
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">米国・南米 · グローバルLNG</div>
+            <Flags codes={['us', 'br', 'globe']} />
+          </div>
+          <h3>Nippon Oil USA · Shell LNG</h3>
+          <p>ENEOSを米国でゼロから立ち上げ、ブラジルで流通を構築。総額$20BのLNGプロジェクトで商業マネージャーを担当。</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">リヒテンシュタイン本社 · 東南アジア</div>
+            <Flags codes={['li', 'sg', 'th']} />
+          </div>
+          <h3>Hilti</h3>
+          <p>リヒテンシュタイン本社を拠点に、東南アジア6カ国のエネルギー分野ビジネスを統括。</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">米国・カナダ</div>
+            <Flags codes={['us', 'ca']} />
+          </div>
+          <h3>The Gap Partnership</h3>
+          <p>シニアコンサルタントとして、米国とカナダで大手企業向けの高強度な交渉研修を実施。</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">米国 · 日本 · CIS</div>
+            <Flags codes={['us', 'jp', 'globe']} />
+          </div>
+          <h3>Powering</h3>
+          <p>営業・マーケティング効率化のディレクター。営業の暫定リーダー、商業立て直し、CRM、人材育成を担当。</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">日本 → 米国</div>
+            <Flags codes={['jp', 'us']} />
+          </div>
+          <h3>LexxPluss</h3>
+          <p>産業用ハイブリッドロボティクスの米国市場進出をゼロから構築。営業、マーケティング、採用、パートナーシップを担当。</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">グローバル</div>
+            <Flags codes={['globe']} />
+          </div>
+          <h3>独立した実務</h3>
+          <p>製品と予測可能な売上の間で止まっているB2B企業向けの助言、商談設計、経営層向け研修。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Testimonials kicker={JA.testimonials.kicker} heading={JA.testimonials.heading} note={JA.testimonials.note} />
+
+  <section class="sec sec-surface">
+    <div class="wrap">
+      <div class="kicker">ノート</div>
+      <h2>最新のビジネスノート。</h2>
+      <p class="sec-sub">実際の商談の力学、繰り返す失敗パターン、そして時折の静かな警告。{JA.notes.englishNotice}</p>
+      <ul class="notes-grid">
+        {notes.map((note) => (
+          <li>
+            <a class={`note note-${note.data.cluster}`} href={`/notes/${note.data.noteSlug}/`}>
+              <Icons name={clusterIcon[note.data.cluster]} />
+              <span class="tag">{JA.clusters[note.data.cluster].label} · {JA.notes.englishTag}</span>
+              <h3>{note.data.h1}</h3>
+              <p>{note.data.summary}</p>
+            </a>
+          </li>
+        ))}
+        <li>
+          <a class="note note-all" href="/ja/notes/">
+            <Icons name="book" />
+            <span class="tag">ノート</span>
+            <h3>すべてのノートを見る →</h3>
+            <p>3つのクラスター：売上エンジン、海外市場参入、あなたがいなくても回る仕組み。</p>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <ClosingCta
+    locale="ja"
+    heading="面倒ごとを、そのまま持ってきてください。"
+    body="止まったパイプライン、開かない市場、あるいは研修ではなく仕組みを必要としているチーム。素早く明確にします。提案の演出はありません。"
+  />
+</BaseLayout>

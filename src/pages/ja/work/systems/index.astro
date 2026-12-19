@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ClosingCta from '../../../../components/ClosingCta.astro';
+import ProofStrip from '../../../../components/ProofStrip.astro';
+import { SITE, buildBreadcrumbSchema, buildServiceSchema } from '../../../../config/site';
+import { JA } from '../../../../i18n/locale';
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'ホーム', href: '/ja/' },
+  { name: 'サービス', href: '/ja/work/' },
+  { name: '仕組みの再構築', href: '/ja/work/systems/' },
+]);
+
+const serviceSchema = buildServiceSchema({
+  name: 'B2B商業仕組みの再構築と現場研修',
+  serviceType: 'B2B営業の仕組み、CRM設計、自動化、交渉研修',
+  description:
+    '範囲を固定した商業仕組みの再構築。CRMのステージとマーケティングからの引き継ぎ、商談レビューの習慣、企業間交渉と営業の現場研修、業務の自動化までを扱います。',
+  href: '/ja/work/systems/',
+  areaServed: ['米国', '欧州', '日本', 'UAE'],
+});
+---
+<BaseLayout
+  title="B2B営業の仕組み再構築：CRM・商談プロセス・現場研修と自動化"
+  description="壊れたB2B営業の仕組みを再構築。CRMのステージ、マーケティングからの引き継ぎ、商談レビューの習慣、現場研修、業務の自動化までを整え、売上が属人的な頑張りに依存しない状態を作ります。引き渡し後は社内だけで回る状態を目指します。現場研修と資料づくりまで含めて、社内の担当者が運用を引き継げる形にします。"
+  ogImage="/og/work/systems.png"
+  schemas={[breadcrumbSchema, serviceSchema]}
+  locale="ja"
+>
+  <section class="sec">
+    <div class="wrap narrow">
+      <nav class="breadcrumbs" aria-label="パンくずリスト">
+        <a href="/ja/">ホーム</a>
+        <span aria-hidden="true">/</span>
+        <a href="/ja/work/">サービス</a>
+        <span aria-hidden="true">/</span>
+        <span>仕組みの再構築</span>
+      </nav>
+      <div class="kicker">03 / 仕組み</div>
+      <h1 class="page-h1">人は合理的です。仕組みが人を不合理にします。</h1>
+      <p class="sec-sub">
+        仕組みの再構築は、売上が創業者やトップ営業の頑張りに依存しているB2Bチーム向けの、範囲を固定した業務プロジェクトです。CRMのステージ、マーケティングから営業への引き継ぎ、購買担当者の意思決定支援、現場での交渉研修、業務の自動化を作り直し、絶え間ない救助なしでも回る状態にします。
+      </p>
+
+      <div class="price-box">
+        <span class="mono" style="font-size:12px;color:var(--ink-3)">仕組みの再構築と現場研修</span>
+        <div class="amount">範囲を固定 <span>/ プロジェクトごと</span></div>
+        <ul>
+          <li><b>商業監査：</b>マーケティングの需要と営業の努力がどこで機械に入り、どこで消えているか</li>
+          <li><b>CRMとマーケティングの引き継ぎ：</b>ステージ、退出基準、アトリビューション、チームが実際に入力する項目</li>
+          <li><b>現場研修と武器：</b>企業間交渉とB2B営業の研修、購買担当者向けの資料、商談レビューの習慣</li>
+          <li><b>自動化レイヤー：</b>繰り返し作業の3割を消すボットとスクリプト</li>
+          <li><b>引き渡し：</b>私がいなくても回る状態にすること、それが目的です</li>
+        </ul>
+        <a class="btn btn-primary" href={SITE.ctaHref}>{JA.ctaLabel} →</a>
+      </div>
+
+      <ProofStrip
+        locale="ja"
+        cluster="systems"
+        heading="関連実績：商業の仕組みと現場研修"
+        factIds={['powering-leadership', 'workshops-enablement', 'b2b-payments-infra-gtm']}
+      />
+
+      <h2 class="sub-h2">こんな企業向けです</h2>
+      <p class="sub-p">
+        騒がしいCRMの中で営業担当が努力しているが、マーケティングと営業がリードの質で言い争い、誰が電話を担当するかで成約率が大きく変わるB2B企業の創業者や事業責任者。
+      </p>
+
+      <h2 class="sub-h2">進め方</h2>
+      <ol class="run-steps">
+        <li><b>フェーズ1（業務とCRMの分解）：</b>見込み客から成約までのすべての引き継ぎを書き出し、誰も使っていない自己満足の項目を削ります。</li>
+        <li><b>フェーズ2（仕組みと武器の構築）：</b>購買担当者が確認したステージ基準、毎週の商談レビューの習慣、リスクに焦点を当てた営業資料、軽量な自動化を入れます。</li>
+        <li><b>フェーズ3（現場研修と引き渡し）：</b>実際のパイプラインを使って交渉と営業の実践研修を行い、運用のリズムを社内の担当者に引き渡します。</li>
+      </ol>
+
+      <p class="sub-p" style="margin-top:28px">
+        <a href="/ja/work/" style="color:var(--blue);font-weight:600">← サービス一覧</a>
+        &nbsp;·&nbsp;
+        <a href="/ja/notes/systems/" style="color:var(--blue);font-weight:600">仕組みと自動化のノート →</a>
+      </p>
+    </div>
+  </section>
+
+  <ClosingCta
+    locale="ja"
+    heading="仕組みは根性に勝つ。"
+    body="ヒーローが不要になるくらい、機械を強くしましょう。"
+  />
+</BaseLayout>

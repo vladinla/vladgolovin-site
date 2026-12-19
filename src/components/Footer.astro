@@ -1,6 +1,15 @@
 ---
 import { SITE, UI } from '../config/site';
-import { RU, localeFromPath, enPathFrom, ruPathFrom, hasAlternate, type Locale } from '../i18n/locale';
+import {
+  localeFromPath,
+  enPathFrom,
+  pathForLocale,
+  otherLocales,
+  hasAlternate,
+  dictFor,
+  LOCALE_NAME,
+  type Locale,
+} from '../i18n/locale';
 
 interface Props {
   locale?: Locale;
@@ -8,23 +17,29 @@ interface Props {
 
 const { locale = localeFromPath(Astro.url.pathname) } = Astro.props;
 
-const t = locale === 'ru' ? RU : UI;
-const homeHref = locale === 'ru' ? '/ru/' : '/';
-const workHref = locale === 'ru' ? '/ru/work/' : '/work/';
-const notesHref = locale === 'ru' ? '/ru/notes/' : '/notes/';
-const aboutHref = locale === 'ru' ? '/ru/about/' : '/about/';
-const contactHref = locale === 'ru' ? '/ru/contact/' : '/contact/';
+const d = dictFor(locale);
+const t = {
+  nav: d ? d.nav : UI.nav,
+  linkedinLabel: d ? d.linkedinLabel : UI.linkedinLabel,
+};
+const brandTag = d ? d.brandTag : UI.tagline;
+
+const homeHref = pathForLocale(locale, '/');
+const workHref = pathForLocale(locale, '/work/');
+const notesHref = pathForLocale(locale, '/notes/');
+const aboutHref = pathForLocale(locale, '/about/');
+const contactHref = pathForLocale(locale, '/contact/');
 
 const enPath = enPathFrom(Astro.url.pathname);
-const switchHref = hasAlternate(enPath) ? (locale === 'ru' ? enPath : ruPathFrom(enPath)) : null;
-const switchLabel = locale === 'ru' ? 'English' : 'Русский';
-const switchLang = locale === 'ru' ? 'en' : 'ru';
+const switchTargets = hasAlternate(enPath)
+  ? otherLocales(locale).map((l) => ({ locale: l, href: pathForLocale(l, enPath), name: LOCALE_NAME[l] }))
+  : [];
 ---
 <footer>
   <div class="wrap footer-row">
     <span>
       <a class="fbrand" href={homeHref}>{SITE.brand}</a>
-      <span class="ftag"> · {locale === 'ru' ? RU.brandTag : UI.tagline}</span>
+      <span class="ftag"> · {brandTag}</span>
     </span>
     <span>
       <a href={homeHref}>{t.nav.home}</a> ·
@@ -35,12 +50,12 @@ const switchLang = locale === 'ru' ? 'en' : 'ru';
       {locale === 'en' && <a href="/rss.xml">RSS</a>}
       {locale === 'en' && ' · '}
       <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">{t.linkedinLabel}</a>
-      {switchHref && (
+      {switchTargets.map((target) => (
         <>
           {' · '}
-          <a class="lang" href={switchHref} hreflang={switchLang}>{switchLabel}</a>
+          <a class="lang" href={target.href} hreflang={target.locale}>{target.name}</a>
         </>
-      )}
+      ))}
     </span>
     <span>{SITE.copyright} {SITE.name}</span>
   </div>

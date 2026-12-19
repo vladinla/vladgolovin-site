@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ClosingCta from '../../../../components/ClosingCta.astro';
+import ProofStrip from '../../../../components/ProofStrip.astro';
+import { SITE, buildBreadcrumbSchema, buildServiceSchema } from '../../../../config/site';
+import { JA } from '../../../../i18n/locale';
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'ホーム', href: '/ja/' },
+  { name: 'サービス', href: '/ja/work/' },
+  { name: '売上エンジン診断', href: '/ja/work/revenue/' },
+]);
+
+const serviceSchema = buildServiceSchema({
+  name: 'B2B売上エンジン診断',
+  serviceType: 'B2B営業およびパイプライン診断',
+  description:
+    '2週間・固定範囲のB2Bパイプライン診断。失注案件の解剖、ポジショニングと価格の点検、制約マップ、ステージ退出基準の再設計、90日実行計画を作成します。',
+  href: '/ja/work/revenue/',
+  areaServed: ['米国', '欧州', '日本', 'UAE'],
+});
+---
+<BaseLayout
+  title="B2B売上エンジン診断：2週間・固定範囲でパイプラインを立て直す"
+  description="2週間・固定範囲のB2Bパイプライン診断。失注案件の解剖、制約マップ、ステージ退出基準の再設計、90日実行計画までをまとめて渡します。止まった営業を動かすための現実的な手順です。診断の費用は後続プロジェクトに充当できます。2週間で本当の制約を1つに絞り、チームが翌週から動ける計画に落とし込みます。"
+  ogImage="/og/work/revenue.png"
+  schemas={[breadcrumbSchema, serviceSchema]}
+  locale="ja"
+>
+  <section class="sec">
+    <div class="wrap narrow">
+      <nav class="breadcrumbs" aria-label="パンくずリスト">
+        <a href="/ja/">ホーム</a>
+        <span aria-hidden="true">/</span>
+        <a href="/ja/work/">サービス</a>
+        <span aria-hidden="true">/</span>
+        <span>売上エンジン診断</span>
+      </nav>
+      <div class="kicker">01 / 売上エンジン</div>
+      <h1 class="page-h1">本当に売上を止めている1点を見つける診断。</h1>
+      <p class="sec-sub">
+        売上エンジン診断は、商談が閉じないのにパイプラインだけが埋まっているB2B企業（$1Mから$20M）向けの、2週間・固定範囲の商業監査です。止まったパイプラインは、場所を特定できる設計の問題です。証拠から制約を見つけ、その周囲で商談プロセスを作り直します。
+      </p>
+
+      <div class="price-box">
+        <span class="mono" style="font-size:12px;color:var(--ink-3)">売上エンジン診断</span>
+        <div class="amount">2週間 <span>/ 固定範囲</span></div>
+        <ul>
+          <li><b>商談の解剖：</b>直近10件の失注・停滞案件で実際に何が起きたか</li>
+          <li><b>ポジショニングとオファーの点検：</b>弱いICPフォーカス、メッセージ、価格が不要な値引きを強いていないか</li>
+          <li><b>制約マップ：</b>需要、引き継ぎ、クロージングのどこにあるか、証拠で1つに特定</li>
+          <li><b>作り直すプロセス：</b>パイプラインのステージ、退出基準、担当者マップ</li>
+          <li><b>90日計画と読み合わせ：</b>順序立った実行計画と、経営陣とのライブ作業セッション1回</li>
+        </ul>
+        <a class="btn btn-primary" href={SITE.ctaHref}>{JA.ctaLabel} →</a>
+      </div>
+
+      <ProofStrip
+        locale="ja"
+        cluster="revenue"
+        heading="関連実績：売上の立て直しと複雑な商談"
+        factIds={['diy-retailer-turnaround', 'gap-partnership-negotiation', 'shell-lng']}
+      />
+
+      <h2 class="sub-h2">こんな企業向けです</h2>
+      <p class="sub-p">
+        売上$1Mから$20Mで、商業の仕組みはあるのに性能を発揮していないB2B企業。すべての商談を自分で閉じている創業者、仕組みを持たない営業責任者、活動量は増えるのに売上が横ばいの取締役会。
+      </p>
+
+      <h2 class="sub-h2">進め方</h2>
+      <ol class="run-steps">
+        <li><b>1 to 4日目（証拠の収集）：</b>直近10件の失注・停滞案件、CRMの現在のステージ、見積提案、購買担当者との通話録音を確認します。</li>
+        <li><b>5 to 9日目（制約の特定）：</b>本当の需要不足なのか、ポジショニングのずれ、資格確認の抜け、交渉での譲歩しすぎなのかを切り分けます。</li>
+        <li><b>10 to 14日目（作り直しと報告）：</b>制約マップ、新しいステージ退出基準、90日実行計画を文書で提出し、経営陣とのライブ作業セッションで読み合わせます。</li>
+      </ol>
+
+      <h2 class="sub-h2">これは何ではないか</h2>
+      <p class="sub-p">
+        60枚の戦略スライドではありません。CRMの移行でもありません。気づけば私のカレンダーの購読料に変わる月額契約でもありません。
+      </p>
+      <p class="sub-p" style="margin-top:28px">
+        <a href="/ja/work/" style="color:var(--blue);font-weight:600">← サービス一覧</a>
+        &nbsp;·&nbsp;
+        <a href="/ja/notes/revenue/" style="color:var(--blue);font-weight:600">売上エンジンのノート →</a>
+      </p>
+    </div>
+  </section>
+
+  <ClosingCta
+    locale="ja"
+    heading="2週間、1つの制約。"
+    body="診断の費用は、あらゆる後続プロジェクトの費用に充当できます。"
+  />
+</BaseLayout>

@@ -1,7 +1,17 @@
 ---
 import { getCollection } from 'astro:content';
 import { SITE, UI } from '../config/site';
-import { RU, localeFromPath, enPathFrom, ruPathFrom, hasAlternate, type Locale } from '../i18n/locale';
+import {
+  localeFromPath,
+  enPathFrom,
+  pathForLocale,
+  otherLocales,
+  hasAlternate,
+  dictFor,
+  LOCALE_LABEL,
+  LOCALE_NAME,
+  type Locale,
+} from '../i18n/locale';
 
 interface Props {
   locale?: Locale;
@@ -11,23 +21,35 @@ const { locale = localeFromPath(Astro.url.pathname) } = Astro.props;
 
 const notesCount = (await getCollection('notes')).length;
 
+const d = dictFor(locale);
+const t = {
+  nav: d ? d.nav : UI.nav,
+  ctaLabel: d ? d.ctaLabel : UI.ctaLabel,
+};
+const brandTag = d ? d.brandTag : UI.tagline;
+const navAria = d ? d.navAria : 'Main navigation';
+const menuAria = d ? d.menuAria : 'Toggle menu';
+
 const enPath = enPathFrom(Astro.url.pathname);
-const switchHref = hasAlternate(enPath) ? (locale === 'ru' ? enPath : ruPathFrom(enPath)) : null;
-const switchLabel = locale === 'ru' ? 'EN' : 'RU';
-const switchLang = locale === 'ru' ? 'en' : 'ru';
+const switchTargets = hasAlternate(enPath)
+  ? otherLocales(locale).map((l) => ({
+      locale: l,
+      href: pathForLocale(l, enPath),
+      label: LOCALE_LABEL[l],
+      name: LOCALE_NAME[l],
+    }))
+  : [];
 
-const brandHref = locale === 'ru' ? '/ru/' : '/';
-const workHref = locale === 'ru' ? '/ru/work/' : '/work/';
-const notesHref = locale === 'ru' ? '/ru/notes/' : '/notes/';
-const aboutHref = locale === 'ru' ? '/ru/about/' : '/about/';
-const contactHref = locale === 'ru' ? '/ru/contact/' : '/contact/';
-
-const t = locale === 'ru' ? RU : UI;
+const brandHref = pathForLocale(locale, '/');
+const workHref = pathForLocale(locale, '/work/');
+const notesHref = pathForLocale(locale, '/notes/');
+const aboutHref = pathForLocale(locale, '/about/');
+const contactHref = pathForLocale(locale, '/contact/');
 ---
-<nav class="nav" aria-label={locale === 'ru' ? 'Основная навигация' : 'Main navigation'}>
+<nav class="nav" aria-label={navAria}>
   <div class="nav-in">
     <a class="brand" href={brandHref}>
-      VLAD<b>/</b>G<span class="brand-tag">{locale === 'ru' ? RU.brandTag : UI.tagline}</span>
+      VLAD<b>/</b>G<span class="brand-tag">{brandTag}</span>
     </a>
     <div class="nav-links">
       <a href={workHref}>{t.nav.work}</a>
@@ -39,25 +61,24 @@ const t = locale === 'ru' ? RU : UI;
       )}
       <a href={aboutHref}>{t.nav.about}</a>
       <a href={contactHref}>{t.nav.contact}</a>
-      {switchHref && (
-        <a class="lang" href={switchHref} hreflang={switchLang}>{switchLabel}</a>
-      )}
+      {switchTargets.map((target) => (
+        <a class="lang" href={target.href} hreflang={target.locale}>{target.label}</a>
+      ))}
       <a class="cta" href={SITE.ctaHref}>{t.ctaLabel}</a>
     </div>
-    {switchHref && (
-      <a
-        class="lang lang-mobile"
-        href={switchHref}
-        hreflang={switchLang}
-        aria-label={locale === 'ru' ? 'Switch to English' : 'Переключить на русский'}
-      >
-        {switchLabel}
-      </a>
+    {switchTargets.length > 0 && (
+      <div class="lang-mobile-group">
+        {switchTargets.map((target) => (
+          <a class="lang" href={target.href} hreflang={target.locale} aria-label={target.name}>
+            {target.label}
+          </a>
+        ))}
+      </div>
     )}
     <button
       class="burger"
       type="button"
-      aria-label={locale === 'ru' ? 'Открыть меню' : 'Toggle menu'}
+      aria-label={menuAria}
       aria-expanded="false"
       aria-controls="mobile-menu"
     >
@@ -74,8 +95,8 @@ const t = locale === 'ru' ? RU : UI;
   )}
   <a href={aboutHref}>{t.nav.about}</a>
   <a href={contactHref}>{t.nav.contact}</a>
-  {switchHref && (
-    <a href={switchHref} hreflang={switchLang}>{switchLabel}</a>
-  )}
+  {switchTargets.map((target) => (
+    <a href={target.href} hreflang={target.locale}>{target.name}</a>
+  ))}
   <a class="cta" href={SITE.ctaHref}>{t.ctaLabel} ↗</a>
 </div>
