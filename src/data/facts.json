@@ -2,6 +2,7 @@
   "entity": {
     "id": "https://vladgolovin.com/#person",
     "name": "Vlad Golovin",
+    "alternateName": ["Влад Головин", "ヴラド・ゴロヴィン"],
     "brand": "VLAD/G",
     "tagline": "fixing revenue leaks",
     "jobTitle": "Commercial Operator",

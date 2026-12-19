@@ -21,6 +21,7 @@ export const PERSON_SCHEMA = {
   '@type': 'Person',
   '@id': facts.entity.id,
   name: facts.entity.name,
+  alternateName: facts.entity.alternateName,
   jobTitle: facts.entity.jobTitle,
   description: facts.entity.bio,
   url: facts.entity.url,
