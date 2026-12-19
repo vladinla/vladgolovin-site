@@ -1,10 +1,10 @@
 {
   "/notes/ai-sales-automation-failure-modes/": {
-    "hash": "b06f1c335ffb92743baaa94c959e5b2a304419dd2268c8adb76261396464da4d",
+    "hash": "60c9d763c780a6d9efae159f7da7b5375340af7ab4a4cfefe674616d313e2b79",
     "lastmod": "2026-12-19"
   },
   "/notes/ai-sales-pipeline-exposure/": {
-    "hash": "c5a2de9395181d24a43b2aed439207c0a47a683b301455c36a3c9b669784dc6d",
+    "hash": "5137f860c4c5c6ccc5a54ce8a6e9614e24b5ebcaeb7d9becdac3396962a7a522",
     "lastmod": "2026-12-19"
   },
   "/notes/american-entry-partner-selection/": {
@@ -24,7 +24,7 @@
     "lastmod": "2026-12-19"
   },
   "/notes/b2b-sales-process-exit-criteria/": {
-    "hash": "63c3eab67cae932d1156ce3e8910356f1ff6dd23a0d282667a407979cf336a5a",
+    "hash": "c3faef07003a26a9731d264ffa4b33921050261578e87912646bf9c91992b172",
     "lastmod": "2026-12-19"
   },
   "/notes/big-consulting-vs-commercial-operators/": {
@@ -32,11 +32,11 @@
     "lastmod": "2026-12-12"
   },
   "/notes/channel-enablement-partner-readiness/": {
-    "hash": "c82a04ee5452679d960486f55ddb3a0dd0e6938aae1edff5bda5ba5756eafcae",
+    "hash": "c24242b74e21a558196b6acbd121424591637ba6b821c396f3bcda2bef024a46",
     "lastmod": "2026-12-19"
   },
   "/notes/commercial-systems-beat-heroics/": {
-    "hash": "f642ee82f79a5329c777b6cd9af9a242caf9c9ddd8dbd960b9890fe99d1cd3e2",
+    "hash": "c16078377c12d62620dda028e89e81fd84646052f0cb12c2ec1b3514e2339fe2",
     "lastmod": "2026-12-19"
   },
   "/notes/crm-adoption-incentive-design/": {
@@ -52,12 +52,12 @@
     "lastmod": "2026-12-09"
   },
   "/notes/founder-led-sales-vp-transition/": {
-    "hash": "cf68bffb7523351b557e10a6221461c6e8ec2e0e7023bbde14379cc66a78d8ed",
+    "hash": "9bccce1b2fd7d19f6169c0360c6cc97aa40f027509739fdb3de60cf3382d69de",
     "lastmod": "2026-12-19"
   },
   "/notes/gtm-vs-sales-automation-myth/": {
-    "hash": "3d2a3bc075856822546a839b8dfd1cb5754b080eb0d79b4ca20fccbd2d1c793b",
-    "lastmod": "2026-12-08"
+    "hash": "a2908caf1ad1f7ac143d63a8bbf8a446fcd02870f15ff0962b1184e144660f38",
+    "lastmod": "2026-12-19"
   },
   "/notes/industrial-robotics-demand-signals/": {
     "hash": "6daf39063da09867bcd81dabb2ac4143577021adc15501587e18759622351fd3",
@@ -84,15 +84,15 @@
     "lastmod": "2026-11-24"
   },
   "/notes/outsourced-sdr-inhouse-verdict/": {
-    "hash": "83925a33c40232bc1ac0b2346728c994f6336f5d983aadd5f42c2ea3dd2dadb2",
+    "hash": "8e3dfbbb4d05cadeb1954cd6fd0951e84c27d59bcb9af92bd381a48600106dfc",
     "lastmod": "2026-12-19"
   },
   "/notes/pipeline-conversion-rate-diagnosis/": {
-    "hash": "f8eca1cffd106ec31c57daa2017a2d6550e33ba8441c83ca8beb48f508973319",
+    "hash": "779824a3a99fd279917be920f8c42bc90feeddf7f333dd6c1369ef9d8550ab58",
     "lastmod": "2026-12-19"
   },
   "/notes/pipeline-inspection-cadence/": {
-    "hash": "11b15ff58b3a9252f5ab6f7b19085b952e40e24ccd385f63a84f9148304fb324",
+    "hash": "44d28c0e35de87c9e792d8e0cb14b16df792744e98a6e14ecbc20af04771fbfc",
     "lastmod": "2026-12-19"
   },
   "/notes/pipeline-management-revenue-governance/": {
@@ -100,11 +100,11 @@
     "lastmod": "2026-12-06"
   },
   "/notes/pipeline-stages-buyer-commitment/": {
-    "hash": "ed88a8379cf59a1c46efd2bc510c0c4fc7871ec094a7ee239841ccdd4a021d73",
+    "hash": "5aecd7b86c810b62bde34b4fe9fc68c545add65c87f0c8d3a6175c4713654550",
     "lastmod": "2026-12-19"
   },
   "/notes/pipeline-template-commercial-architecture/": {
-    "hash": "d1062c87506f9bba277d80c71e3d8a5e48f453487290e3c716eaa5dbb2e2b47d",
+    "hash": "e3fc6ac17f89508c8441e687295458f9eb00375538354fa60862618b6762be02",
     "lastmod": "2026-12-19"
   },
   "/notes/pricing-strategy-segmentation-discipline/": {
@@ -112,23 +112,23 @@
     "lastmod": "2026-12-07"
   },
   "/notes/saas-pipeline-expansion-signals/": {
-    "hash": "c90243a1e5ecbd78bf096a8f6192c0de5afd9cdc29b6fc79f9fb0fb130603924",
+    "hash": "645aaa1b76d90621c35afdcdf386ca436d79ef82eab1174d544adaf32281f0c8",
     "lastmod": "2026-12-19"
   },
   "/notes/saas-pricing-packaging-verdict/": {
-    "hash": "dfb1e16b9e651bee253140da1d0ba1e59e1e21aa00e54188e7895bc0ebd953d9",
+    "hash": "b6170f5779d02b845eb491f93aaae0dd68bb575f5f676a5fb4b8a13d6b823f9c",
     "lastmod": "2026-12-19"
   },
   "/notes/sales-automation-process-debt/": {
-    "hash": "81b27ae4564564cabac16d91eeb42877db9288a85f72f9e6fbf445b94b6f5b9e",
+    "hash": "1222824432c12441b21ee79a1e878cd61b63a190c42ff093cb4661059e080820",
     "lastmod": "2026-12-19"
   },
   "/notes/sales-marketing-alignment-ownership/": {
-    "hash": "f94706c8980cda40a6807e5dcf80b400020f341533c2ea0cf4b5386bd2fe3320",
+    "hash": "3de4f870ea077c4b32cc899b339d90d4c81c5d7983a41215b9966bdfde83a103",
     "lastmod": "2026-12-19"
   },
   "/notes/seat-pricing-usage-pricing-verdict/": {
-    "hash": "ad37fe8523cdca079bbd734998e5d634242b31f6a0775ff1891aa8a04db09434",
+    "hash": "2df25ff2e24fb1580b47c59d4441a69cf1fc23a93c60033c9b309226340adef5",
     "lastmod": "2026-12-19"
   },
   "/notes/us-entry-commercial-proof-sequence/": {
@@ -152,11 +152,11 @@
     "lastmod": "2026-12-19"
   },
   "/notes/revenue-forecast-commit-discipline/": {
-    "hash": "b03235c755362639924b77263aeaf0c1c84e8e7096521b2007d3673801f9adad",
+    "hash": "fddccafd00a2ece1fcf9332a03dd974c313a1da7407ae5b0aeb914004948c1fa",
     "lastmod": "2026-12-19"
   },
   "/notes/business-coach-revenue-growth-expectations/": {
-    "hash": "57b5b60f7ea4983550e64ac40b94315f77bf848f98ace1f4a88e058244cf5cbe",
+    "hash": "4bb05e99c000c364a6f3cec78a625997f8d448f376d82c19e2458558215684be",
     "lastmod": "2026-12-19"
   },
   "/notes/frontier-market-partner-diligence/": {
@@ -164,7 +164,11 @@
     "lastmod": "2026-12-18"
   },
   "/notes/commission-plan-margin-discipline/": {
-    "hash": "4a9e56eeaba63779e6051c6ec0a644e20c6f63f2184592deae65533a80cc3d9c",
+    "hash": "2f1033814d41bf095863262ca2007c896b17ef1a87e0bae00a250817ad8b9f7d",
+    "lastmod": "2026-12-19"
+  },
+  "/notes/difference-between-sales-and-gtm/": {
+    "hash": "92d3db35ad2332e60dc0bdf7f0890aedd4ca00ed99c0f6f9cc67358d5a0261bc",
     "lastmod": "2026-12-19"
   }
 }

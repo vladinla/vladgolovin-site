@@ -30,7 +30,7 @@ The pitch is seductive because it turns a hard commercial problem into a softwar
 
 ## What is the actual difference between GTM and sales?
 
-Sales is the execution motion that converts demand into signed contracts. Go-to-market (GTM) is the entire commercial architecture that determines whether sales has a viable fight in the first place.
+Sales is the execution motion that converts demand into signed contracts. Go-to-market (GTM) is the entire commercial architecture that determines whether sales has a viable fight in the first place. The full scope split is laid out in [the difference between sales and GTM as commercial scopes](/notes/difference-between-sales-and-gtm/), decision by decision.
 
 When companies treat GTM as a fancier word for outbound sales, they collapse six interdependent disciplines into cold email volume. If any of those upstream pieces are broken, no amount of SDR activity or automated sequencing will rescue close rates.
 
