@@ -148,8 +148,8 @@
     "lastmod": "2026-12-17"
   },
   "/notes/mql-sql-handoff-revenue-leak/": {
-    "hash": "9b246c8e661e8f4d9d921b9dfddd18704ff46c1625b7fc6164d62170377e3e32",
-    "lastmod": "2026-12-16"
+    "hash": "b07ec3109ba789d61561a585f31cf61e450e78d083fcfaf88363d3abe44cfccd",
+    "lastmod": "2026-12-19"
   },
   "/notes/revenue-forecast-commit-discipline/": {
     "hash": "1cc9ebd015b52239b90439dd9e19670e83fd109279925b9b2f84a5980b6c6c96",
@@ -162,5 +162,9 @@
   "/notes/frontier-market-partner-diligence/": {
     "hash": "a6122b2f50312fbcadd35eefd0d3f767101811be73d3ae452410c9e2dfd1c4c3",
     "lastmod": "2026-12-18"
+  },
+  "/notes/commission-plan-margin-discipline/": {
+    "hash": "16351a88814684ae6b089aee4661f69ab45e0f8bbe140a86366f919206f17443",
+    "lastmod": "2026-12-19"
   }
 }

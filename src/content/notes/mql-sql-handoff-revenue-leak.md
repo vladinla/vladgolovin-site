@@ -54,7 +54,7 @@ The score was never designed to predict revenue. It was designed to sort a list,
   <p>An MQL is a score. An SQL is a judgment. Companies keep hiring alignment consultants for a problem that lives in the scoring formula. If nobody wrote down what sales is allowed to reject, the argument will run on schedule every quarter, politely, in a shared channel.</p>
 </div>
 
-That ceiling is worth treating as a guardrail rather than a target. Hand over a large share of captured leads and the handoff stops being a pipeline. It becomes a firehose pointed at a rep's calendar.
+That ceiling is worth treating as a guardrail rather than a target. Hand over a large share of captured leads and the handoff stops being a pipeline. It becomes a firehose pointed at a rep's calendar, and [commission plans that reward volume](/notes/commission-plan-margin-discipline/) keep the hose open.
 
 ## Which buyer signals should trigger a sales handoff?
 
