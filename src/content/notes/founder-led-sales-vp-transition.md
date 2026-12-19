@@ -72,7 +72,7 @@ Fifth, someone else closed a deal and the win rate held. That one is not a feeli
 
 The failure pattern is boringly consistent. A VP arrives, asks for the playbook, and finds a founder with a full calendar and a strong opinion. So they write a motion from scratch, and quota lands in month two.
 
-Predictably, the new leader invents something that fits their last company. Accounts matching the real motion get the wrong pitch, and pipeline that used to close starts to wobble. [Salesforce's startup growth guide](https://www.salesforce.com/marketing/lead-generation-guide/startups/?bc=OTH) describes the move from the founder's network to a business that grows without you. That move is real, but it cannot be delegated to someone who joined last quarter.
+Predictably, the new leader invents something that fits their last company. Accounts matching the real motion get the wrong pitch, and pipeline that used to close starts to wobble. [Salesforce's startup growth guide](https://thefoundationhq.com/blog/founder-led-sales/) describes the move from the founder's network to a business that grows without you. That move is real, but it cannot be delegated to someone who joined last quarter.
 
 I have watched this across markets, with more than $10M in career sales and $20B in pipeline influenced behind the observation. The pattern does not change with geography or product. The missing artifact is always the same: a written deal path that existed before the hire.
 

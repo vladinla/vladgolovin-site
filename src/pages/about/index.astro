@@ -3,18 +3,25 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ClosingCta from '../../components/ClosingCta.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import Flags from '../../components/Flags.astro';
-import { buildBreadcrumbSchema } from '../../config/site';
+import { buildBreadcrumbSchema, PERSON_SCHEMA, SITE } from '../../config/site';
 
 const breadcrumbSchema = buildBreadcrumbSchema([
   { name: 'Home', href: '/' },
   { name: 'About', href: '/about/' },
 ]);
+
+const profilePageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': `${SITE.domain}/about/#profilepage`,
+  mainEntity: PERSON_SCHEMA,
+};
 ---
 <BaseLayout
   title="About Vlad Golovin: B2B Sales & Market Entry Track Record"
   description="Read Vlad Golovin's field record: 20+ years, ~20 countries, $10M+ in B2B deals, The Gap Partnership negotiation work, Shell LNG, Hilti, and LexxPluss."
   ogImage="/og/about.png"
-  schemas={[breadcrumbSchema]}
+  schemas={[breadcrumbSchema, profilePageSchema]}
 >
   <section class="sec">
     <div class="wrap">

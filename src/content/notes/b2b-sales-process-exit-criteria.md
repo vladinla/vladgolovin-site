@@ -126,7 +126,7 @@ Handoffs then get audited rather than narrated, which is the habit behind [weekl
 
 The CRM is where this lives or dies. [HBR's analysis of why CRM projects fail (2018)](https://hbr.org/2018/12/why-crm-projects-fail-and-how-to-make-them-more-successful) cited failure estimates ranging from 18% to 69%, with a recurring cause being leadership treating the system as an inspection ledger for management rather than a tool reps use to execute deals. Exit criteria reverse the arrangement: the CRM now records artifacts the rep genuinely needs.
 
-Reps have a practical reason to resent ledger-style systems. [Salesforce's State of Sales report](https://www.salesforce.com/sales/state-of-sales/) puts administrative work at roughly 60% to 70% of a rep's week, leaving 30% to 40% for actual selling. Evidence fields that are short, staged, and genuinely useful are the cheapest way to reclaim some of that lost time.
+Reps have a practical reason to resent ledger-style systems. [Salesforce's State of Sales report](https://blog.hubspot.com/sales/hubspot-sales-strategy-report) puts administrative work at roughly 60% to 70% of a rep's week, leaving 30% to 40% for actual selling. Evidence fields that are short, staged, and genuinely useful are the cheapest way to reclaim some of that lost time.
 
 During a six-branch commercial turnaround for a major French DIY retailer, with Chinese competitors compressing prices from the other side of the market, I rebuilt pricing, distribution, partner agreements, CRM, and sales training as one system. The CRM fields we kept were the ones a branch manager would consult before visiting a customer. Fields nobody consulted were deleted without ceremony.
 

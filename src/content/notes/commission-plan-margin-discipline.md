@@ -28,7 +28,7 @@ A commission plan is a control system, not a thank-you note. Whatever the plan p
 
 Most of the damage hides in plain sight. A rep discounts to close a quarter-end deal, the customer pays late, and the finance team spends two months cleaning up the receivables. The rep already cashed the commission check. Predictably, the behavior repeats every quarter.
 
-The structural fix is straightforward: pay for the money the company keeps. [Salesforce's guide to sales compensation plans](https://www.salesforce.com/sales/incentive-compensation-management/sales-compensation-plans/?bc=OTH) makes the same point from the enterprise side: the plan reflects the behavior the business needs, not the easiest metric in the CRM. This is a [systems design problem](/notes/systems/) before it is a motivation problem.
+The structural fix is straightforward: pay for the money the company keeps. [Salesforce's guide to sales compensation plans](https://blog.hubspot.com/sales/sales-commission) makes the same point from the enterprise side: the plan reflects the behavior the business needs, not the easiest metric in the CRM. This is a [systems design problem](/notes/systems/) before it is a motivation problem.
 
 ## What should a commission plan actually pay on?
 
@@ -49,7 +49,7 @@ Add two modifiers on top of the primary payout. A margin modifier trims or expan
 | Margin erosion on renewals | Competitive pressure | Reps trading price for signature | Gross profit modifier |
 | Cash collection slips | Finance is slow | No one owns the invoice after close | Payment-term payout hold |
 
-The [Salesforce overview of commission mechanics](https://www.salesforce.com/sales/performance-management/sales-commission/?bc=OTH) underlines the same logic: commission is a performance tool, and the plan's shape decides which behaviors get reinforced. This table is the diagnostic version. If the first column keeps exciting leadership while the third column keeps embarrassing finance, the modifiers are doing nothing.
+The [Salesforce overview of commission mechanics](https://blog.hubspot.com/sales/sales-commission) underlines the same logic: commission is a performance tool, and the plan's shape decides which behaviors get reinforced. This table is the diagnostic version. If the first column keeps exciting leadership while the third column keeps embarrassing finance, the modifiers are doing nothing.
 
 ## What does a payout formula look like in practice?
 

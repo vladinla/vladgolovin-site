@@ -49,7 +49,7 @@ Demand is the easiest variable to blame and the slowest to fix. Four things cap 
 
 The management habits that produced your current size are the ones building your next bottleneck. HBR's framework on [organizational growth phases](https://hbr.org/1998/05/evolution-and-revolution-as-organizations-grow) makes the point bluntly: the practices that solve one stage's problems trigger the next stage's leadership crisis.
 
-Delegation is usually the missing variable. The SBA's guide to [managing business operations](https://www.sba.gov/counseling/manage-your-business/) separates finance, staffing, compliance, and sales into distinct operating tracks because one owner cannot stay the router for all of them. Real handover requires authority, information, and a defined exception path. Without all three, delegation is decorative.
+Delegation is usually the missing variable. Finance, staffing, compliance, and sales are distinct operating tracks, and one owner cannot stay the router for all of them. Real handover requires authority, information, and a defined exception path. Without all three, delegation is decorative.
 
 I watched this play out on the ground. Facing six regional branches under heavy competitive pressure, the fastest commercial improvement came from rebuilding who owned pricing decisions, not from hiring more sellers. That is the [system problem disguised as a people problem](/notes/commercial-systems-beat-heroics/) most owners keep answering with headcount.
 
@@ -108,7 +108,7 @@ Completed revenue, job margin, quote acceptance, delivery performance, and owner
 
 Owner involvement is the one most owners skip. Count how many decisions came back to you this month and whether they were genuine exceptions or routine approvals. If routine, the delegation was announced rather than done.
 
-Salesforce's [State of Sales research](https://www.salesforce.com/sales/state-of-sales/) keeps surfacing the same structural drag: sellers lose a large share of their week to administration and internal friction instead of customers. That is a process problem wearing a capacity costume, and it is exactly what a [conversion diagnosis](/notes/pipeline-conversion-rate-diagnosis/) exposes before anyone buys more leads.
+Salesforce's [State of Sales research](https://blog.hubspot.com/sales/hubspot-sales-strategy-report) keeps surfacing the same structural drag: sellers lose a large share of their week to administration and internal friction instead of customers. That is a process problem wearing a capacity costume, and it is exactly what a [conversion diagnosis](/notes/pipeline-conversion-rate-diagnosis/) exposes before anyone buys more leads.
 
 If the CRM is recording activity for inspection rather than controlling deals, the scorecard will look healthy while the quarter does not. That gap is covered in the [deal control argument](/notes/crm-failure-deal-control/) and it is worth reading before you add another dashboard.
 

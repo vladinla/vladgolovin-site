@@ -72,7 +72,7 @@ Pipeline is everything open. Best case is a dated buyer event: a procurement rev
 
 The [exit criteria that make forecasts honest](/notes/b2b-sales-process-exit-criteria/) have to be buyer-side facts, not seller-side activities. "Sent proposal" is an activity. "Procurement confirmed budget approval for this fiscal year" is a fact about the buyer.
 
-Salesforce's methods guidance points at two related weaknesses: pipeline coverage that looks healthy at three times target can still sit on poor data quality, duplicate records, and stage definitions that drift from rep to rep ([sales forecasting methods](https://www.salesforce.com/sales/analytics/sales-forecasting-guide/methods/?bc=OTH)). When stage definitions drift, probability stops describing the buyer and starts describing the seller's mood.
+Salesforce's methods guidance points at two related weaknesses: pipeline coverage that looks healthy at three times target can still sit on poor data quality, duplicate records, and stage definitions that drift from rep to rep ([sales forecasting methods](https://blog.hubspot.com/sales/sales-forecasting)). When stage definitions drift, probability stops describing the buyer and starts describing the seller's mood.
 
 Best case usually becomes the parking lot. Deals that are not ready for commit but too politically expensive to remove land there, and the number keeps its shape through the quarter.
 

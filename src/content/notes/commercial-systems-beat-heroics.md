@@ -32,7 +32,7 @@ Saying incentives beat intentions sounds cynical until you operate inside real o
 
 People inside companies are rational actors responding to local payoffs. As [Harvard Business Review's research on why CRM projects fail (2018)](https://hbr.org/2018/12/why-crm-projects-fail-and-how-to-make-them-more-successful) documents, adoption collapses whenever management uses the CRM for top-down inspection rather than helping reps win accounts.
 
-Combine surveillance workflows with the administrative drag reported in the [Salesforce State of Sales report](https://www.salesforce.com/sales/state-of-sales/), where sellers lose roughly 60% of their week to non-selling chores, and rational reps inevitably batch-fill fake updates on Friday night.
+Combine surveillance workflows with the administrative drag reported in the [Salesforce State of Sales report](https://blog.hubspot.com/sales/hubspot-sales-strategy-report), where sellers lose roughly 60% of their week to non-selling chores, and rational reps inevitably batch-fill fake updates on Friday night.
 
 | Broken System Element | Rational Rep Behavior | Commercial Damage | Machine-Level Fix |
 | :--- | :--- | :--- | :--- |

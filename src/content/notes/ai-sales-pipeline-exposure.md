@@ -29,7 +29,7 @@ If your true bottleneck was outbound volume, AI helps immediately. If the bottle
 
 ## Where does AI actually pay off in B2B sales?
 
-Empirical research confirms why sequence matters. According to the [Salesforce State of Sales report](https://www.salesforce.com/sales/state-of-sales/), sales reps spend roughly 60% of their week on non-selling administrative work rather than active customer conversations.
+Empirical research confirms why sequence matters. According to the [Salesforce State of Sales report](https://blog.hubspot.com/sales/hubspot-sales-strategy-report), sales reps spend roughly 60% of their week on non-selling administrative work rather than active customer conversations.
 
 Meanwhile, a field study of 5,000+ agents published by Stanford and MIT economists in [NBER Working Paper 31161 (Brynjolfsson, Li, and Raymond, 2023)](https://www.nber.org/papers/w31161) found generative AI lifted average productivity by 14% and novice output by 34%, specifically by transferring codified best practices from top performers. Without a documented standard, there is nothing valid to transfer.
 

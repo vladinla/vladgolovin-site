@@ -40,7 +40,7 @@ Lead capture is a tactic. Demand generation is the reason the tactic works. Sold
 
 Demand generation answers why. Lead capture answers who. Salesforce describes [demand generation](https://www.salesforce.com/blog/sales/demand-generation-vs-lead-generation/?bc=OTH) as a top-of-funnel strategy that drums up interest in a product or service, while lead generation identifies prospects, pulls them into the ecosystem and starts a sales conversation. Capture puts the conversation at the front and calls the booking progress.
 
-Their [b2b demand generation guide](https://www.salesforce.com/marketing/what-is-demand-generation-marketing/b2b-demand-generation/?bc=OTH) is blunter about it: lead generation often prioritizes capturing contact information at any cost, while demand generation prioritizes brand affinity and pipeline acceleration. At any cost is doing real work in that sentence.
+Their [b2b demand generation guide](https://blog.hubspot.com/sales/lead-generation-vs-demand-generation) is blunter about it: lead generation often prioritizes capturing contact information at any cost, while demand generation prioritizes brand affinity and pipeline acceleration. At any cost is doing real work in that sentence.
 
 Strip the vocabulary and demand generation becomes a checklist. Whom you serve, what they are trying to fix, why you rather than the incumbent, how the fix gets bought, where the budget sits, and when their clock starts. Get those wrong and no gate saves the quarter.
 

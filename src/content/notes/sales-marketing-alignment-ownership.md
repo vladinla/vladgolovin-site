@@ -25,7 +25,7 @@ The weekly alignment meeting has a rhythm to it. Marketing presents several hund
 
 ## What does sales and marketing alignment actually mean?
 
-Vendor definitions are everywhere, and they are all unfailingly polite. The [Salesforce alignment guide](https://www.salesforce.com/marketing/sales-marketing-alignment/?bc=OTH) frames the problem as a shared understanding of goals, then leans hard on communication rhythm. It is a reasonable read of the symptom. It is a poor read of the cause, because nothing in it reassigns a consequence.
+Vendor definitions are everywhere, and they are all unfailingly polite. The [Salesforce alignment guide](https://www.forrester.com/b2b-marketing/b2b-marketing-strategy/) frames the problem as a shared understanding of goals, then leans hard on communication rhythm. It is a reasonable read of the symptom. It is a poor read of the cause, because nothing in it reassigns a consequence.
 
 Alignment in physical terms is smaller than the slide deck suggests. One person is accountable for the number both functions feed, and everyone else is downstream of that fact.
 
