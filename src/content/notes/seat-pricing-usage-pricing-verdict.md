@@ -57,7 +57,7 @@ Channel structure can amplify the same problem. A partner who owns the buyer rel
 
 ## How do you price a platform that buyers use unevenly?
 
-Start with a platform base that covers access and the cost of being a customer. Then meter the unit of work that creates value, and show a ceiling so finance can forecast it. Salesforce's [volume pricing guidance](https://billingplatform.com/blog/what-is-volume-pricing) is a reasonable reference for how quantity tiers should behave: more volume, better rate, no surprises at renewal.
+Start with a platform base that covers access and the cost of being a customer. Then meter the unit of work that creates value, and show a ceiling so finance can forecast it. A solid [volume pricing guide](https://billingplatform.com/blog/what-is-volume-pricing) is a reasonable reference for how quantity tiers should behave: more volume, better rate, no surprises at renewal.
 
 The hybrid version usually wins in enterprise. A platform fee buys the right to deploy widely. A usage tier or metered overage covers the uneven work, so nobody has to justify a seat for a person who logs in quarterly while power users still pay in proportion to consumption.
 

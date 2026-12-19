@@ -43,7 +43,7 @@ So the review inspects four things per deal: the commitment, the date it was mad
 
 Coverage multiplies deal value by stage probability and sums the column. A deal parked in negotiation carries nearly full weight whether or not the buyer has moved since the demo. The board sees three-to-one coverage and sleeps well. The column is fiction with arithmetic attached, the same trick as [seat pricing sold as growth](/notes/seat-pricing-usage-pricing-verdict/).
 
-Salesforce separates [pipeline management](https://blog.hubspot.com/sales/sales-pipeline) from the quarterly forecast in its own guidance, and the seam is worth respecting. Forecasting is a number you owe the board. Inspection is what makes that number defensible.
+HubSpot separates [pipeline management](https://blog.hubspot.com/sales/sales-pipeline) from the quarterly forecast in its own guidance, and the seam is worth respecting. Forecasting is a number you owe the board. Inspection is what makes that number defensible.
 
 Recalculate coverage on commitment-verified deals only. The total falls, often hard, and it becomes the only figure worth arguing about. That is what [revenue architecture field notes](/notes/revenue/) look like in practice: fewer numbers, better sourced.
 

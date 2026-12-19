@@ -46,7 +46,7 @@ Concretely, that means stages like usage confirmed in a second department, budge
 
 Building B2B sales, marketing, and GTM from scratch across several regions teaches this the hard way. A pipeline designed only for acquisition quietly starves the accounts you already closed, and the shortfall surfaces two quarters later as churn with a good excuse.
 
-Stage visibility is the floor. Everything above it is judgment. A pipeline in the conventional sense tracks every opportunity through defined stages so leadership can see where deals actually sit, which is roughly what [Salesforce's pipeline definition](https://blog.hubspot.com/sales/sales-pipeline) lays out.
+Stage visibility is the floor. Everything above it is judgment. A pipeline in the conventional sense tracks every opportunity through defined stages so leadership can see where deals actually sit, which is roughly what [HubSpot's pipeline definition](https://blog.hubspot.com/sales/sales-pipeline) lays out.
 
 The two tracks also repair a reporting habit. When expansion has its own line, the forecast separates revenue from customers who already trust you from revenue from people who have never heard of you. Those two numbers deserve different confidence levels and a [weekly sales pipeline review](/notes/pipeline-inspection-cadence/) built around buyer commitment, not forecast optimism.
 
@@ -85,7 +85,7 @@ The case for reversing the order is set out in the [revenue notes on expansion b
 
 CRM stages are event-shaped. A logo either closed or it did not. Expansion has no single event, so it gets recorded as a comment, and comments do not roll up into a forecast.
 
-The scoreboard then normalizes whatever it can count. Salesforce's own description of B2B sales puts new leads in pipeline among the metrics worth watching, which is exactly the number that keeps an acquisition-only funnel looking alive while a renewal quietly rots. You can read their [B2B sales primer](https://blog.hubspot.com/sales/sales-pipeline) for the full metric set.
+The scoreboard then normalizes whatever it can count. The standard description of B2B sales puts new leads in pipeline among the metrics worth watching, which is exactly the number that keeps an acquisition-only funnel looking alive while a renewal quietly rots. HubSpot's [B2B sales primer](https://blog.hubspot.com/sales/sales-pipeline) covers the full metric set.
 
 Once expansion signals fall outside the stage model, they get routed to customer success as context. A spike in tickets becomes a support story. Seat stagnation becomes an onboarding story. Neither reaches the revenue call.
 
@@ -105,7 +105,7 @@ Two of those six are leading, three are lagging, and one is just a clock. Usage 
 
 Support pressure deserves its own line because it gets misread constantly. A rising ticket count on a growing account can be adoption friction or a genuine break. Either way it belongs in the expansion review with an owner attached, not in a queue.
 
-The conventional fields still matter. Pipeline coverage, win rates, targets, and projected revenue all belong on the page, and [Salesforce's B2B sales tools overview](https://blog.hubspot.com/sales/ai-sales-tools) covers how those are typically assembled. The change is what sits beside them.
+The conventional fields still matter. Pipeline coverage, win rates, targets, and projected revenue all belong on the page, and [HubSpot's B2B sales tools overview](https://blog.hubspot.com/sales/ai-sales-tools) covers how those are typically assembled. The change is what sits beside them.
 
 Workshops beat dashboards for teaching this. Hands-on commercial workshops across North America, Europe, Asia, and CIS tend to expose the same gap: teams can recite their new-logo pipeline from memory, then go quiet when asked which accounts are ready to expand next quarter.
 

@@ -41,7 +41,7 @@ That gap has a name. It is process debt, and AI sales automation amplifies it be
 
 Deploy it where the work is already explicit, measured, and owned. Qualification against a written ICP, CRM data capture, meeting notes, follow-up scheduling, forecast hygiene. Boring work with a defined input and a checkable output.
 
-The tooling is genuinely good at this. [Salesforce's AI sales tools](https://blog.hubspot.com/sales/ai-sales-tools) automate sequences, task assignment, follow-ups, and lead scoring. Notice what that list has in common: every item is a bounded task with a trigger and an end state.
+The tooling is genuinely good at this. [HubSpot's AI sales tools](https://blog.hubspot.com/sales/ai-sales-tools) cover sequences, task assignment, follow-ups, and lead scoring. Notice what that list has in common: every item is a bounded task with a trigger and an end state.
 
 Bounded task automation is not process repair. That distinction is where most rollouts go sideways.
 
@@ -67,7 +67,7 @@ In enablement workshops across North America, Europe, and Asia, the request that
 
 Because AI scales records, touches, scores, and forecast confidence at the same rate. It holds no opinion about whether any of that is true.
 
-Salesforce describes AI that reads CRM data, scores leads, and recommends next actions for sellers. Every one of those outputs inherits the quality of the fields underneath it. [Salesforce's AI for sales](https://blog.hubspot.com/sales/ai-sales-tools) sits downstream of stage definitions, and stage definitions are a management decision, not a model output.
+AI tools read CRM data, score leads, and recommend next actions for sellers. Every one of those outputs inherits the quality of the fields underneath it. [HubSpot's AI for sales](https://blog.hubspot.com/sales/ai-sales-tools) sits downstream of stage definitions, and stage definitions are a management decision, not a model output.
 
 So a fuzzy stage becomes a confident stage. A rep's hunch becomes a scored recommendation. A missing exit criterion becomes an average in the roll-up. The noise simply gets a nicer font.
 

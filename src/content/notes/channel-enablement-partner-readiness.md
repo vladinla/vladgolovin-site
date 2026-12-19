@@ -29,7 +29,7 @@ Channel enablement lives in three variables: who sells, what they sell, and how 
 
 ## What channel enablement actually includes (and what it is not)
 
-Start with the commercial structure. [Salesforce describes channel sales](https://blog.hubspot.com/sales/channel-sales) as a B2B model where a company sells through partners, resellers, brokers, and alliances rather than directly. Read that definition closely and notice what it describes: a shape of revenue, not a capability program. Nothing in it claims the partner's rep can run your sales motion.
+Start with the commercial structure. [HubSpot describes channel sales](https://blog.hubspot.com/sales/channel-sales) as a B2B model where a company sells through partners, resellers, brokers, and alliances rather than directly. Read that definition closely and notice what it describes: a shape of revenue, not a capability program. Nothing in it claims the partner's rep can run your sales motion.
 
 <div class="callout">
   <strong>The three-line readiness test.</strong> Ask the partner rep to explain the offer with the deck closed, then to defend the price against the competitor they actually meet, then to run the next call alone. If any of those needs you in the room, the program has not shipped yet, regardless of what the completion dashboard says.
@@ -91,7 +91,7 @@ There is one test worth running. Look at what gets pulled up mid-deal, with a bu
 
 Three asset types survive contact with a real deal. A price defense one-pager that gives the rep language for the number, not just the number itself. An objection script aimed at the named competitor the buyer keeps bringing up. A reference the buyer can actually call this week, with a person's name attached to it.
 
-The portal is infrastructure, and it is worth being precise about what it does. [Salesforce describes a reseller portal](https://blog.hubspot.com/sales/channel-sales) as a place for real-time deal updates inside the channel motion, sitting alongside enablement materials and post-sales handoffs. That is a deal-flow tool.
+The portal is infrastructure, and it is worth being precise about what it does. [HubSpot describes a reseller portal](https://blog.hubspot.com/sales/channel-sales) as a place for real-time deal updates inside the channel motion, sitting alongside enablement materials and post-sales handoffs. That is a deal-flow tool.
 
 It tells the rep what the price is. It does not tell them what to say when the buyer says the price is too high. That sentence is the whole gap between a portal and enablement.
 

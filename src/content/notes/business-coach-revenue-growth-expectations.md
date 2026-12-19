@@ -108,7 +108,7 @@ Completed revenue, job margin, quote acceptance, delivery performance, and owner
 
 Owner involvement is the one most owners skip. Count how many decisions came back to you this month and whether they were genuine exceptions or routine approvals. If routine, the delegation was announced rather than done.
 
-Salesforce's [State of Sales research](https://blog.hubspot.com/sales/hubspot-sales-strategy-report) keeps surfacing the same structural drag: sellers lose a large share of their week to administration and internal friction instead of customers. That is a process problem wearing a capacity costume, and it is exactly what a [conversion diagnosis](/notes/pipeline-conversion-rate-diagnosis/) exposes before anyone buys more leads.
+HubSpot's [State of Sales research](https://blog.hubspot.com/sales/hubspot-sales-strategy-report) keeps surfacing the same structural drag: sellers lose a large share of their week to administration and internal friction instead of customers. That is a process problem wearing a capacity costume, and it is exactly what a [conversion diagnosis](/notes/pipeline-conversion-rate-diagnosis/) exposes before anyone buys more leads.
 
 If the CRM is recording activity for inspection rather than controlling deals, the scorecard will look healthy while the quarter does not. That gap is covered in the [deal control argument](/notes/crm-failure-deal-control/) and it is worth reading before you add another dashboard.
 

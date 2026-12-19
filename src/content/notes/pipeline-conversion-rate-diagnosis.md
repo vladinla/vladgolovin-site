@@ -66,7 +66,7 @@ Healthy means every stage exit is backed by evidence a buyer produced: a problem
 
 Because the metric is a lagging symptom and the loss is early. A deal that dies at proposal usually died in the discovery call, when nobody asked who signs the paperwork and nobody heard a real deadline.
 
-The [Salesforce pipeline guide](https://blog.hubspot.com/sales/sales-pipeline) is right that a proposal-stage drop-off usually points at pricing or value communication. Treat that as a second-order symptom. Before you rebuild the deck, check whether authority, urgency, and a buyer-owned next step were ever verified on the first call.
+The [HubSpot pipeline guide](https://blog.hubspot.com/sales/sales-pipeline) is right that a proposal-stage drop-off usually points at pricing or value communication. Treat that as a second-order symptom. Before you rebuild the deck, check whether authority, urgency, and a buyer-owned next step were ever verified on the first call.
 
 Across $10M+ in closed B2B, SaaS, robotics, and industrial deals in roughly 20 countries, the same shape keeps appearing. The top of the funnel looks respectable, the middle looks busy, and the forecast misses because a chunk of that pipeline was never a deal.
 
@@ -92,7 +92,7 @@ The [buyer commitment evidence behind each stage exit](/notes/pipeline-stages-bu
 
 Segment and source first, rep ranking second. A rep working warm inbound renewals and a rep cold-calling a new industrial category are not running the same race, and averaging them produces a number nobody can act on.
 
-The [Salesforce conversion rate guide](https://blog.hubspot.com/sales/sales-pipeline) notes that conversion rate helps set pipeline goals at three or five times target. That is planning math. It tells you how much pipeline to build, not why revenue evaporates when [positioning breaks before demand spend scales](/notes/b2b-positioning-before-demand-spend/).
+The [HubSpot conversion rate guide](https://blog.hubspot.com/sales/sales-pipeline) notes that conversion rate helps set pipeline goals at three or five times target. That is planning math. It tells you how much pipeline to build, not why revenue evaporates when [positioning breaks before demand spend scales](/notes/b2b-positioning-before-demand-spend/).
 
 Rep-level conversion without segment context rewards easy territories and hides a broken qualification standard. If one rep's numbers look beautiful and their segment is warm inbound, you learned something about the lead source.
 

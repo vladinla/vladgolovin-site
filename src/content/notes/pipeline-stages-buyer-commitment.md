@@ -41,7 +41,7 @@ Standard pipeline stages describe what your team did. Buyer commitment gates des
 
 Look at that left column for a second. Each stage can be completed by a single seller with a laptop and a decent imagination. The stage list was written to describe seller motion, and it does that job well, which is exactly why it cannot tell you whether a deal is real.
 
-Buyer motion runs on risk release. [Salesforce's funnel guidance](https://blog.hubspot.com/sales/lead-generation-vs-demand-generation) grounds B2B buying in risk mitigation rather than emotional impulse, which is a polite way of saying the buyer moves when staying put becomes more dangerous than changing. Your proposal sitting in their inbox does not move that calculation. A funded budget line does.
+Buyer motion runs on risk release. [HubSpot's funnel guidance](https://blog.hubspot.com/sales/lead-generation-vs-demand-generation) grounds B2B buying in risk mitigation rather than emotional impulse, which is a polite way of saying the buyer moves when staying put becomes more dangerous than changing. Your proposal sitting in their inbox does not move that calculation. A funded budget line does.
 
 This is the mechanism behind [a pipeline that looks full and closes nothing](/notes/b2b-pipeline-theatre-diagnosis/). The stages advance because the seller kept working. The buyer committed to nothing, so [expansion revenue hidden in plain sight](/notes/saas-pipeline-expansion-signals/) never gets unlocked.
 
@@ -88,7 +88,7 @@ Each gate asks the same question: what did the buyer prove, and who witnessed it
 <figcaption>Internal stage progress and buyer commitment gates run in parallel. The gap between the two rows is where pipeline theater lives.</figcaption>
 </figure>
 
-Salesforce sells [pipeline management](https://blog.hubspot.com/sales/sales-pipeline) as knowing exactly where every deal stands. That is an organizational claim, not a proof claim. A CRM can tell you which stage a deal sits in and still know nothing about whether a human with budget authority has agreed to anything.
+The conventional pitch for [pipeline management](https://blog.hubspot.com/sales/sales-pipeline) is knowing exactly where every deal stands. That is an organizational claim, not a proof claim. A CRM can tell you which stage a deal sits in and still know nothing about whether a human with budget authority has agreed to anything.
 
 Their [stage guide](https://blog.hubspot.com/sales/sales-pipeline) notes that the proposal stage regularly stretches a cycle by a week or more, usually blamed on custom quotes. The week is the buyer's internal approval route, and the quote is just the thing that triggered it. You can shorten your document. You cannot shorten their committee.
 

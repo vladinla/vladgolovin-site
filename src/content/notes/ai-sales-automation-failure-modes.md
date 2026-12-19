@@ -63,7 +63,7 @@ A buyer commitment gate is the simplest version of the fix. Before any output le
 
 Building global B2B GTM from scratch for an anonymized digital-asset payments infrastructure provider taught me the same lesson in a lower-tech setting. Commercial execution ran on named ownership: someone signed for the price, someone signed for the contract, someone owned the escalation. The tooling changed none of it.
 
-The category definition is broad by design. According to [Salesforce's overview of AI sales tools](https://blog.hubspot.com/sales/ai-sales-tools), these systems take over tedious tasks, analyze data, and offer prompts and recommendations. That is a description of output, and it says nothing about who acts on it.
+The category definition is broad by design. According to [HubSpot's overview of AI sales tools](https://blog.hubspot.com/sales/ai-sales-tools), these systems take over tedious tasks, analyze data, and offer prompts and recommendations. That is a description of output, and it says nothing about who acts on it.
 
 The prompt is visible, so it gets tuned. The handoff is structural, so it gets ignored. That asymmetry explains most stalled rollouts I have watched.
 
@@ -97,7 +97,7 @@ CRM fields are the floor, not the ceiling. The agent also needs stage definition
 
 Stage definitions are where the politics hide. If two teams disagree about what qualified means, the agent inherits that disagreement and multiplies it, because it applies whichever definition got written into the field list most recently.
 
-Salesforce makes the data dependence explicit in its [guide to AI sales tools for CRM-driven teams](https://blog.hubspot.com/sales/ai-sales-tools), where the emphasis lands on CRM data and task automation. Useful framing, and also a warning. Clean activity data will happily automate activity that never should have existed.
+HubSpot makes the data dependence explicit in its [guide to AI sales tools for CRM-driven teams](https://blog.hubspot.com/sales/ai-sales-tools), where the emphasis lands on CRM data and task automation. Useful framing, and also a warning. Clean activity data will happily automate activity that never should have existed.
 
 The fix is unglamorous. Assign the handoff before you expand the tool stack. Write down who owns each output, what they are allowed to do with it, and what evidence they need before the buyer commitment moves. The [commercial systems diagnosis archive](/notes/systems/) shows the same pattern across pricing and CRM work.
 

@@ -42,7 +42,7 @@ The quoted number is almost always cost per meeting, because that is the number 
 
 On visible cash per meeting, outsourcing usually wins. The comparison gets honest only when you price the follow-up work attached to unqualified meetings: the reschedules, the no-shows with polite interest, the account executive rebuilding context from scratch.
 
-Salesforce frames [outsourcing sales development](https://www.leadium.com/blog/inhouse-vs-outsourced) around a few legitimate triggers: scaling outreach on a constrained budget, entering a new international market, and covering pipeline before an in house team is ready to hire. Those are operational reasons. None of them says anything about qualification judgment.
+An honest breakdown of [outsourcing sales development](https://www.leadium.com/blog/inhouse-vs-outsourced) points to a few legitimate triggers: scaling outreach on a constrained budget, entering a new international market, and covering pipeline before an in house team is ready to hire. Those are operational reasons. None of them says anything about qualification judgment.
 
 In house hiring costs more up front and pays back in a different currency. You are buying buyer feedback that compounds, objection language the team actually hears, and a qualification standard your account executives helped write. That asset never appears on an invoice, which is why it gets ignored in the spreadsheet.
 

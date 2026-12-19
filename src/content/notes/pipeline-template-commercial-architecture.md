@@ -24,7 +24,7 @@ The template arrives as an attachment, usually forwarded by a friend at a larger
 
 It is a transplant. What you inherited is a compressed copy of someone else's sales motion: their buyer, their deal size, their approval path, their assumptions about who actually signs. The labels survived the copy. The context did not.
 
-Salesforce's plain definition of a [B2B sales pipeline](https://blog.hubspot.com/sales/sales-pipeline) is a visual representation of where prospects sit in the buying process, plus the actions the sales team owes at each point. Buyer behavior on one side, team obligations on the other. Most borrowed templates collapse both into a single column of nouns.
+A standard definition of a [B2B sales pipeline](https://blog.hubspot.com/sales/sales-pipeline) is a visual representation of where prospects sit in the buying process, plus the actions the sales team owes at each point. Buyer behavior on one side, team obligations on the other. Most borrowed templates collapse both into a single column of nouns.
 
 | Signal | What Leadership Sees | What Is Actually Happening | Structural Fix |
 |---|---|---|---|
@@ -92,7 +92,7 @@ Yes, with one correction. Map the buyer's approval path, not your internal theat
 
 A useful split: gates that require buyer behavior, and milestones that only your side controls. Keep milestones as tasks in the record if the team finds them useful. Never let a milestone move a deal forward in the forecast.
 
-Salesforce's guidance on [pipeline stages](https://blog.hubspot.com/sales/sales-pipeline) makes the maintenance point bluntly: templates need reworking to surface data anomalies and repair broken parts of the funnel. That is an admission that the map decays. A borrowed map decays faster, because nobody on your team knows what the original gates were protecting.
+HubSpot's guidance on [pipeline stages](https://blog.hubspot.com/sales/sales-pipeline) makes the maintenance point bluntly: templates need reworking to surface data anomalies and repair broken parts of the funnel. That is an admission that the map decays. A borrowed map decays faster, because nobody on your team knows what the original gates were protecting.
 
 Then delete. Any stage that can be completed without the buyer doing something observable is an internal label wearing a gate costume. Removing it feels like losing control of the forecast. In practice it removes the place where reps were hiding.
 

@@ -73,7 +73,7 @@ Pure metering looks elegant on a pricing page. Inside a procurement review it tu
 <figcaption>Two ways to fix a pricing problem. Only one changes what the buyer compares.</figcaption>
 </figure>
 
-Salesforce's [volume pricing guidance](https://billingplatform.com/blog/what-is-volume-pricing) captures the buyer expectation plainly: the five hundredth seat should cost less than the tenth. Nothing wrong with that. It just needs a ladder to live on.
+The standard [volume pricing guidance](https://billingplatform.com/blog/what-is-volume-pricing) captures the buyer expectation plainly: the five hundredth seat should cost less than the tenth. Nothing wrong with that. It just needs a ladder to live on.
 
 Usage is a strong expansion signal and a poor contracting surface on its own. It tells you where value landed last quarter. It does not hand the buyer a number they can sign in March. That gap is why [content that helps a buyer defend the number](/notes/enablement-content-buyer-risk/) moves close rates more than another discount approval.
 
