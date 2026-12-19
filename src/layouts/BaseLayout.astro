@@ -104,7 +104,7 @@ const allSchemas = hasPersonSchema ? schemas : [PERSON_SCHEMA, ...schemas];
     <slot />
   </main>
   <Footer locale={activeLocale} />
-  {activeLocale === 'en' && <NotesDrawer />}
+  <NotesDrawer locale={activeLocale} />
   <script is:inline>
     (function () {
       var burger = document.querySelector('.burger');
@@ -167,6 +167,7 @@ const allSchemas = hasPersonSchema ? schemas : [PERSON_SCHEMA, ...schemas];
           var count = bar.querySelector('[data-nb-count]');
           var prevBtn = bar.querySelector('[data-nb-prev]');
           var nextBtn = bar.querySelector('[data-nb-next]');
+          var unit = bar.getAttribute('data-nb-unit') || ' min';
           var renderNote = function (nextIdx) {
             if (!notes.length) return;
             idx = (nextIdx + notes.length) % notes.length;
@@ -179,7 +180,7 @@ const allSchemas = hasPersonSchema ? schemas : [PERSON_SCHEMA, ...schemas];
               link.textContent = item.title;
               link.setAttribute('href', item.href);
             }
-            if (time) time.textContent = item.readingTime + ' min';
+            if (time) time.textContent = item.readingTime + unit;
             if (count) count.textContent = (idx + 1) + ' / ' + notes.length;
           };
           if (prevBtn) prevBtn.addEventListener('click', function () { renderNote(idx - 1); });

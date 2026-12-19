@@ -1,6 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
 import { UI, type ClusterKey } from '../config/site';
+import { dictFor, type Locale } from '../i18n/locale';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'en' } = Astro.props;
+const d = dictFor(locale);
 
 const allNotes = (await getCollection('notes')).sort((a, b) =>
   b.data.datePublished.localeCompare(a.data.datePublished)
@@ -12,6 +20,23 @@ const counts: Record<'all' | ClusterKey, number> = {
   markets: allNotes.filter((n) => n.data.cluster === 'markets').length,
   systems: allNotes.filter((n) => n.data.cluster === 'systems').length,
 };
+
+const t = {
+  kicker: d ? d.drawer.kicker : 'BUSINESS NOTES INDEX',
+  title: d ? d.drawer.title.replace('{n}', String(allNotes.length)) : `All ${allNotes.length} field notes`,
+  close: d ? d.drawer.close : 'Close notes index',
+  filterAria: d ? d.drawer.filterAria : 'Filter notes by topic',
+  tabs: d
+    ? d.drawer.tabs
+    : { all: 'All', revenue: 'Revenue', markets: 'Markets', systems: 'Systems' },
+  hub: d ? d.drawer.hub : 'Open full Business Notes hub →',
+  minSuffix: d ? d.noteBar.minSuffix : ' min',
+};
+
+const clusterLabel = (cluster: ClusterKey) =>
+  d ? d.clusters[cluster].label : UI.clusters[cluster].label;
+
+const hubHref = locale === 'en' ? '/notes/' : `/${locale}/notes/`;
 ---
 <div id="notes-drawer-backdrop" class="drawer-backdrop" hidden></div>
 <aside
@@ -24,26 +49,26 @@ const counts: Record<'all' | ClusterKey, number> = {
 >
   <div class="drawer-head">
     <div>
-      <div class="drawer-kicker">BUSINESS NOTES INDEX</div>
-      <div id="notes-drawer-title" class="drawer-title">All {allNotes.length} field notes</div>
+      <div class="drawer-kicker">{t.kicker}</div>
+      <div id="notes-drawer-title" class="drawer-title">{t.title}</div>
     </div>
-    <button class="drawer-close" type="button" data-close-notes-drawer aria-label="Close notes index">
+    <button class="drawer-close" type="button" data-close-notes-drawer aria-label={t.close}>
       ×
     </button>
   </div>
 
-  <div class="drawer-tabs" role="tablist" aria-label="Filter notes by topic">
+  <div class="drawer-tabs" role="tablist" aria-label={t.filterAria}>
     <button class="drawer-tab is-active" type="button" role="tab" aria-selected="true" data-drawer-filter="all">
-      All <span>{counts.all}</span>
+      {t.tabs.all} <span>{counts.all}</span>
     </button>
     <button class="drawer-tab drawer-tab-revenue" type="button" role="tab" aria-selected="false" data-drawer-filter="revenue">
-      Revenue <span>{counts.revenue}</span>
+      {t.tabs.revenue} <span>{counts.revenue}</span>
     </button>
     <button class="drawer-tab drawer-tab-markets" type="button" role="tab" aria-selected="false" data-drawer-filter="markets">
-      Markets <span>{counts.markets}</span>
+      {t.tabs.markets} <span>{counts.markets}</span>
     </button>
     <button class="drawer-tab drawer-tab-systems" type="button" role="tab" aria-selected="false" data-drawer-filter="systems">
-      Systems <span>{counts.systems}</span>
+      {t.tabs.systems} <span>{counts.systems}</span>
     </button>
   </div>
 
@@ -55,8 +80,8 @@ const counts: Record<'all' | ClusterKey, number> = {
         data-cluster={note.data.cluster}
       >
         <div class="drawer-item-meta">
-          <span class="drawer-item-tag">{UI.clusters[note.data.cluster].label}</span>
-          <span class="drawer-item-time">{note.data.readingTime} min</span>
+          <span class="drawer-item-tag">{clusterLabel(note.data.cluster)}</span>
+          <span class="drawer-item-time">{note.data.readingTime}{t.minSuffix}</span>
         </div>
         <div class="drawer-item-title">{note.data.h1}</div>
         <p class="drawer-item-summary">{note.data.summary}</p>
@@ -65,6 +90,6 @@ const counts: Record<'all' | ClusterKey, number> = {
   </div>
 
   <div class="drawer-foot">
-    <a href="/notes/" class="drawer-hub-link">Open full Business Notes hub →</a>
+    <a href={hubHref} class="drawer-hub-link">{t.hub}</a>
   </div>
 </aside>
