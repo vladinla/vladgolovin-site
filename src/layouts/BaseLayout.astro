@@ -4,6 +4,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import NotesDrawer from '../components/NotesDrawer.astro';
 import { SITE, PERSON_SCHEMA } from '../config/site';
+import { localeFromPath, enPathFrom, ruPathFrom, hasAlternate, type Locale } from '../i18n/locale';
 
 interface Props {
   title: string;
@@ -14,6 +15,7 @@ interface Props {
   pageType?: 'article' | 'page';
   articleType?: string;
   noindex?: boolean;
+  locale?: Locale;
 }
 
 const {
@@ -25,9 +27,19 @@ const {
   pageType = 'page',
   articleType,
   noindex = false,
+  locale,
 } = Astro.props;
 
 const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const activeLocale: Locale = locale ?? localeFromPath(pathname);
+const enPath = enPathFrom(pathname);
+const alternates = hasAlternate(enPath)
+  ? [
+      { hreflang: 'en', href: `${SITE.domain}${enPath}` },
+      { hreflang: 'ru', href: `${SITE.domain}${ruPathFrom(enPath)}` },
+      { hreflang: 'x-default', href: `${SITE.domain}${enPath}` },
+    ]
+  : [];
 const canonicalUrl = `${SITE.domain}${pathname}`;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE.domain}${ogImage}`;
 
@@ -35,7 +47,7 @@ const hasPersonSchema = schemas.some((s) => s['@type'] === 'Person');
 const allSchemas = hasPersonSchema ? schemas : [PERSON_SCHEMA, ...schemas];
 ---
 <!doctype html>
-<html lang="en" data-page-type={pageType} data-article-type={articleType || undefined}>
+<html lang={activeLocale} data-page-type={pageType} data-article-type={articleType || undefined}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,10 +58,15 @@ const allSchemas = hasPersonSchema ? schemas : [PERSON_SCHEMA, ...schemas];
   ) : (
     <link rel="canonical" href={canonicalUrl} />
   )}
+  {alternates.map((alt) => (
+    <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+  ))}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="alternate" type="application/rss+xml" title="Vlad Golovin Business Notes" href="/rss.xml" />
+  {activeLocale === 'en' && (
+    <link rel="alternate" type="application/rss+xml" title="Vlad Golovin Business Notes" href="/rss.xml" />
+  )}
   <meta property="og:site_name" content={SITE.name} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -58,7 +75,9 @@ const allSchemas = hasPersonSchema ? schemas : [PERSON_SCHEMA, ...schemas];
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:type" content={ogType} />
-  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale" content={activeLocale === 'ru' ? 'ru_RU' : 'en_US'} />
+  {activeLocale === 'ru' && <meta property="og:locale:alternate" content="en_US" />}
+  {activeLocale === 'en' && alternates.length > 0 && <meta property="og:locale:alternate" content="ru_RU" />}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
@@ -76,12 +95,12 @@ const allSchemas = hasPersonSchema ? schemas : [PERSON_SCHEMA, ...schemas];
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="aLIksUFhBM4cEP5mBkOv6w" async></script>
 </head>
 <body>
-  <Nav />
+  <Nav locale={activeLocale} />
   <main>
     <slot />
   </main>
-  <Footer />
-  <NotesDrawer />
+  <Footer locale={activeLocale} />
+  {activeLocale === 'en' && <NotesDrawer />}
   <script is:inline>
     (function () {
       var burger = document.querySelector('.burger');

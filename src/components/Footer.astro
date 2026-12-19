@@ -1,20 +1,46 @@
 ---
 import { SITE, UI } from '../config/site';
+import { RU, localeFromPath, enPathFrom, ruPathFrom, hasAlternate, type Locale } from '../i18n/locale';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = localeFromPath(Astro.url.pathname) } = Astro.props;
+
+const t = locale === 'ru' ? RU : UI;
+const homeHref = locale === 'ru' ? '/ru/' : '/';
+const workHref = locale === 'ru' ? '/ru/work/' : '/work/';
+const notesHref = locale === 'ru' ? '/ru/notes/' : '/notes/';
+const aboutHref = locale === 'ru' ? '/ru/about/' : '/about/';
+const contactHref = locale === 'ru' ? '/ru/contact/' : '/contact/';
+
+const enPath = enPathFrom(Astro.url.pathname);
+const switchHref = hasAlternate(enPath) ? (locale === 'ru' ? enPath : ruPathFrom(enPath)) : null;
+const switchLabel = locale === 'ru' ? 'English' : 'Русский';
+const switchLang = locale === 'ru' ? 'en' : 'ru';
 ---
 <footer>
   <div class="wrap footer-row">
     <span>
-      <a class="fbrand" href="/">{SITE.brand}</a>
-      <span class="ftag"> · {UI.tagline}</span>
+      <a class="fbrand" href={homeHref}>{SITE.brand}</a>
+      <span class="ftag"> · {locale === 'ru' ? RU.brandTag : UI.tagline}</span>
     </span>
     <span>
-      <a href="/">{UI.nav.home}</a> ·
-      <a href="/work/">{UI.nav.work}</a> ·
-      <a href="/notes/">{UI.nav.notes}</a> ·
-      <a href="/about/">{UI.nav.about}</a> ·
-      <a href="/contact/">{UI.nav.contact}</a> ·
-      <a href="/rss.xml">RSS</a> ·
-      <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">{UI.linkedinLabel}</a>
+      <a href={homeHref}>{t.nav.home}</a> ·
+      <a href={workHref}>{t.nav.work}</a> ·
+      <a href={notesHref}>{t.nav.notes}</a> ·
+      <a href={aboutHref}>{t.nav.about}</a> ·
+      <a href={contactHref}>{t.nav.contact}</a> ·
+      {locale === 'en' && <a href="/rss.xml">RSS</a>}
+      {locale === 'en' && ' · '}
+      <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">{t.linkedinLabel}</a>
+      {switchHref && (
+        <>
+          {' · '}
+          <a class="lang" href={switchHref} hreflang={switchLang}>{switchLabel}</a>
+        </>
+      )}
     </span>
     <span>{SITE.copyright} {SITE.name}</span>
   </div>

@@ -34,6 +34,7 @@ img{display:block;max-width:100%}
 .nav-links a.cta:hover{background:var(--blue-ink)}
 .lang{font-family:var(--fm);font-size:12px;border:1px solid var(--line-strong);border-radius:8px;padding:6px 10px;margin-left:8px}
 .lang:hover{border-color:var(--blue);color:var(--blue)}
+.lang-mobile{display:none}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:9px;border-radius:11px;font-weight:600;font-size:15px;padding:13px 22px;transition:.2s var(--ease);border:1px solid transparent;cursor:pointer}
@@ -235,6 +236,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(
 .footer-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .footer-row a:hover{color:var(--blue)}
 .fbrand{font-family:var(--fd);font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.footer-row .lang{margin-left:4px;vertical-align:middle}
 .ftag{color:var(--blue);font-weight:600}
 
 /* card icons */
@@ -396,6 +398,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(
 @media(max-width:860px){
   .burger{display:block}
   .nav-links,.brand-tag{display:none}
+  .lang-mobile{display:inline-flex;align-items:center;margin-left:auto}
+  .lang-mobile + .burger{margin-left:0}
   .hero-grid,.doors,.notes-grid,.record-grid,.testimonials-grid{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
   .closing{padding:36px 26px}

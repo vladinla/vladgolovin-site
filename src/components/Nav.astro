@@ -1,28 +1,63 @@
 ---
 import { getCollection } from 'astro:content';
 import { SITE, UI } from '../config/site';
+import { RU, localeFromPath, enPathFrom, ruPathFrom, hasAlternate, type Locale } from '../i18n/locale';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = localeFromPath(Astro.url.pathname) } = Astro.props;
 
 const notesCount = (await getCollection('notes')).length;
+
+const enPath = enPathFrom(Astro.url.pathname);
+const switchHref = hasAlternate(enPath) ? (locale === 'ru' ? enPath : ruPathFrom(enPath)) : null;
+const switchLabel = locale === 'ru' ? 'EN' : 'RU';
+const switchLang = locale === 'ru' ? 'en' : 'ru';
+
+const brandHref = locale === 'ru' ? '/ru/' : '/';
+const workHref = locale === 'ru' ? '/ru/work/' : '/work/';
+const notesHref = locale === 'ru' ? '/ru/notes/' : '/notes/';
+const aboutHref = locale === 'ru' ? '/ru/about/' : '/about/';
+const contactHref = locale === 'ru' ? '/ru/contact/' : '/contact/';
+
+const t = locale === 'ru' ? RU : UI;
 ---
-<nav class="nav" aria-label="Main navigation">
+<nav class="nav" aria-label={locale === 'ru' ? 'Основная навигация' : 'Main navigation'}>
   <div class="nav-in">
-    <a class="brand" href="/">
-      VLAD<b>/</b>G<span class="brand-tag">{UI.tagline}</span>
+    <a class="brand" href={brandHref}>
+      VLAD<b>/</b>G<span class="brand-tag">{locale === 'ru' ? RU.brandTag : UI.tagline}</span>
     </a>
     <div class="nav-links">
-      <a href="/work/">{UI.nav.work}</a>
-      <a href="/notes/">{UI.nav.notes}</a>
-      <button class="nav-index-pill" type="button" data-open-notes-drawer aria-label="Open interactive business notes index">
-        Index <span>{notesCount}</span>
-      </button>
-      <a href="/about/">{UI.nav.about}</a>
-      <a href="/contact/">{UI.nav.contact}</a>
-      <a class="cta" href={SITE.ctaHref}>{UI.ctaLabel}</a>
+      <a href={workHref}>{t.nav.work}</a>
+      <a href={notesHref}>{t.nav.notes}</a>
+      {locale === 'en' && (
+        <button class="nav-index-pill" type="button" data-open-notes-drawer aria-label="Open interactive business notes index">
+          Index <span>{notesCount}</span>
+        </button>
+      )}
+      <a href={aboutHref}>{t.nav.about}</a>
+      <a href={contactHref}>{t.nav.contact}</a>
+      {switchHref && (
+        <a class="lang" href={switchHref} hreflang={switchLang}>{switchLabel}</a>
+      )}
+      <a class="cta" href={SITE.ctaHref}>{t.ctaLabel}</a>
     </div>
+    {switchHref && (
+      <a
+        class="lang lang-mobile"
+        href={switchHref}
+        hreflang={switchLang}
+        aria-label={locale === 'ru' ? 'Switch to English' : 'Переключить на русский'}
+      >
+        {switchLabel}
+      </a>
+    )}
     <button
       class="burger"
       type="button"
-      aria-label="Toggle menu"
+      aria-label={locale === 'ru' ? 'Открыть меню' : 'Toggle menu'}
       aria-expanded="false"
       aria-controls="mobile-menu"
     >
@@ -32,10 +67,15 @@ const notesCount = (await getCollection('notes')).length;
 </nav>
 
 <div id="mobile-menu" class="m-menu" hidden>
-  <a href="/work/">{UI.nav.work}</a>
-  <a href="/notes/">{UI.nav.notes}</a>
-  <a href="/notes/" data-open-notes-drawer>Browse Notes Index ({notesCount})</a>
-  <a href="/about/">{UI.nav.about}</a>
-  <a href="/contact/">{UI.nav.contact}</a>
-  <a class="cta" href={SITE.ctaHref}>{UI.ctaLabel} ↗</a>
+  <a href={workHref}>{t.nav.work}</a>
+  <a href={notesHref}>{t.nav.notes}</a>
+  {locale === 'en' && (
+    <a href="/notes/" data-open-notes-drawer>Browse Notes Index ({notesCount})</a>
+  )}
+  <a href={aboutHref}>{t.nav.about}</a>
+  <a href={contactHref}>{t.nav.contact}</a>
+  {switchHref && (
+    <a href={switchHref} hreflang={switchLang}>{switchLabel}</a>
+  )}
+  <a class="cta" href={SITE.ctaHref}>{t.ctaLabel} ↗</a>
 </div>

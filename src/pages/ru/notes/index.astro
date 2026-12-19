@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ClosingCta from '../../../components/ClosingCta.astro';
+import Icons from '../../../components/Icons.astro';
+import { buildBreadcrumbSchema } from '../../../config/site';
+import { RU } from '../../../i18n/locale';
+
+const notes = (await getCollection('notes')).sort((a, b) =>
+  b.data.datePublished.localeCompare(a.data.datePublished)
+);
+
+const clusterIcon = {
+  revenue: 'chart',
+  markets: 'pin',
+  systems: 'wrench',
+} as const;
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'Главная', href: '/ru/' },
+  { name: 'Заметки', href: '/ru/notes/' },
+]);
+---
+<BaseLayout
+  title="B2B заметки: воронка, выход на рынки, системы продаж"
+  description="Полевые заметки из 20+ лет в B2B-продажах и GTM: диагностика воронки, выход на новые рынки, коммерческие системы, которые работают без героизма."
+  ogImage="/og/notes.png"
+  schemas={[breadcrumbSchema]}
+  locale="ru"
+>
+  <section class="sec">
+    <div class="wrap">
+      <div class="kicker">Заметки</div>
+      <h1 class="page-h1">Бизнес-заметки из поля и из сделок.</h1>
+      <p class="sec-sub">
+        Двадцать лет в B2B дали одну привычку: записывать, пока ещё болит. Каждая заметка здесь выросла из реальной сделки, реального рынка или реальной ошибки. Если паттерн нигде не стоил денег, он не публикуется.
+      </p>
+      <p class="sec-sub" style="margin-top:10px">
+        Три кластера, один метод: найти ограничение, объяснить механику и показать, что делает сильный оператор в понедельник иначе.
+      </p>
+      <p class="sec-sub" style="margin-top:10px">{RU.notes.englishNotice}</p>
+      <h2 class="sub-h2">Смотреть по тематическим кластерам</h2>
+      <ul class="doors">
+        <li>
+          <a class="door door-revenue" href="/ru/notes/revenue/">
+            <Icons name="chart" />
+            <span class="num">{RU.clusters.revenue.kicker}</span>
+            <h3>{RU.clusters.revenue.title}</h3>
+            <p>{RU.clusters.revenue.description}</p>
+            <span class="go">Открыть кластер →</span>
+          </a>
+        </li>
+        <li>
+          <a class="door door-markets" href="/ru/notes/markets/">
+            <Icons name="pin" />
+            <span class="num">{RU.clusters.markets.kicker}</span>
+            <h3>{RU.clusters.markets.title}</h3>
+            <p>{RU.clusters.markets.description}</p>
+            <span class="go">Открыть кластер →</span>
+          </a>
+        </li>
+        <li>
+          <a class="door door-systems" href="/ru/notes/systems/">
+            <Icons name="wrench" />
+            <span class="num">{RU.clusters.systems.kicker}</span>
+            <h3>{RU.clusters.systems.title}</h3>
+            <p>{RU.clusters.systems.description}</p>
+            <span class="go">Открыть кластер →</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec-surface">
+    <div class="wrap">
+      <div class="kicker">Все заметки</div>
+      <h2>Опубликованные заметки.</h2>
+      <ul class="notes-grid">
+        {notes.map((note) => (
+          <li>
+            <a class={`note note-${note.data.cluster}`} href={`/notes/${note.data.noteSlug}/`}>
+              <Icons name={clusterIcon[note.data.cluster]} />
+              <span class="tag">{RU.clusters[note.data.cluster].label} · {RU.notes.englishTag}</span>
+              <h3>{note.data.h1}</h3>
+              <p>{note.data.summary}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ClosingCta
+    locale="ru"
+    heading="Приносите беспорядок."
+    body="Застрявшая воронка, рынок, который не открывается, или команда, которой нужна система, а не очередная выездная встреча. Быстрая ясность, без театра вокруг предложений."
+  />
+</BaseLayout>

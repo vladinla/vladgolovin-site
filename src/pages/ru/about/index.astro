@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ClosingCta from '../../../components/ClosingCta.astro';
+import Testimonials from '../../../components/Testimonials.astro';
+import Flags from '../../../components/Flags.astro';
+import { buildBreadcrumbSchema } from '../../../config/site';
+import { RU } from '../../../i18n/locale';
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'Главная', href: '/ru/' },
+  { name: 'Обо мне', href: '/ru/about/' },
+]);
+---
+<BaseLayout
+  title="О Владе Головине: B2B продажи и выход на рынки"
+  description="Послужной список Влада Головина: 20+ лет, ~20 стран, $10M+ в B2B-сделках, переговоры в The Gap Partnership, Shell LNG, Hilti и LexxPluss. Факты."
+  ogImage="/og/about.png"
+  schemas={[breadcrumbSchema]}
+  locale="ru"
+>
+  <section class="sec">
+    <div class="wrap">
+      <div class="kicker">Обо мне</div>
+      <h1 class="page-h1">Послужной список без языка брошюр.</h1>
+      <p class="sec-sub">Должности раскладывают людей по полочкам. Эти цифры показывают, что было реально построено.</p>
+      <div class="stats">
+        <div class="stat"><b>20+</b><span>лет в продажах, маркетинге, BD и GTM</span></div>
+        <div class="stat"><b>$10M+</b><span>закрытых B2B-, SaaS-, робототехнических и промышленных сделок</span></div>
+        <div class="stat"><b>~20</b><span>стран опыта: США, Япония, Великобритания, ОАЭ, DACH, Юго-Восточная Азия, Бразилия и СНГ</span></div>
+        <div class="stat"><b>3</b><span>рабочих языка: английский, японский и русский</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-surface">
+    <div class="wrap">
+      <div class="kicker">Опыт</div>
+      <h2>Карьера, построенная на разломах.</h2>
+      <p class="sec-sub">От нефти и газа до SaaS и робототехники. От Японии до США, от Дубая до Юго-Восточной Азии. Разные отрасли, один вопрос: что на самом деле двигает выручку?</p>
+      <div class="record-grid">
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">США и Южная Америка · Nippon Oil</div>
+            <Flags codes={['us', 'br']} />
+          </div>
+          <h3>ENEOS с нуля</h3>
+          <p>Вывел премиальное японское моторное масло в B2B- и B2C-каналы США в Чикаго и Лос-Анджелесе, а также выстроил дистрибуцию и маркетинг на месте в Бразилии.</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">Глобальный СПГ · Shell</div>
+            <Flags codes={['globe']} />
+          </div>
+          <h3>Комната стоимостью $20B</h3>
+          <p>Коммерческий менеджер крупного проекта СПГ. Связывал коммерческие и технические команды в глобальном BD и переговорах по контрактам.</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">Дубай и СНГ · Petrofac</div>
+            <Flags codes={['ae', 'globe']} />
+          </div>
+          <h3>Многомиллионные инжиниринговые контракты</h3>
+          <p>Продавал контракты на инжиниринг и обучение в Восточной Европе и СНГ.</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">Лихтенштейн и Юго-Восточная Азия · Hilti</div>
+            <Flags codes={['li', 'sg', 'th']} />
+          </div>
+          <h3>Энергетика в шести странах</h3>
+          <p>Работал в штаб-квартире Hilti в Лихтенштейне (DACH) и отвечал за энергетический сектор в шести странах Юго-Восточной Азии.</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">Северная Америка · The Gap Partnership</div>
+            <Flags codes={['us', 'ca']} />
+          </div>
+          <h3>Корпоративные переговоры под давлением</h3>
+          <p>Штатный старший консультант: интенсивные корпоративные воркшопы по переговорам в США и Канаде для крупных глобальных корпораций, с полной ответственностью за фасилитацию, живые тесты и поведенческие разборы.</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">США · Япония · СНГ · Powering</div>
+            <Flags codes={['us', 'jp', 'globe']} />
+          </div>
+          <h3>Директор по эффективности продаж и маркетинга</h3>
+          <p>Проектировал и вёл крупные проекты в продажах, CRM и GTM в разных отраслях, включая самостоятельный коммерческий разворот в шести филиалах для одного из крупнейших французских DIY-ритейлеров под жёстким ценовым давлением китайских конкурентов. Этот полевой паттерн теперь лежит в основе двухнедельной <a href="/ru/work/revenue/">диагностики двигателя выручки</a>.</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">Япония → США · LexxPluss</div>
+            <Flags codes={['jp', 'us']} />
+          </div>
+          <h3>Роботы встречают Америку</h3>
+          <p>Выход на рынок США с нуля для промышленных гибридных AMR: продажи, маркетинг, стратегия, найм и партнёрства. Смотрите, как этот подход устроен в <a href="/ru/work/markets/">проекте по выходу на новый рынок</a>.</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">Глобально · Консалтинг</div>
+            <Flags codes={['globe']} />
+          </div>
+          <h3>Независимая практика</h3>
+          <p>Консалтинг, закрытие сделок и коммерческие воркшопы для B2B-компаний, застрявших посередине.</p>
+        </div>
+      </div>
+
+      <h2 class="sub-h2">Переговоры и коммерческие воркшопы</h2>
+      <p class="sub-p">
+        Помимо консалтинга и работы руками на сделках, я разрабатываю и провожу живые воркшопы по корпоративным переговорам, B2B-продажам, коммерческому онбордингу и цифровому маркетингу в рамках <a href="/ru/work/systems/">пересборки коммерческих систем</a>. В основе методология высокой интенсивности The Gap Partnership и девять лет временного руководства продажами. Каждая сессия идёт на реальной воронке вашей команды и живых возражениях, а не на универсальных слайдах.
+      </p>
+    </div>
+  </section>
+
+  <Testimonials kicker={RU.testimonials.kicker} heading={RU.testimonials.heading} note={RU.testimonials.note} />
+
+  <ClosingCta
+    locale="ru"
+    heading="Приносите беспорядок."
+    body="Быстрая ясность. Прямая коммуникация. Без театра вокруг предложений."
+  />
+</BaseLayout>

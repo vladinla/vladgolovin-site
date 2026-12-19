@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SITE, buildBreadcrumbSchema } from '../../../config/site';
+import { RU } from '../../../i18n/locale';
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'Главная', href: '/ru/' },
+  { name: 'Контакты', href: '/ru/contact/' },
+]);
+---
+<BaseLayout
+  title="Связаться с Владом Головиным: B2B выручка и рынки"
+  description="Начните прямой разговор с Владом Головиным о застрявшей B2B-воронке, выходе на рынок или о пересборке сломанной системы продаж. Ответ обычно в течение 48 часов."
+  ogImage="/og/contact.png"
+  schemas={[breadcrumbSchema]}
+  locale="ru"
+>
+  <section class="sec">
+    <div class="wrap narrow">
+      <div class="kicker">Контакты</div>
+      <h1 class="page-h1">Приносите беспорядок.</h1>
+      <p class="sec-sub">
+        Расскажите, где застряла коммерческая машина: воронка, которая не закрывается, рынок, который не открывается, или команда, работающая внутри системы, которая тратит усилия впустую.
+      </p>
+
+      <div class="price-box">
+        <h2>Начните разговор</h2>
+        <p class="sub-p" style="margin-bottom:22px">
+          Коротко опишите, что именно застряло и что вы уже пробовали. Быстрее всего письмом на почту; LinkedIn тоже подойдёт.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-chat" href={SITE.ctaHref}>{RU.ctaLabel} ↗</a>
+          <a class="btn btn-ghost" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+            {RU.linkedinLabel} ↗
+          </a>
+        </div>
+        <div class="contact-reassurance">
+          <p>
+            <b>Что будет дальше:</b> Полированный бриф не нужен. Пришлите проблему как она есть. Быстрее всего письмом, обычно отвечаю в течение 48 часов.
+          </p>
+          <p class="contact-filter">
+            Лучше всего подходит основателям и коммерческим директорам с живым узким местом в выручке, выходе на рынок или системе продаж.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClosingCta from './ClosingCta.astro';
+import Icons from './Icons.astro';
+import { buildBreadcrumbSchema, type ClusterKey } from '../config/site';
+import { RU } from '../i18n/locale';
+
+interface Props {
+  cluster: ClusterKey;
+}
+
+const { cluster } = Astro.props;
+const info = RU.clusters[cluster];
+
+const notes = (await getCollection('notes', ({ data }) => data.cluster === cluster)).sort((a, b) =>
+  b.data.datePublished.localeCompare(a.data.datePublished)
+);
+
+const clusterIcon = {
+  revenue: 'chart',
+  markets: 'pin',
+  systems: 'wrench',
+} as const;
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'Главная', href: '/ru/' },
+  { name: 'Заметки', href: '/ru/notes/' },
+  { name: info.title, href: `/ru/notes/${cluster}/` },
+]);
+---
+<BaseLayout
+  title={info.seoTitle}
+  description={info.description}
+  ogImage={`/og/notes/${cluster}.png`}
+  schemas={[breadcrumbSchema]}
+  locale="ru"
+>
+  <section class="sec">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="/ru/">Главная</a>
+        <span aria-hidden="true">/</span>
+        <a href="/ru/notes/">Заметки</a>
+        <span aria-hidden="true">/</span>
+        <span>{info.title}</span>
+      </nav>
+      <div class="kicker">Заметки · {info.kicker}</div>
+      <h1 class="page-h1">{info.title}</h1>
+      <p class="sec-sub">{info.description}</p>
+      <p class="sec-sub" style="margin-top:10px">{RU.notes.englishNotice}</p>
+      <h2 class="sub-h2">Опубликованные заметки: {info.title}</h2>
+      <ul class="notes-grid">
+        {notes.map((note) => (
+          <li>
+            <a class={`note note-${cluster}`} href={`/notes/${note.data.noteSlug}/`}>
+              <Icons name={clusterIcon[cluster]} />
+              <span class="tag">{info.label} · {RU.notes.englishTag}</span>
+              <h3>{note.data.h1}</h3>
+              <p>{note.data.summary}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="sub-p" style="margin-top:28px">
+        <a href="/ru/notes/" style="color:var(--blue);font-weight:600">← Все заметки</a>
+        &nbsp;·&nbsp;
+        <a href={info.serviceHref} style="color:var(--blue);font-weight:600">{info.serviceLabel} →</a>
+      </p>
+    </div>
+  </section>
+
+  <ClosingCta
+    locale="ru"
+    heading="Нужен прямой взгляд на ваши цифры?"
+    body="Расскажите, где застревает процесс. Две недели, чтобы найти настоящее ограничение, без театра вокруг предложений."
+  />
+</BaseLayout>

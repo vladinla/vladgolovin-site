@@ -5,12 +5,14 @@ interface Props {
   surface?: boolean;
   kicker?: string;
   heading?: string;
+  note?: string;
 }
 
 const {
   surface = false,
   kicker = 'References',
   heading = 'What the people I worked with say.',
+  note,
 } = Astro.props;
 
 const testimonials = FACTS.testimonials;
@@ -50,5 +52,6 @@ const testimonials = FACTS.testimonials;
         </figure>
       ))}
     </div>
+    {note && <p class="sec-sub" style="margin-top:18px">{note}</p>}
   </div>
 </section>

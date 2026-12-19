@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ClosingCta from '../../../components/ClosingCta.astro';
+import Testimonials from '../../../components/Testimonials.astro';
+import Icons from '../../../components/Icons.astro';
+import { buildBreadcrumbSchema } from '../../../config/site';
+import { RU } from '../../../i18n/locale';
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'Главная', href: '/ru/' },
+  { name: 'Услуги', href: '/ru/work/' },
+]);
+---
+<BaseLayout
+  title="B2B коммерческие услуги: диагностика, рынки, системы"
+  description="Три формата работы с фиксированным объёмом для B2B-компаний: диагностика двигателя выручки, выход на новый рынок с нуля и пересборка коммерческих систем."
+  ogImage="/og/work.png"
+  schemas={[breadcrumbSchema]}
+  locale="ru"
+>
+  <section class="sec">
+    <div class="wrap">
+      <div class="kicker">Услуги</div>
+      <h1 class="page-h1">Три двери. Один метод.</h1>
+      <p class="sec-sub">
+        B2B-консалтинг с фиксированным объёмом работ для компаний с выручкой от $1M до $20M: застрявшая воронка, новые географии или команда продаж, которая упирается в основателя. Сначала найдите ограничение, потом перестраивайте. Без театра вокруг предложений и без туманных абонентских платежей.
+      </p>
+      <h2 class="sub-h2">Проекты с фиксированным объёмом</h2>
+      <ul class="doors">
+        <li>
+          <a class="door door-revenue" href="/ru/work/revenue/">
+            <Icons name="gauge" />
+            <span class="num">01 / Двигатель выручки</span>
+            <h3>Диагностика застрявшей воронки</h3>
+            <p>Две недели, фиксированный объём. Настоящее ограничение, перестроенный процесс сделки и план на 90 дней, который команда может выполнить.</p>
+            <span class="go">Открыть →</span>
+          </a>
+        </li>
+        <li>
+          <a class="door door-markets" href="/ru/work/markets/">
+            <Icons name="globe" />
+            <span class="num">02 / Новый рынок</span>
+            <h3>Открыть новую географию по-настоящему</h3>
+            <p>Теория дистрибуции, карта партнёров, логика цен и план первой выручки. Из практики США, Японии и Юго-Восточной Азии.</p>
+            <span class="go">Открыть →</span>
+          </a>
+        </li>
+        <li>
+          <a class="door door-systems" href="/ru/work/systems/">
+            <Icons name="gear" />
+            <span class="num">03 / Системы</span>
+            <h3>Сделать так, чтобы машина работала без вас</h3>
+            <p>Процесс продаж, CRM, вооружение команды и автоматизация. Основатель перестаёт быть узким местом по замыслу, а не по героизму.</p>
+            <span class="go">Открыть →</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <Testimonials surface kicker={RU.testimonials.kicker} heading={RU.testimonials.heading} note={RU.testimonials.note} />
+
+  <ClosingCta
+    locale="ru"
+    heading="Не уверены, какая дверь ваша?"
+    body="Именно для этого и нужна диагностика. Две недели, одно ограничение, ноль театра."
+  />
+</BaseLayout>

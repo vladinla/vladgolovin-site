@@ -1,0 +1,216 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClosingCta from '../../components/ClosingCta.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import Icons from '../../components/Icons.astro';
+import Flags from '../../components/Flags.astro';
+import { FACTS, SITE } from '../../config/site';
+import { RU } from '../../i18n/locale';
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.domain}/ru/#website`,
+  url: `${SITE.domain}/ru/`,
+  name: SITE.name,
+  alternateName: SITE.brand,
+  description: FACTS.entity.bio,
+  inLanguage: 'ru',
+  publisher: {
+    '@id': FACTS.entity.id,
+  },
+};
+
+const notes = (await getCollection('notes'))
+  .sort((a, b) => b.data.datePublished.localeCompare(a.data.datePublished))
+  .slice(0, 3);
+
+const clusterIcon = {
+  revenue: 'chart',
+  markets: 'pin',
+  systems: 'wrench',
+} as const;
+---
+<BaseLayout
+  title="Vlad Golovin: B2B коммерческий оператор"
+  description="Влад Головин разблокирует застрявшие B2B-продажи, открывает рынки и пересобирает коммерческие системы. 20+ лет и $10M+ закрытых сделок в США, Японии и Европе."
+  ogImage="/og/home.png"
+  schemas={[websiteSchema]}
+  locale="ru"
+>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">Коммерческий оператор · глобально</div>
+          <h1>Разблокирую застрявшие B2B-продажи и помогаю компаниям <em>выходить на новые рынки.</em></h1>
+          <p class="lede">
+            Меня зовут Влад Головин. Я открываю рынки, закрываю сложные сделки и чиню механику между
+            <b>"у нас есть продукт"</b> и <b>"у нас есть выручка."</b>
+          </p>
+          <div class="hero-chips">
+            <span>$10M+ закрытых B2B-сделок</span>
+            <span>~20 стран опыта</span>
+            <span>США · Япония · Великобритания · ОАЭ · DACH · СНГ</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href={SITE.ctaHref}>{RU.ctaLabel} →</a>
+            <a class="btn btn-ghost" href="/ru/notes/">Читать заметки</a>
+          </div>
+        </div>
+        <div class="portrait-card">
+          <div class="portrait-frame">
+            <img
+              src="/assets/vlad-golovin.jpg"
+              alt="Влад Головин, коммерческий оператор"
+              width="640"
+              height="640"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="portrait-cap">
+            <strong>Влад Головин</strong>
+            <span>Проверено в поле, а не в теории</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="kicker">Выберите свою дверь</div>
+      <h2>Что вас сюда привело?</h2>
+      <p class="sec-sub">Большинство руководителей уже знают, где болит. Три минуты здесь сэкономят три месяца догадок.</p>
+      <ul class="doors">
+        <li>
+          <a class="door door-revenue" href="/ru/work/revenue/">
+            <Icons name="gauge" />
+            <span class="num">01 / Застрявшая выручка</span>
+            <h3>Воронка полна активности. Счёт в банке не согласен.</h3>
+            <p>Много движения, мало результата. Позиционирование, ясность предложения, диагностика воронки и сложные переговоры вокруг настоящего ограничения.</p>
+            <span class="go">Как это работает →</span>
+          </a>
+        </li>
+        <li>
+          <a class="door door-markets" href="/ru/work/markets/">
+            <Icons name="globe" />
+            <span class="num">02 / Новые рынки</span>
+            <h3>Вы пришли в новую страну. География это ещё не стратегия.</h3>
+            <p>Выход на рынок без локальной теории победы превращается в туризм. Локальное позиционирование, дистрибуция, партнёрский маркетинг, цены и первая выручка, именно в таком порядке.</p>
+            <span class="go">Как это работает →</span>
+          </a>
+        </li>
+        <li>
+          <a class="door door-systems" href="/ru/work/systems/">
+            <Icons name="gear" />
+            <span class="num">03 / Системы</span>
+            <h3>Команда работает много. Система тратит усилия впустую.</h3>
+            <p>Связка продаж и маркетинга, CRM, вооружение покупателя, автоматизация и живые воркшопы. Почините машину, а не мотивируйте людей внутри сломанной.</p>
+            <span class="go">Как это работает →</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec-surface">
+    <div class="wrap">
+      <div class="kicker">Послужной список</div>
+      <h2>Факты вместо прилагательных.</h2>
+      <div class="stats">
+        <div class="stat"><b>$10M+</b><span>закрытых B2B-, SaaS-, робототехнических и промышленных сделок</span></div>
+        <div class="stat"><b>20+</b><span>лет в продажах, маркетинге, BD и GTM</span></div>
+        <div class="stat"><b>~20</b><span>стран опыта: США, Япония, Великобритания, ОАЭ, DACH, Юго-Восточная Азия, Бразилия и СНГ</span></div>
+        <div class="stat"><b>3</b><span>рабочих языка: английский, японский и русский</span></div>
+      </div>
+      <div class="record-grid">
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">США и Южная Америка · глобальный СПГ</div>
+            <Flags codes={['us', 'br', 'globe']} />
+          </div>
+          <h3>Nippon Oil USA · Shell LNG</h3>
+          <p>Запустил ENEOS в США и выстроил дистрибуцию в Бразилии. Коммерческий менеджер проекта СПГ стоимостью $20B.</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">Штаб-квартира в Лихтенштейне · Юго-Восточная Азия</div>
+            <Flags codes={['li', 'sg', 'th']} />
+          </div>
+          <h3>Hilti</h3>
+          <p>Работал в штаб-квартире в Лихтенштейне и отвечал за энергетический сектор в шести странах Юго-Восточной Азии.</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">США и Канада</div>
+            <Flags codes={['us', 'ca']} />
+          </div>
+          <h3>The Gap Partnership</h3>
+          <p>Старший консультант: интенсивные корпоративные воркшопы по переговорам в США и Канаде для глобальных корпораций.</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">США · Япония · СНГ</div>
+            <Flags codes={['us', 'jp', 'globe']} />
+          </div>
+          <h3>Powering</h3>
+          <p>Директор по эффективности продаж и маркетинга. Временное руководство продажами, коммерческие развороты, CRM и обучение.</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">Япония → США</div>
+            <Flags codes={['jp', 'us']} />
+          </div>
+          <h3>LexxPluss</h3>
+          <p>Построил выход на рынок США с нуля для промышленной гибридной робототехники: продажи, маркетинг, найм и партнёрства.</p>
+        </div>
+        <div class="record-card">
+          <div class="record-head">
+            <div class="region">Глобально</div>
+            <Flags codes={['globe']} />
+          </div>
+          <h3>Независимая практика</h3>
+          <p>Консалтинг, архитектура сделок и воркшопы для руководителей B2B-компаний, застрявших между продуктом и предсказуемой выручкой.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Testimonials kicker={RU.testimonials.kicker} heading={RU.testimonials.heading} note={RU.testimonials.note} />
+
+  <section class="sec sec-surface">
+    <div class="wrap">
+      <div class="kicker">Заметки</div>
+      <h2>Свежие бизнес-заметки.</h2>
+      <p class="sec-sub">Реальная механика сделок, повторяющиеся ошибки и редкие тихие предупреждения. {RU.notes.englishNotice}</p>
+      <ul class="notes-grid">
+        {notes.map((note) => (
+          <li>
+            <a class={`note note-${note.data.cluster}`} href={`/notes/${note.data.noteSlug}/`}>
+              <Icons name={clusterIcon[note.data.cluster]} />
+              <span class="tag">{RU.clusters[note.data.cluster].label} · {RU.notes.englishTag}</span>
+              <h3>{note.data.h1}</h3>
+              <p>{note.data.summary}</p>
+            </a>
+          </li>
+        ))}
+        <li>
+          <a class="note note-all" href="/ru/notes/">
+            <Icons name="book" />
+            <span class="tag">Заметки</span>
+            <h3>Смотреть все заметки →</h3>
+            <p>Три кластера: двигатель выручки, выход на новые рынки и системы, которые работают без вас.</p>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <ClosingCta
+    locale="ru"
+    heading="Приносите беспорядок."
+    body="Застрявшая воронка, рынок, который не открывается, или команда, которой нужна система, а не очередная выездная встреча. Быстрая ясность, без театра вокруг предложений."
+  />
+</BaseLayout>

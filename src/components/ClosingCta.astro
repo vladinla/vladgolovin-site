@@ -1,14 +1,25 @@
 ---
 import { SITE, UI } from '../config/site';
+import { RU, type Locale } from '../i18n/locale';
 
 interface Props {
   heading: string;
   body: string;
   showLinkedin?: boolean;
   showReassurance?: boolean;
+  locale?: Locale;
 }
 
-const { heading, body, showLinkedin = true, showReassurance = true } = Astro.props;
+const { heading, body, showLinkedin = true, showReassurance = true, locale = 'en' } = Astro.props;
+const t = locale === 'ru' ? RU : UI;
+const reassuranceMain =
+  locale === 'ru'
+    ? RU.closing.reassuranceMain
+    : 'No polished brief needed. Send the problem as it stands. Direct email is fastest; I usually reply within 48 hours.';
+const reassuranceFilter =
+  locale === 'ru'
+    ? RU.closing.reassuranceFilter
+    : 'Best for founders and commercial leaders facing a live revenue, market-entry, or sales-system bottleneck.';
 ---
 <section>
   <div class="wrap">
@@ -19,19 +30,19 @@ const { heading, body, showLinkedin = true, showReassurance = true } = Astro.pro
         {showReassurance && (
           <div class="cta-reassurance">
             <p class="cta-reassurance-main">
-              No polished brief needed. Send the problem as it stands. Direct email is fastest; I usually reply within 48 hours.
+              {reassuranceMain}
             </p>
             <p class="cta-reassurance-filter">
-              Best for founders and commercial leaders facing a live revenue, market-entry, or sales-system bottleneck.
+              {reassuranceFilter}
             </p>
           </div>
         )}
       </div>
       <div class="closing-actions">
-        <a class="btn btn-chat" href={SITE.ctaHref}>{UI.ctaLabel} ↗</a>
+        <a class="btn btn-chat" href={SITE.ctaHref}>{t.ctaLabel} ↗</a>
         {showLinkedin && (
           <a class="btn btn-ghost" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
-            {UI.linkedinLabel} ↗
+            {t.linkedinLabel} ↗
           </a>
         )}
       </div>
