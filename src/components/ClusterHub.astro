@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ClosingCta from './ClosingCta.astro';
 import Icons from './Icons.astro';
 import { UI, buildBreadcrumbSchema, type ClusterKey } from '../config/site';
+import { localeFromPath } from '../i18n/locale';
 
 interface Props {
   cluster: ClusterKey;
@@ -11,6 +12,7 @@ interface Props {
 
 const { cluster } = Astro.props;
 const info = UI.clusters[cluster];
+const isEnglishCluster = localeFromPath(Astro.url.pathname) === 'en';
 
 const notes = (await getCollection('notes', ({ data }) => data.cluster === cluster)).sort((a, b) =>
   b.data.datePublished.localeCompare(a.data.datePublished)
@@ -34,7 +36,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   ogImage={`/og/notes/${cluster}.png`}
   schemas={[breadcrumbSchema]}
 >
-  <section class="sec">
+  <section class="sec cluster-hub">
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Home</a>
@@ -43,12 +45,20 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         <span aria-hidden="true">/</span>
         <span>{info.title}</span>
       </nav>
-      <div class="kicker">Business notes · {info.kicker}</div>
+      <div class="kicker">Business notes / {info.kicker}</div>
       <h1 class="page-h1">{info.title}</h1>
-      <p class="sec-sub">{info.description}</p>
-      <h2 class="sub-h2">Published notes in {info.title}</h2>
+      <p class="sec-sub cluster-lede">{info.description}</p>
+      {isEnglishCluster && notes[0] && (
+        <a class={`cluster-feature note-${cluster}`} href={`/notes/${notes[0].data.noteSlug}/`}>
+          <span class="cluster-feature-kicker">Start here / {info.label}</span>
+          <strong>{notes[0].data.h1}</strong>
+          <span class="cluster-feature-summary">{notes[0].data.summary}</span>
+          <span class="cluster-feature-link">Read the note <span aria-hidden="true">↗</span></span>
+        </a>
+      )}
+      <h2 class="sub-h2">{isEnglishCluster ? `More notes in ${info.title}` : `Published notes in ${info.title}`}</h2>
       <ul class="notes-grid">
-        {notes.map((note) => (
+        {(isEnglishCluster ? notes.slice(1) : notes).map((note) => (
           <li>
             <a class={`note note-${cluster}`} href={`/notes/${note.data.noteSlug}/`}>
               <Icons name={clusterIcon[cluster]} />

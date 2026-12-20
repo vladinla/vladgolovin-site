@@ -27,7 +27,7 @@ const serviceSchema = buildServiceSchema({
   schemas={[breadcrumbSchema, serviceSchema]}
   locale="ja"
 >
-  <section class="sec">
+  <section class="sec work-detail work-revenue">
     <div class="wrap narrow">
       <nav class="breadcrumbs" aria-label="パンくずリスト">
         <a href="/ja/">ホーム</a>
@@ -62,6 +62,7 @@ const serviceSchema = buildServiceSchema({
         factIds={['diy-retailer-turnaround', 'gap-partnership-negotiation', 'shell-lng']}
       />
 
+      <div class="section-intro work-detail-intro"><div><div class="kicker">症状</div><h2>パイプラインは埋まっている。売上は薄い。</h2></div><p>商談の証拠から始める。勢い、価値、責任がプロセスのどこで漏れているかを見つける。</p></div>
       <h2 class="sub-h2">こんな企業向けです</h2>
       <p class="sub-p">
         売上$1Mから$20Mで、商業の仕組みはあるのに性能を発揮していないB2B企業。すべての商談を自分で閉じている創業者、仕組みを持たない営業責任者、活動量は増えるのに売上が横ばいの取締役会。
@@ -74,10 +75,15 @@ const serviceSchema = buildServiceSchema({
         <li><b>10 to 14日目（作り直しと報告）：</b>制約マップ、新しいステージ退出基準、90日実行計画を文書で提出し、経営陣とのライブ作業セッションで読み合わせます。</li>
       </ol>
 
-      <h2 class="sub-h2">これは何ではないか</h2>
-      <p class="sub-p">
-        60枚の戦略スライドではありません。CRMの移行でもありません。気づけば私のカレンダーの購読料に変わる月額契約でもありません。
-      </p>
+      <section class="fit-section service-fit-mini">
+        <div class="kicker">適合しない場合</div>
+        <h2>これはスライド工場ではありません。</h2>
+        <div class="fit-grid">
+          <article class="fit-card"><h3>まず量を増やしたい。</h3><p>リードを増やしても、壊れた転換経路は直りません。</p></article>
+          <article class="fit-card"><h3>60枚の資料が欲しい。</h3><p>成果物は使える制約マップと実行の順序であり、プレゼンの演出ではありません。</p></article>
+          <article class="fit-card"><h3>CRMの移行が必要。</h3><p>この仕事は商業パフォーマンスの診断です。ソフトウェア導入のプロジェクトではありません。</p></article>
+        </div>
+      </section>
       <p class="sub-p" style="margin-top:28px">
         <a href="/ja/work/" style="color:var(--blue);font-weight:600">← サービス一覧</a>
         &nbsp;·&nbsp;

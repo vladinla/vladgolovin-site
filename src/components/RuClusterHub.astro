@@ -36,7 +36,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   schemas={[breadcrumbSchema]}
   locale="ru"
 >
-  <section class="sec">
+  <section class="sec cluster-hub">
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Хлебные крошки">
         <a href="/ru/">Главная</a>
@@ -45,13 +45,21 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         <span aria-hidden="true">/</span>
         <span>{info.title}</span>
       </nav>
-      <div class="kicker">Заметки · {info.kicker}</div>
+      <div class="kicker">Заметки / {info.kicker}</div>
       <h1 class="page-h1">{info.title}</h1>
-      <p class="sec-sub">{info.description}</p>
+      <p class="sec-sub cluster-lede">{info.description}</p>
       <p class="sec-sub" style="margin-top:10px">{RU.notes.englishNotice}</p>
-      <h2 class="sub-h2">Опубликованные заметки: {info.title}</h2>
+      {notes[0] && (
+        <a class={`cluster-feature note-${cluster}`} href={`/notes/${notes[0].data.noteSlug}/`}>
+          <span class="cluster-feature-kicker">Начать здесь / {info.label}</span>
+          <strong>{notes[0].data.h1}</strong>
+          <span class="cluster-feature-summary">{notes[0].data.summary}</span>
+          <span class="cluster-feature-link">Читать заметку <span aria-hidden="true">↗</span></span>
+        </a>
+      )}
+      <h2 class="sub-h2">Ещё заметки: {info.title}</h2>
       <ul class="notes-grid">
-        {notes.map((note) => (
+        {notes.slice(1).map((note) => (
           <li>
             <a class={`note note-${cluster}`} href={`/notes/${note.data.noteSlug}/`}>
               <Icons name={clusterIcon[cluster]} />

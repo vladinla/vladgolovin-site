@@ -27,7 +27,7 @@ const serviceSchema = buildServiceSchema({
   schemas={[breadcrumbSchema, serviceSchema]}
   locale="ru"
 >
-  <section class="sec">
+  <section class="sec work-detail work-revenue">
     <div class="wrap narrow">
       <nav class="breadcrumbs" aria-label="Хлебные крошки">
         <a href="/ru/">Главная</a>
@@ -62,6 +62,7 @@ const serviceSchema = buildServiceSchema({
         factIds={['diy-retailer-turnaround', 'gap-partnership-negotiation', 'shell-lng']}
       />
 
+      <div class="section-intro work-detail-intro"><div><div class="kicker">Симптом</div><h2>Воронка полна. Выручки мало.</h2></div><p>Начните с фактов по сделкам. Найдите, где из процесса утекают импульс, ценность или ответственность.</p></div>
       <h2 class="sub-h2">Кому это подходит</h2>
       <p class="sub-p">
         B2B-компаниям с выручкой от $1M до $20M, где коммерческая машина есть, но работает ниже возможностей: основателям, которые всё ещё закрывают все сделки сами, руководителям продаж без системы и советам директоров, которые видят рост активности при плоской выручке.
@@ -74,10 +75,15 @@ const serviceSchema = buildServiceSchema({
         <li><b>Дни 10 to 14 (Перестройка и выдача):</b> передаём письменную карту ограничений, новые критерии выхода с этапов и план на 90 дней на живой рабочей сессии с руководством.</li>
       </ol>
 
-      <h2 class="sub-h2">Чем это не является</h2>
-      <p class="sub-p">
-        Не стратегическая презентация на 60 слайдов. Не миграция CRM. Не ежемесячный абонемент, который тихо превращается в подписку на мой календарь.
-      </p>
+      <section class="fit-section service-fit-mini">
+        <div class="kicker">Не подходит, если</div>
+        <h2>Это не фабрика презентаций.</h2>
+        <div class="fit-grid">
+          <article class="fit-card"><h3>Вам по умолчанию нужно больше объёма.</h3><p>Больше лидов не исправит сломанный путь конверсии.</p></article>
+          <article class="fit-card"><h3>Вам нужна презентация на 60 слайдов.</h3><p>Результат это рабочая карта ограничений и последовательность исполнения, а не театр презентации.</p></article>
+          <article class="fit-card"><h3>Вам нужна миграция CRM.</h3><p>Этот проект диагностирует коммерческую эффективность. Это не проект внедрения программного обеспечения.</p></article>
+        </div>
+      </section>
       <p class="sub-p" style="margin-top:28px">
         <a href="/ru/work/" style="color:var(--blue);font-weight:600">← Все услуги</a>
         &nbsp;·&nbsp;

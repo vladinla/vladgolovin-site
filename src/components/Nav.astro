@@ -15,9 +15,10 @@ import {
 
 interface Props {
   locale?: Locale;
+  editorial?: boolean;
 }
 
-const { locale = localeFromPath(Astro.url.pathname) } = Astro.props;
+const { locale = localeFromPath(Astro.url.pathname), editorial } = Astro.props;
 
 const notesCount = (await getCollection('notes')).length;
 
@@ -40,6 +41,23 @@ const switchTargets = hasAlternate(enPath)
     }))
   : [];
 
+const englishCorePaths = [
+  '/',
+  '/about/',
+  '/contact/',
+  '/work/',
+  '/work/revenue/',
+  '/work/markets/',
+  '/work/systems/',
+  '/notes/',
+  '/notes/revenue/',
+  '/notes/markets/',
+  '/notes/systems/',
+];
+const currentPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const isEnglishCorePage = typeof editorial === 'boolean' ? editorial : locale === 'en' && englishCorePaths.includes(currentPath);
+const navCtaLabel = locale === 'en' && isEnglishCorePage ? 'Bring the mess' : t.ctaLabel;
+const editorialBrandSub = locale === 'en' ? 'commercial operator / global GTM' : brandTag;
 const brandHref = pathForLocale(locale, '/');
 const workHref = pathForLocale(locale, '/work/');
 const notesHref = pathForLocale(locale, '/notes/');
@@ -48,13 +66,17 @@ const contactHref = pathForLocale(locale, '/contact/');
 ---
 <nav class="nav" aria-label={navAria}>
   <div class="nav-in">
-    <a class="brand" href={brandHref}>
-      VLAD<b>/</b>G<span class="brand-tag">{brandTag}</span>
+    <a class={`brand ${isEnglishCorePage ? 'brand-editorial' : ''}`} href={brandHref}>
+      {isEnglishCorePage ? (
+        <span class="brand-copy"><strong>Vlad Golovin</strong><small>{editorialBrandSub}</small></span>
+      ) : (
+        <>VLAD<b>/</b>G<span class="brand-tag">{brandTag}</span></>
+      )}
     </a>
     <div class="nav-links">
       <a href={workHref}>{t.nav.work}</a>
       <a href={notesHref}>{t.nav.notes}</a>
-      {locale === 'en' && (
+      {locale === 'en' && !isEnglishCorePage && (
         <button class="nav-index-pill" type="button" data-open-notes-drawer aria-label="Open interactive business notes index">
           Index <span>{notesCount}</span>
         </button>
@@ -64,7 +86,7 @@ const contactHref = pathForLocale(locale, '/contact/');
       {switchTargets.map((target) => (
         <a class="lang" href={target.href} hreflang={target.locale}>{target.label}</a>
       ))}
-      <a class="cta" href={SITE.ctaHref}>{t.ctaLabel}</a>
+      <a class="cta" href={SITE.ctaHref}>{navCtaLabel} <span aria-hidden="true">↗</span></a>
     </div>
     {switchTargets.length > 0 && (
       <div class="lang-mobile-group">
@@ -98,5 +120,5 @@ const contactHref = pathForLocale(locale, '/contact/');
   {switchTargets.map((target) => (
     <a href={target.href} hreflang={target.locale}>{target.name}</a>
   ))}
-  <a class="cta" href={SITE.ctaHref}>{t.ctaLabel} ↗</a>
+  <a class="cta" href={SITE.ctaHref}>{navCtaLabel} ↗</a>
 </div>
