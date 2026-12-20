@@ -29,7 +29,7 @@ The paperwork protects you from fraud. It tells you nothing about whether the pa
 
 A floor is not a strategy. A partner can be solvent, legal, and commercially useless all at once, and the compliance folder will never mention it.
 
-Vetting a distributor in an emerging market is commercial physics, and it compresses into three load-bearing questions. Who do they already invoice? Whose money funds the stock sitting in their warehouse? What happens to their business the week your product actually works?
+Vetting a distributor in an emerging market is commercial physics, and it compresses into three load-bearing questions inside a wider [cash, access, and incentive distributor vetting framework](/notes/b2b-distributor-vetting-exclusivity/). Who do they already invoice? Whose money funds the stock sitting in their warehouse? What happens to their business the week your product actually works?
 
 The first two questions tell you whether a channel exists at all. The third tells you whether you are about to become a hostage, and nobody asks it. Which is why the answer usually arrives at the worst possible moment.
 
