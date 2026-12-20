@@ -23,6 +23,12 @@ const t = {
   linkedinLabel: d ? d.linkedinLabel : UI.linkedinLabel,
 };
 const brandTag = d ? d.brandTag : UI.tagline;
+const editorialBrandSubByLocale: Record<Locale, string> = {
+  en: 'commercial operator / global GTM',
+  ru: 'коммерческий оператор / глобальный GTM',
+  ja: 'B2B営業・事業開発 / グローバルGTM',
+};
+const editorialBrandSub = editorialBrandSubByLocale[locale];
 
 const homeHref = pathForLocale(locale, '/');
 const workHref = pathForLocale(locale, '/work/');
@@ -41,10 +47,13 @@ const fallbackTargets =
 ---
 <footer>
   <div class="wrap footer-row">
-    <span>
-      <a class="fbrand" href={homeHref}>{SITE.brand}</a>
-      <span class="ftag"> · {brandTag}</span>
-    </span>
+    <a class="fbrand-editorial" href={homeHref}>
+      <span class="fbrand-mark" aria-hidden="true">VG</span>
+      <span class="fbrand-copy">
+        <strong>{SITE.name}</strong>
+        <small>{editorialBrandSub}</small>
+      </span>
+    </a>
     <span>
       <a href={homeHref}>{t.nav.home}</a> ·
       <a href={workHref}>{t.nav.work}</a> ·

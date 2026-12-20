@@ -54,7 +54,12 @@ const englishCorePaths = [
 const currentPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const isEnglishCorePage = typeof editorial === 'boolean' ? editorial : locale === 'en' && englishCorePaths.includes(currentPath);
 const navCtaLabel = locale === 'en' && isEnglishCorePage ? 'Bring the mess' : t.ctaLabel;
-const editorialBrandSub = locale === 'en' ? 'commercial operator / global GTM' : brandTag;
+const editorialBrandSubByLocale: Record<Locale, string> = {
+  en: 'commercial operator / global GTM',
+  ru: 'коммерческий оператор / глобальный GTM',
+  ja: 'B2B営業・事業開発 / グローバルGTM',
+};
+const editorialBrandSub = editorialBrandSubByLocale[locale];
 const brandHref = pathForLocale(locale, '/');
 const workHref = pathForLocale(locale, '/work/');
 const notesHref = pathForLocale(locale, '/notes/');

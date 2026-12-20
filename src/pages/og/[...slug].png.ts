@@ -53,38 +53,40 @@ function wrapText(text: string, maxChars: number, maxLines: number): string[] {
 }
 
 function renderCardSvg({ kicker, title, subtitle }: OgCardProps): string {
-  const titleLines = wrapText(title, 30, 3);
-  const subLines = wrapText(subtitle, 66, 2);
+  const titleLines = wrapText(title, 31, 3);
+  const subLines = wrapText(subtitle, 68, 2);
   const kickerText = kicker.toUpperCase();
-  const pillWidth = Math.max(220, Math.min(520, kickerText.length * 10.5 + 40));
 
   const titleSvg = titleLines
     .map(
       (line, idx) =>
-        `<text x="80" y="${250 + idx * 70}" fill="#0B1221" font-family="IBM Plex Sans" font-size="56" font-weight="700">${escapeXml(line)}</text>`
+        `<text x="96" y="${196 + idx * 60}" fill="#171914" font-family="IBM Plex Sans" font-size="50" font-weight="700">${escapeXml(line)}</text>`
     )
     .join('\n');
 
-  const subStartY = 250 + titleLines.length * 70 + 22;
+  const subStartY = 196 + titleLines.length * 60 + 16;
   const subSvg = subLines
     .map(
       (line, idx) =>
-        `<text x="80" y="${subStartY + idx * 36}" fill="#3B475C" font-family="IBM Plex Sans" font-size="25" font-weight="400">${escapeXml(line)}</text>`
+        `<text x="96" y="${subStartY + idx * 33}" fill="#27312C" font-family="IBM Plex Sans" font-size="24" font-weight="400">${escapeXml(line)}</text>`
     )
     .join('\n');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#F7F8FA" />
-  <rect x="0" y="0" width="1200" height="12" fill="#2563EB" />
-  <rect x="44" y="44" width="1112" height="542" rx="22" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
-  <rect x="80" y="96" width="${pillWidth}" height="36" rx="18" fill="#EFF4FF" />
-  <text x="98" y="120" fill="#1D4ED8" font-family="IBM Plex Mono" font-size="16" font-weight="700">${escapeXml(kickerText)}</text>
+  <rect width="1200" height="630" fill="#F4EFE4" />
+  <rect x="0" y="0" width="1200" height="10" fill="#1E4C56" />
+  <rect x="58" y="54" width="1104" height="534" fill="#E3DAC8" />
+  <rect x="48" y="44" width="1104" height="534" fill="#FFFAF1" stroke="#D3C8B4" stroke-width="1.5" />
+  <text x="96" y="110" fill="#D94F35" font-family="IBM Plex Mono" font-size="16" font-weight="700" letter-spacing="2">${escapeXml(kickerText)}</text>
+  <rect x="96" y="124" width="42" height="2" fill="#D94F35" />
   ${titleSvg}
   ${subSvg}
-  <line x1="80" y1="510" x2="1120" y2="510" stroke="#E2E8F0" stroke-width="2" />
-  <text x="80" y="554" fill="#0B1221" font-family="IBM Plex Sans" font-size="24" font-weight="700">VLAD/G</text>
-  <text x="196" y="554" fill="#2563EB" font-family="IBM Plex Sans" font-size="22" font-weight="700">${escapeXml(FACTS.entity.tagline)}</text>
-  <text x="1120" y="554" text-anchor="end" fill="#6B788E" font-family="IBM Plex Mono" font-size="20" font-weight="700">vladgolovin.com</text>
+  <line x1="96" y1="482" x2="1104" y2="482" stroke="#D3C8B4" stroke-width="1.5" />
+  <circle cx="120" cy="530" r="24" fill="#FFFAF1" stroke="#171914" stroke-width="1.8" />
+  <text x="120" y="536" text-anchor="middle" fill="#171914" font-family="IBM Plex Mono" font-size="16" font-weight="700">VG</text>
+  <text x="160" y="525" fill="#171914" font-family="IBM Plex Sans" font-size="21" font-weight="700">Vlad Golovin</text>
+  <text x="160" y="547" fill="#6B7067" font-family="IBM Plex Mono" font-size="12.5" font-weight="700" letter-spacing="1.2">COMMERCIAL OPERATOR / GLOBAL GTM</text>
+  <text x="1104" y="536" text-anchor="end" fill="#1E4C56" font-family="IBM Plex Mono" font-size="18" font-weight="700">vladgolovin.com</text>
 </svg>`;
 }
 
