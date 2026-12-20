@@ -21,8 +21,8 @@ const serviceSchema = buildServiceSchema({
 });
 ---
 <BaseLayout
-  title="B2B海外市場参入：米国・日本・東南アジアでの立ち上げ支援（90日計画）"
-  description="視察で終わらせないB2Bの海外市場参入。検証済みの参入テーゼ、パートナー候補リスト、現地の価格ロジック、最初の売上までの90日計画を作成し、現地コストを燃やす前に進め方を固めます。直販と代理店の選択、失敗の事前検証まで含みます。現地のパートナー選びと価格の決め方まで、実行順序を具体的に固めます。"
+  title="B2B海外市場参入：米国・日本・東南アジア立ち上げ支援"
+  description="視察で終わらせないB2Bの海外市場参入。検証済みの参入テーゼ、パートナー候補リスト、現地価格ロジック、最初の売上までの90日計画を、現地コスト投下前に固めます。"
   ogImage="/og/work/markets.png"
   schemas={[breadcrumbSchema, serviceSchema]}
   locale="ja"
@@ -52,7 +52,13 @@ const serviceSchema = buildServiceSchema({
           <li><b>最初の売上計画：</b>最初のオフィスではなく、最初の有償契約までの90日手順</li>
           <li><b>失敗の事前検証：</b>この参入が通常死ぬ3つのパターンを、事前に代償込みで特定</li>
         </ul>
-        <a class="btn btn-primary" href={SITE.ctaHref}>{JA.ctaLabel} →</a>
+        <a
+          class="btn btn-primary"
+          href={SITE.ctaHref}
+          data-umami-event="cta-email"
+          data-umami-event-locale="ja"
+          data-umami-event-location="service-box"
+        >{JA.ctaLabel} →</a>
       </div>
 
       <ProofStrip
@@ -70,9 +76,9 @@ const serviceSchema = buildServiceSchema({
 
       <h2 class="sub-h2">進め方</h2>
       <ol class="run-steps">
-        <li><b>1 to 2週目（市場と購買担当者の現実確認）：</b>ポジショニング、カテゴリーの証拠、現地の価格基準を、実際のターゲット購買担当者とチャネル経済性に照らして検証します。</li>
-        <li><b>3 to 4週目（チャネルとパートナーの設計）：</b>直販、代理店、ハイブリッドのどれで入るかを決め、検証済みのパートナー候補リストを作り、現地パートナー条件の草案を作ります。</li>
-        <li><b>5 to 6週目（最初の売上の手順と事前検証）：</b>最初の現地有償顧客までの90日手順を確定し、事前に潰すべき3つの失敗パターンを文書化します。</li>
+        <li><b>1〜2週目（市場と購買担当者の現実確認）：</b>ポジショニング、カテゴリーの証拠、現地の価格基準を、実際のターゲット購買担当者とチャネル経済性に照らして検証します。</li>
+        <li><b>3〜4週目（チャネルとパートナーの設計）：</b>直販、代理店、ハイブリッドのどれで入るかを決め、検証済みのパートナー候補リストを作り、現地パートナー条件の草案を作ります。</li>
+        <li><b>5〜6週目（最初の売上の手順と事前検証）：</b>最初の現地有償顧客までの90日手順を確定し、事前に潰すべき3つの失敗パターンを文書化します。</li>
       </ol>
 
       <section class="fit-section service-fit-mini">

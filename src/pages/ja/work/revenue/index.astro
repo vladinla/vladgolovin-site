@@ -21,8 +21,8 @@ const serviceSchema = buildServiceSchema({
 });
 ---
 <BaseLayout
-  title="B2B売上エンジン診断：2週間・固定範囲でパイプラインを立て直す"
-  description="2週間・固定範囲のB2Bパイプライン診断。失注案件の解剖、制約マップ、ステージ退出基準の再設計、90日実行計画までをまとめて渡します。止まった営業を動かすための現実的な手順です。診断の費用は後続プロジェクトに充当できます。2週間で本当の制約を1つに絞り、チームが翌週から動ける計画に落とし込みます。"
+  title="B2B売上エンジン診断：2週間でパイプラインを立て直す"
+  description="2週間・固定範囲のB2Bパイプライン診断。失注案件の解剖、制約マップ、ステージ退出基準の再設計、90日実行計画を作成。費用は後続プロジェクトに充当可能です。"
   ogImage="/og/work/revenue.png"
   schemas={[breadcrumbSchema, serviceSchema]}
   locale="ja"
@@ -52,7 +52,13 @@ const serviceSchema = buildServiceSchema({
           <li><b>作り直すプロセス：</b>パイプラインのステージ、退出基準、担当者マップ</li>
           <li><b>90日計画と読み合わせ：</b>順序立った実行計画と、経営陣とのライブ作業セッション1回</li>
         </ul>
-        <a class="btn btn-primary" href={SITE.ctaHref}>{JA.ctaLabel} →</a>
+        <a
+          class="btn btn-primary"
+          href={SITE.ctaHref}
+          data-umami-event="cta-email"
+          data-umami-event-locale="ja"
+          data-umami-event-location="service-box"
+        >{JA.ctaLabel} →</a>
       </div>
 
       <ProofStrip
@@ -70,9 +76,9 @@ const serviceSchema = buildServiceSchema({
 
       <h2 class="sub-h2">進め方</h2>
       <ol class="run-steps">
-        <li><b>1 to 4日目（証拠の収集）：</b>直近10件の失注・停滞案件、CRMの現在のステージ、見積提案、購買担当者との通話録音を確認します。</li>
-        <li><b>5 to 9日目（制約の特定）：</b>本当の需要不足なのか、ポジショニングのずれ、資格確認の抜け、交渉での譲歩しすぎなのかを切り分けます。</li>
-        <li><b>10 to 14日目（作り直しと報告）：</b>制約マップ、新しいステージ退出基準、90日実行計画を文書で提出し、経営陣とのライブ作業セッションで読み合わせます。</li>
+        <li><b>1〜4日目（証拠の収集）：</b>直近10件の失注・停滞案件、CRMの現在のステージ、見積提案、購買担当者との通話録音を確認します。</li>
+        <li><b>5〜9日目（制約の特定）：</b>本当の需要不足なのか、ポジショニングのずれ、資格確認の抜け、交渉での譲歩しすぎなのかを切り分けます。</li>
+        <li><b>10〜14日目（作り直しと報告）：</b>制約マップ、新しいステージ退出基準、90日実行計画を文書で提出し、経営陣とのライブ作業セッションで読み合わせます。</li>
       </ol>
 
       <section class="fit-section service-fit-mini">

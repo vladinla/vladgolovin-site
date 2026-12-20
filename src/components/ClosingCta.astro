@@ -39,9 +39,23 @@ const reassuranceFilter = d
         )}
       </div>
       <div class="closing-actions">
-        <a class="btn btn-chat" href={SITE.ctaHref}>{ctaLabel} ↗</a>
+        <a
+          class="btn btn-chat"
+          href={SITE.ctaHref}
+          data-umami-event="cta-email"
+          data-umami-event-locale={locale}
+          data-umami-event-location="closing"
+        >{ctaLabel} ↗</a>
         {showLinkedin && (
-          <a class="btn btn-ghost" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+          <a
+            class="btn btn-ghost"
+            href={SITE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-umami-event="cta-linkedin"
+            data-umami-event-locale={locale}
+            data-umami-event-location="closing"
+          >
             {linkedinLabel} ↗
           </a>
         )}

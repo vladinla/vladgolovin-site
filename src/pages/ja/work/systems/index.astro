@@ -21,8 +21,8 @@ const serviceSchema = buildServiceSchema({
 });
 ---
 <BaseLayout
-  title="B2B営業の仕組み再構築：CRM・商談プロセス・現場研修と自動化"
-  description="壊れたB2B営業の仕組みを再構築。CRMのステージ、マーケティングからの引き継ぎ、商談レビューの習慣、現場研修、業務の自動化までを整え、売上が属人的な頑張りに依存しない状態を作ります。引き渡し後は社内だけで回る状態を目指します。現場研修と資料づくりまで含めて、社内の担当者が運用を引き継げる形にします。"
+  title="B2B営業の仕組み再構築：CRM・商談プロセス・現場研修"
+  description="壊れたB2B営業の仕組みを再構築。CRMのステージ、マーケティング連携、商談レビュー、交渉研修、業務自動化まで整え、属人的な頑張りに頼らず回る体制を作ります。"
   ogImage="/og/work/systems.png"
   schemas={[breadcrumbSchema, serviceSchema]}
   locale="ja"
@@ -52,7 +52,13 @@ const serviceSchema = buildServiceSchema({
           <li><b>自動化レイヤー：</b>繰り返し作業の3割を消すボットとスクリプト</li>
           <li><b>引き渡し：</b>私がいなくても回る状態にすること、それが目的です</li>
         </ul>
-        <a class="btn btn-primary" href={SITE.ctaHref}>{JA.ctaLabel} →</a>
+        <a
+          class="btn btn-primary"
+          href={SITE.ctaHref}
+          data-umami-event="cta-email"
+          data-umami-event-locale="ja"
+          data-umami-event-location="service-box"
+        >{JA.ctaLabel} →</a>
       </div>
 
       <ProofStrip

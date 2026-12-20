@@ -34,6 +34,10 @@ const enPath = enPathFrom(Astro.url.pathname);
 const switchTargets = hasAlternate(enPath)
   ? otherLocales(locale).map((l) => ({ locale: l, href: pathForLocale(l, enPath), name: LOCALE_NAME[l] }))
   : [];
+const fallbackTargets =
+  switchTargets.length === 0
+    ? otherLocales(locale).map((l) => ({ locale: l, href: pathForLocale(l, '/'), name: LOCALE_NAME[l] }))
+    : [];
 ---
 <footer>
   <div class="wrap footer-row">
@@ -49,11 +53,38 @@ const switchTargets = hasAlternate(enPath)
       <a href={contactHref}>{t.nav.contact}</a> ·
       {locale === 'en' && <a href="/rss.xml">RSS</a>}
       {locale === 'en' && ' · '}
-      <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">{t.linkedinLabel}</a>
+      <a
+        href={SITE.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-umami-event="cta-linkedin"
+        data-umami-event-locale={locale}
+        data-umami-event-location="footer"
+      >{t.linkedinLabel}</a>
       {switchTargets.map((target) => (
         <>
           {' · '}
-          <a class="lang" href={target.href} hreflang={target.locale}>{target.name}</a>
+          <a
+            class="lang"
+            href={target.href}
+            hreflang={target.locale}
+            data-umami-event="lang-switch"
+            data-umami-event-from={locale}
+            data-umami-event-to={target.locale}
+          >{target.name}</a>
+        </>
+      ))}
+      {fallbackTargets.map((target) => (
+        <>
+          {' · '}
+          <a
+            class="lang"
+            href={target.href}
+            hreflang={target.locale}
+            data-umami-event="lang-switch"
+            data-umami-event-from={locale}
+            data-umami-event-to={target.locale}
+          >{target.name}</a>
         </>
       ))}
     </span>

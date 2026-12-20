@@ -3,19 +3,27 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ClosingCta from '../../../components/ClosingCta.astro';
 import Testimonials from '../../../components/Testimonials.astro';
 import Flags from '../../../components/Flags.astro';
-import { buildBreadcrumbSchema } from '../../../config/site';
+import { PERSON_SCHEMA, SITE, buildBreadcrumbSchema } from '../../../config/site';
 import { RU } from '../../../i18n/locale';
 
 const breadcrumbSchema = buildBreadcrumbSchema([
   { name: 'Главная', href: '/ru/' },
   { name: 'Обо мне', href: '/ru/about/' },
 ]);
+
+const profilePageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': `${SITE.domain}/ru/about/#profilepage`,
+  inLanguage: 'ru',
+  mainEntity: PERSON_SCHEMA,
+};
 ---
 <BaseLayout
   title="О Владе Головине: B2B продажи и выход на рынки"
   description="Послужной список Влада Головина: 20+ лет, ~20 стран, $10M+ в B2B-сделках, переговоры в The Gap Partnership, Shell LNG, Hilti и LexxPluss. Факты."
   ogImage="/og/about.png"
-  schemas={[breadcrumbSchema]}
+  schemas={[breadcrumbSchema, profilePageSchema]}
   locale="ru"
 >
   <section class="sec about-hero">

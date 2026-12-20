@@ -50,6 +50,20 @@ const BANNED_EXTERNAL_DOMAINS = [
   'forbes.com/sites',
 ];
 
+const CORE_PATHS = new Set([
+  '/',
+  '/about/',
+  '/contact/',
+  '/work/',
+  '/work/revenue/',
+  '/work/markets/',
+  '/work/systems/',
+  '/notes/',
+  '/notes/revenue/',
+  '/notes/markets/',
+  '/notes/systems/',
+]);
+
 const DEPENDENCY_REGEX = /\b(as mentioned above|as stated earlier|as noted above|see above|as discussed above)\b/i;
 const STAT_TRIGGER_REGEX = /(\b\d+(\.\d+)?%|\$\d+(\.\d+)?\s*(billion|million|B|M)\b|\baccording to\b|\bsurvey\b|\bstudy\b)/i;
 const FACTS_WHITELIST_REGEX = /\$10M\+|\$20B|\b20\+\s*years\b|\b6\s*(SE|Southeast)\b/i;
@@ -151,6 +165,16 @@ for (const file of files) {
   const expectedPath = rel === 'index.html' ? '/' : `/${rel.replace(/index\.html$/, '')}`;
   const expectedCanonical = `${facts.entity.siteUrl}${expectedPath}`;
 
+  // 0. Locale integrity
+  const htmlLangMatch = html.match(/<html[^>]*\blang="([^"]+)"/i);
+  const pageLang = htmlLangMatch ? htmlLangMatch[1] : null;
+  const expectedLocale = rel.startsWith('ru/') ? 'ru' : rel.startsWith('ja/') ? 'ja' : 'en';
+  if (!pageLang) {
+    errors.push(`${rel}: missing <html lang>`);
+  } else if (pageLang !== expectedLocale) {
+    errors.push(`${rel}: <html lang="${pageLang}"> does not match expected locale "${expectedLocale}"`);
+  }
+
   // 1. Title check
   const titleMatch = html.match(/<title>([^<]*)<\/title>/i);
   if (!titleMatch || !titleMatch[1].trim()) {
@@ -164,20 +188,82 @@ for (const file of files) {
       if (t.toLowerCase().includes('vlad golovin')) {
         errors.push(`${rel}: article <title> must not append author/site name`);
       }
+    } else if (pageLang === 'ja') {
+      if (t.length < 20 || t.length > 40) {
+        errors.push(`${rel}: JA page <title> must be 20-40 chars (got ${t.length}: "${t}")`);
+      }
     } else if (t.length < 30 || t.length > 65) {
       errors.push(`${rel}: page <title> must be 30-65 chars (got ${t.length}: "${t}")`);
     }
   }
 
-  // 2. Meta description check (140-160 chars)
+  // 2. Meta description check (locale-aware)
   const descMatch = html.match(/<meta name="description" content="([^"]*)"/i);
   if (!descMatch || !descMatch[1].trim()) {
     errors.push(`${rel}: missing meta description`);
   } else {
     const dLen = descMatch[1].trim().length;
-    if (dLen < 140 || dLen > 160) {
+    if (isArticle) {
+      if (dLen < 140 || dLen > 160) {
+        errors.push(`${rel}: article meta description must be 140-160 chars (got ${dLen})`);
+      }
+    } else if (pageLang === 'ja') {
+      if (dLen < 65 || dLen > 115) {
+        errors.push(`${rel}: JA page meta description must be 65-115 chars (got ${dLen})`);
+      }
+    } else if (dLen < 140 || dLen > 160) {
       errors.push(`${rel}: meta description must be 140-160 chars (got ${dLen})`);
     }
+  }
+
+  // 2b. Regression guard: legacy notes drawer must never render
+  if (html.includes('id="notes-drawer"')) {
+    errors.push(`${rel}: forbidden legacy notes drawer markup (id="notes-drawer") found`);
+  }
+
+  // 2c. hreflang alternate integrity
+  const enEquivPath =
+    expectedPath === '/ru/' || expectedPath === '/ja/'
+      ? '/'
+      : expectedPath.startsWith('/ru/') || expectedPath.startsWith('/ja/')
+      ? expectedPath.slice(3)
+      : expectedPath;
+  const alts = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/gi)].map((m) => ({
+    hreflang: m[1].trim(),
+    href: m[2].trim(),
+  }));
+  const altsByLang = new Map();
+  for (const a of alts) {
+    if (!altsByLang.has(a.hreflang)) altsByLang.set(a.hreflang, []);
+    altsByLang.get(a.hreflang).push(a.href);
+  }
+  if (!is404 && CORE_PATHS.has(enEquivPath)) {
+    const expectedUrls = {
+      en: `${facts.entity.siteUrl}${enEquivPath}`,
+      'x-default': `${facts.entity.siteUrl}${enEquivPath}`,
+      ru: `${facts.entity.siteUrl}${enEquivPath === '/' ? '/ru/' : '/ru' + enEquivPath}`,
+      ja: `${facts.entity.siteUrl}${enEquivPath === '/' ? '/ja/' : '/ja' + enEquivPath}`,
+    };
+    for (const [lang, expectedHref] of Object.entries(expectedUrls)) {
+      const got = altsByLang.get(lang);
+      if (!got || got.length === 0) {
+        errors.push(`${rel}: missing hreflang alternate for "${lang}" (expected ${expectedHref})`);
+      } else if (!got.includes(expectedHref)) {
+        errors.push(`${rel}: hreflang "${lang}" href mismatch (expected ${expectedHref}, got ${got.join(', ')})`);
+      }
+    }
+    for (const a of alts) {
+      try {
+        const u = new URL(a.href);
+        if (!resolveDistTarget(u.pathname)) {
+          errors.push(`${rel}: hreflang "${a.hreflang}" points to missing dist target ${u.pathname}`);
+        }
+      } catch {
+        errors.push(`${rel}: malformed hreflang href "${a.href}"`);
+      }
+    }
+  } else if (alts.length > 0) {
+    errors.push(`${rel}: expected 0 hreflang alternate links, found ${alts.length}`);
   }
 
   // 3. Canonical URL check (404 uses noindex instead of canonical)

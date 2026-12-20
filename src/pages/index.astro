@@ -47,7 +47,13 @@ const clusterIcon = { revenue: 'chart', markets: 'pin', systems: 'wrench' } as c
             <span>English / Japanese / Russian</span>
           </div>
           <div class="cta-row">
-            <a class="btn btn-primary" href={SITE.ctaHref}>{UI.ctaLabel} <span aria-hidden="true">↗</span></a>
+            <a
+              class="btn btn-primary"
+              href={SITE.ctaHref}
+              data-umami-event="cta-email"
+              data-umami-event-locale="en"
+              data-umami-event-location="hero"
+            >{UI.ctaLabel} <span aria-hidden="true">↗</span></a>
             <a class="btn btn-ghost" href="/work/">Explore the work</a>
           </div>
         </div>

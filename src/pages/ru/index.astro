@@ -14,7 +14,8 @@ const websiteSchema = {
   url: `${SITE.domain}/ru/`,
   name: SITE.name,
   alternateName: SITE.brand,
-  description: FACTS.entity.bio,
+  description:
+    'Коммерческий оператор и архитектор GTM с 20+ годами опыта в B2B-маркетинге, позиционировании, корпоративных переговорах и продажах ($10M+ закрытых сделок в ~20 странах).',
   inLanguage: 'ru',
   publisher: {
     '@id': FACTS.entity.id,
@@ -49,7 +50,13 @@ const notes = (await getCollection('notes'))
             <span>Английский / японский / русский</span>
           </div>
           <div class="cta-row">
-            <a class="btn btn-primary" href={SITE.ctaHref}>{RU.ctaLabel} <span aria-hidden="true">↗</span></a>
+            <a
+              class="btn btn-primary"
+              href={SITE.ctaHref}
+              data-umami-event="cta-email"
+              data-umami-event-locale="ru"
+              data-umami-event-location="hero"
+            >{RU.ctaLabel} <span aria-hidden="true">↗</span></a>
             <a class="btn btn-ghost" href="/ru/work/">Смотреть услуги</a>
           </div>
         </div>
@@ -88,7 +95,7 @@ const notes = (await getCollection('notes'))
       <div class="latest-notes-list">
         {notes.map((note, index) => (
           <a class="latest-note" href={`/notes/${note.data.noteSlug}/`}>
-            <span class="latest-note-no">0{index + 1} / {RU.clusters[note.data.cluster].label}</span>
+            <span class="latest-note-no">0{index + 1} / {RU.clusters[note.data.cluster].label} · {RU.notes.englishTag}</span>
             <strong>{note.data.h1}</strong>
             <span class="latest-note-arrow" aria-hidden="true">↗</span>
           </a>

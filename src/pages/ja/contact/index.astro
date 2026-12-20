@@ -9,8 +9,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 ]);
 ---
 <BaseLayout
-  title="Vlad Golovinへの相談：B2Bの売上と海外進出について"
-  description="止まったB2Bパイプライン、海外市場への参入、壊れた営業の仕組みの立て直しについて、ヴラド・ゴロヴィンに直接相談できます。整った資料は不要です。何が詰まっていて何を試したかを短く送ってください。一番早いのはメールで、通常48時間以内に返信します。LinkedInでの連絡も歓迎します。"
+  title="Vlad Golovinへの相談：B2B売上と海外進出"
+  description="止まったB2Bパイプライン、海外市場参入、営業の仕組み再構築について直接相談できます。整った資料は不要。メールが一番早く、通常48時間以内に返信します。"
   ogImage="/og/contact.png"
   schemas={[breadcrumbSchema]}
   locale="ja"
@@ -30,10 +30,42 @@ const breadcrumbSchema = buildBreadcrumbSchema([
           何が詰まっていて、これまで何を試したかを短く送ってください。一番早いのはメールです。LinkedInでも構いません。
         </p>
         <div class="cta-row">
-          <a class="btn btn-chat" href={SITE.ctaHref}>{JA.ctaLabel} ↗</a>
-          <a class="btn btn-ghost" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+          <a
+            class="btn btn-chat"
+            href={SITE.ctaHref}
+            data-umami-event="cta-email"
+            data-umami-event-locale="ja"
+            data-umami-event-location="contact"
+          >{JA.ctaLabel} ↗</a>
+          <a
+            class="btn btn-ghost"
+            href={SITE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-umami-event="cta-linkedin"
+            data-umami-event-locale="ja"
+            data-umami-event-location="contact"
+          >
             {JA.linkedinLabel} ↗
           </a>
+        </div>
+        <div class="contact-email-row">
+          <span class="contact-email-label">直接メール：</span>
+          <a
+            class="contact-email-addr"
+            href={`mailto:${SITE.email}`}
+            data-umami-event="cta-email"
+            data-umami-event-locale="ja"
+            data-umami-event-location="contact-direct"
+          >{SITE.email}</a>
+          <button
+            class="contact-copy-btn"
+            type="button"
+            data-copy-email={SITE.email}
+            data-copied-label="コピーしました"
+            data-umami-event="copy-email"
+            data-umami-event-locale="ja"
+          >コピー</button>
         </div>
         <div class="contact-reassurance">
           <p>

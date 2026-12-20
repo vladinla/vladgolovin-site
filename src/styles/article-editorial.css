@@ -12,7 +12,7 @@ html[data-design-preview="article"] .article>.breadcrumbs{
   grid-column:1 / -1;
   grid-row:1;
   margin:0 0 38px;
-  font:400 9px var(--fm);
+  font:400 11px var(--fm);
   letter-spacing:.08em;
   text-transform:uppercase;
   color:var(--ink-3);
@@ -27,7 +27,7 @@ html[data-design-preview="article"] .article>.meta{
   margin-top:15px;
   padding-left:12px;
   border-left:2px solid var(--red);
-  font:400 9px/1.5 var(--fm);
+  font:400 11px/1.5 var(--fm);
   letter-spacing:.09em;
   text-transform:uppercase;
   color:var(--ink-3);
@@ -52,7 +52,7 @@ html[data-design-preview="article"] .article>.byline{
   border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);
   gap:8px;
-  font:400 9px var(--fm);
+  font:400 11px var(--fm);
   letter-spacing:.06em;
   text-transform:uppercase;
   color:var(--ink-3);
@@ -85,7 +85,7 @@ html[data-design-preview="article"] .article>.answer::before{
   display:block;
   margin-bottom:12px;
   color:var(--acid);
-  font:500 9px var(--fm);
+  font:500 11px var(--fm);
   letter-spacing:.14em;
 }
 html[data-design-preview="article"] .article>.answer::after{
@@ -155,7 +155,7 @@ html[data-design-preview="article"] .article-body h2::before{
   display:block;
   margin-bottom:12px;
   color:var(--red);
-  font:400 9px var(--fm);
+  font:400 11px var(--fm);
   letter-spacing:.13em;
 }
 html[data-design-preview="article"] .article-body h3{
@@ -201,7 +201,7 @@ html[data-design-preview="article"] .article .callout{
 }
 html[data-design-preview="article"] .article .callout::before{
   color:var(--red);
-  font:500 9px var(--fm);
+  font:500 11px var(--fm);
   letter-spacing:.12em;
 }
 html[data-design-preview="article"] .article .callout p{color:var(--ink);font-weight:500}
@@ -254,7 +254,7 @@ html[data-design-preview="article"] .article figcaption{
   padding-top:11px;
   border-top:1px solid var(--line);
   color:var(--ink-3);
-  font:400 9px/1.5 var(--fm);
+  font:400 11.5px/1.5 var(--fm);
   letter-spacing:.04em;
 }
 html[data-design-preview="article"] .article-body table{
@@ -278,7 +278,7 @@ html[data-design-preview="article"] .article-body td{
 html[data-design-preview="article"] .article-body th{
   background:var(--blue);
   color:var(--bg);
-  font:500 8.5px/1.35 var(--fm);
+  font:500 11px/1.35 var(--fm);
   letter-spacing:.08em;
   text-transform:uppercase;
 }
@@ -378,11 +378,11 @@ html[data-design-preview="article"] .author-card-avatar{
 }
 html[data-design-preview="article"] .author-card-eyebrow{
   color:var(--red);
-  font:400 8.5px var(--fm);
+  font:400 11px var(--fm);
   letter-spacing:.1em;
 }
 html[data-design-preview="article"] .author-card-links{
-  font:400 9px var(--fm);
+  font:400 11px var(--fm);
   letter-spacing:.04em;
   color:var(--ink-3);
 }
@@ -410,7 +410,7 @@ html[data-design-preview="article"] .service-bridge-inner{
 }
 html[data-design-preview="article"] .service-bridge-eyebrow{
   color:var(--acid);
-  font:500 9px var(--fm);
+  font:500 11px var(--fm);
   letter-spacing:.12em;
 }
 html[data-design-preview="article"] .service-bridge p{
@@ -453,7 +453,7 @@ html[data-design-preview="article"] .related h2{
   grid-column:1 / -1;
   margin:0 0 4px;
   color:var(--red);
-  font:500 9px var(--fm);
+  font:500 11px var(--fm);
   letter-spacing:.12em;
   text-transform:uppercase;
 }

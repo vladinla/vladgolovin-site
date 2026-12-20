@@ -30,19 +30,21 @@ const items = factIds
 const eyebrow = d ? d.proof.eyebrow : 'VERIFIED RECORD';
 ---
 <section class={`proof-block proof-${cluster}`} aria-label={heading}>
-  <div class="proof-head">
-    <span class="proof-eyebrow">{eyebrow}</span>
-    <h2 class="proof-title">{heading}</h2>
-  </div>
-  <div class="proof-grid">
-    {items.map((item) => (
-      <div class="proof-item">
-        <div class="proof-meta">
-          <strong>{item.organization}</strong>
-          <span>{item.market}</span>
+  <div class="proof-inner">
+    <div class="proof-head">
+      <span class="proof-eyebrow">{eyebrow}</span>
+      <h2 class="proof-title">{heading}</h2>
+    </div>
+    <div class="proof-grid">
+      {items.map((item) => (
+        <div class="proof-item">
+          <div class="proof-meta">
+            <strong>{item.organization}</strong>
+            <span>{item.market}</span>
+          </div>
+          <p>{item.summary}</p>
         </div>
-        <p>{item.summary}</p>
-      </div>
-    ))}
+      ))}
+    </div>
   </div>
 </section>

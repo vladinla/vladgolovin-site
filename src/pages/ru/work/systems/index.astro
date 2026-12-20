@@ -52,7 +52,13 @@ const serviceSchema = buildServiceSchema({
           <li><b>Слой автоматизации:</b> боты и скрипты, которые убирают повторяющиеся 30 процентов работы</li>
           <li><b>Передача:</b> машина работает без меня, в этом и смысл</li>
         </ul>
-        <a class="btn btn-primary" href={SITE.ctaHref}>{RU.ctaLabel} →</a>
+        <a
+          class="btn btn-primary"
+          href={SITE.ctaHref}
+          data-umami-event="cta-email"
+          data-umami-event-locale="ru"
+          data-umami-event-location="service-box"
+        >{RU.ctaLabel} →</a>
       </div>
 
       <ProofStrip

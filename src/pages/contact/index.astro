@@ -28,10 +28,42 @@ const breadcrumbSchema = buildBreadcrumbSchema([
           Send a short note with what is stuck and what you have already tried. Direct email is fastest; LinkedIn works too.
         </p>
         <div class="cta-row">
-          <a class="btn btn-chat" href={SITE.ctaHref}>{UI.ctaLabel} ↗</a>
-          <a class="btn btn-ghost" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+          <a
+            class="btn btn-chat"
+            href={SITE.ctaHref}
+            data-umami-event="cta-email"
+            data-umami-event-locale="en"
+            data-umami-event-location="contact"
+          >{UI.ctaLabel} ↗</a>
+          <a
+            class="btn btn-ghost"
+            href={SITE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-umami-event="cta-linkedin"
+            data-umami-event-locale="en"
+            data-umami-event-location="contact"
+          >
             {UI.linkedinLabel} ↗
           </a>
+        </div>
+        <div class="contact-email-row">
+          <span class="contact-email-label">Direct email:</span>
+          <a
+            class="contact-email-addr"
+            href={`mailto:${SITE.email}`}
+            data-umami-event="cta-email"
+            data-umami-event-locale="en"
+            data-umami-event-location="contact-direct"
+          >{SITE.email}</a>
+          <button
+            class="contact-copy-btn"
+            type="button"
+            data-copy-email={SITE.email}
+            data-copied-label="Copied"
+            data-umami-event="copy-email"
+            data-umami-event-locale="en"
+          >Copy email</button>
         </div>
         <div class="contact-reassurance">
           <p>

@@ -14,7 +14,8 @@ const websiteSchema = {
   url: `${SITE.domain}/ja/`,
   name: SITE.name,
   alternateName: SITE.brand,
-  description: FACTS.entity.bio,
+  description:
+    '20年以上・約20カ国・$10M+の成約実績を持つB2B営業・GTM実務家。止まったパイプラインの診断、米国・海外市場参入、営業の仕組み再構築を支援。',
   inLanguage: 'ja',
   publisher: {
     '@id': FACTS.entity.id,
@@ -27,7 +28,7 @@ const notes = (await getCollection('notes'))
 ---
 <BaseLayout
   title="Vlad Golovin：止まったB2Bの売上と海外進出を立て直す"
-  description="ヴラド・ゴロヴィン（Vlad Golovin）は止まったB2Bパイプラインを動かし、新しい市場を開き、営業の仕組みを再構築します。20年以上の実務、約20カ国、$10M+の成約実績。米国・日本・欧州を舞台に、製品と売上の間の障害を取り除きます。提案の演出はありません。まずは現状の整理から始めます。"
+  description="止まったB2Bパイプラインを動かし、新市場を開き、営業の仕組みを再構築。20年以上・約20カ国・$10M+の成約実績を持つ実務家が、米国・日本・欧州で売上の制約を取り除きます。"
   ogImage="/og/home.png"
   schemas={[websiteSchema]}
   locale="ja"
@@ -49,7 +50,13 @@ const notes = (await getCollection('notes'))
             <span>英語 / 日本語 / ロシア語</span>
           </div>
           <div class="cta-row">
-            <a class="btn btn-primary" href={SITE.ctaHref}>{JA.ctaLabel} <span aria-hidden="true">↗</span></a>
+            <a
+              class="btn btn-primary"
+              href={SITE.ctaHref}
+              data-umami-event="cta-email"
+              data-umami-event-locale="ja"
+              data-umami-event-location="hero"
+            >{JA.ctaLabel} <span aria-hidden="true">↗</span></a>
             <a class="btn btn-ghost" href="/ja/work/">サービスを見る</a>
           </div>
         </div>
@@ -88,7 +95,7 @@ const notes = (await getCollection('notes'))
       <div class="latest-notes-list">
         {notes.map((note, index) => (
           <a class="latest-note" href={`/notes/${note.data.noteSlug}/`}>
-            <span class="latest-note-no">0{index + 1} / {JA.clusters[note.data.cluster].label}</span>
+            <span class="latest-note-no">0{index + 1} / {JA.clusters[note.data.cluster].label} · {JA.notes.englishTag}</span>
             <strong>{note.data.h1}</strong>
             <span class="latest-note-arrow" aria-hidden="true">↗</span>
           </a>

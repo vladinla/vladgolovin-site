@@ -50,7 +50,13 @@ const serviceSchema = buildServiceSchema({
           <li><b>Rebuilt process:</b> pipeline stages, exit criteria, and owner map</li>
           <li><b>90-day plan &amp; teardown:</b> sequenced execution plan plus one live working session with your leadership</li>
         </ul>
-        <a class="btn btn-primary" href={SITE.ctaHref}>{UI.ctaLabel} →</a>
+        <a
+          class="btn btn-primary"
+          href={SITE.ctaHref}
+          data-umami-event="cta-email"
+          data-umami-event-locale="en"
+          data-umami-event-location="service-box"
+        >{UI.ctaLabel} →</a>
       </div>
 
       <ProofStrip

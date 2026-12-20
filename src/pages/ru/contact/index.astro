@@ -30,10 +30,42 @@ const breadcrumbSchema = buildBreadcrumbSchema([
           Коротко опишите, что именно застряло и что вы уже пробовали. Быстрее всего письмом на почту; LinkedIn тоже подойдёт.
         </p>
         <div class="cta-row">
-          <a class="btn btn-chat" href={SITE.ctaHref}>{RU.ctaLabel} ↗</a>
-          <a class="btn btn-ghost" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+          <a
+            class="btn btn-chat"
+            href={SITE.ctaHref}
+            data-umami-event="cta-email"
+            data-umami-event-locale="ru"
+            data-umami-event-location="contact"
+          >{RU.ctaLabel} ↗</a>
+          <a
+            class="btn btn-ghost"
+            href={SITE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-umami-event="cta-linkedin"
+            data-umami-event-locale="ru"
+            data-umami-event-location="contact"
+          >
             {RU.linkedinLabel} ↗
           </a>
+        </div>
+        <div class="contact-email-row">
+          <span class="contact-email-label">Почта напрямую:</span>
+          <a
+            class="contact-email-addr"
+            href={`mailto:${SITE.email}`}
+            data-umami-event="cta-email"
+            data-umami-event-locale="ru"
+            data-umami-event-location="contact-direct"
+          >{SITE.email}</a>
+          <button
+            class="contact-copy-btn"
+            type="button"
+            data-copy-email={SITE.email}
+            data-copied-label="Скопировано"
+            data-umami-event="copy-email"
+            data-umami-event-locale="ru"
+          >Скопировать</button>
         </div>
         <div class="contact-reassurance">
           <p>

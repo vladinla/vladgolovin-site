@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import { SITE, UI } from '../config/site';
 import {
   localeFromPath,
@@ -19,8 +18,6 @@ interface Props {
 }
 
 const { locale = localeFromPath(Astro.url.pathname), editorial } = Astro.props;
-
-const notesCount = (await getCollection('notes')).length;
 
 const d = dictFor(locale);
 const t = {
@@ -76,22 +73,38 @@ const contactHref = pathForLocale(locale, '/contact/');
     <div class="nav-links">
       <a href={workHref}>{t.nav.work}</a>
       <a href={notesHref}>{t.nav.notes}</a>
-      {locale === 'en' && !isEnglishCorePage && (
-        <button class="nav-index-pill" type="button" data-open-notes-drawer aria-label="Open interactive business notes index">
-          Index <span>{notesCount}</span>
-        </button>
-      )}
       <a href={aboutHref}>{t.nav.about}</a>
       <a href={contactHref}>{t.nav.contact}</a>
       {switchTargets.map((target) => (
-        <a class="lang" href={target.href} hreflang={target.locale}>{target.label}</a>
+        <a
+          class="lang"
+          href={target.href}
+          hreflang={target.locale}
+          data-umami-event="lang-switch"
+          data-umami-event-from={locale}
+          data-umami-event-to={target.locale}
+        >{target.label}</a>
       ))}
-      <a class="cta" href={SITE.ctaHref}>{navCtaLabel} <span aria-hidden="true">↗</span></a>
+      <a
+        class="cta"
+        href={SITE.ctaHref}
+        data-umami-event="cta-email"
+        data-umami-event-locale={locale}
+        data-umami-event-location="nav"
+      >{navCtaLabel} <span aria-hidden="true">↗</span></a>
     </div>
     {switchTargets.length > 0 && (
       <div class="lang-mobile-group">
         {switchTargets.map((target) => (
-          <a class="lang" href={target.href} hreflang={target.locale} aria-label={target.name}>
+          <a
+            class="lang"
+            href={target.href}
+            hreflang={target.locale}
+            aria-label={target.name}
+            data-umami-event="lang-switch"
+            data-umami-event-from={locale}
+            data-umami-event-to={target.locale}
+          >
             {target.label}
           </a>
         ))}
@@ -112,13 +125,22 @@ const contactHref = pathForLocale(locale, '/contact/');
 <div id="mobile-menu" class="m-menu" hidden>
   <a href={workHref}>{t.nav.work}</a>
   <a href={notesHref}>{t.nav.notes}</a>
-  {locale === 'en' && (
-    <a href="/notes/" data-open-notes-drawer>Browse Notes Index ({notesCount})</a>
-  )}
   <a href={aboutHref}>{t.nav.about}</a>
   <a href={contactHref}>{t.nav.contact}</a>
   {switchTargets.map((target) => (
-    <a href={target.href} hreflang={target.locale}>{target.name}</a>
+    <a
+      href={target.href}
+      hreflang={target.locale}
+      data-umami-event="lang-switch"
+      data-umami-event-from={locale}
+      data-umami-event-to={target.locale}
+    >{target.name}</a>
   ))}
-  <a class="cta" href={SITE.ctaHref}>{navCtaLabel} ↗</a>
+  <a
+    class="cta"
+    href={SITE.ctaHref}
+    data-umami-event="cta-email"
+    data-umami-event-locale={locale}
+    data-umami-event-location="mobile-menu"
+  >{navCtaLabel} ↗</a>
 </div>

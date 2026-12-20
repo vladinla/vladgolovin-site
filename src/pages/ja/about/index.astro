@@ -3,19 +3,27 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ClosingCta from '../../../components/ClosingCta.astro';
 import Testimonials from '../../../components/Testimonials.astro';
 import Flags from '../../../components/Flags.astro';
-import { buildBreadcrumbSchema } from '../../../config/site';
+import { PERSON_SCHEMA, SITE, buildBreadcrumbSchema } from '../../../config/site';
 import { JA } from '../../../i18n/locale';
 
 const breadcrumbSchema = buildBreadcrumbSchema([
   { name: 'ホーム', href: '/ja/' },
   { name: 'プロフィール', href: '/ja/about/' },
 ]);
+
+const profilePageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': `${SITE.domain}/ja/about/#profilepage`,
+  inLanguage: 'ja',
+  mainEntity: PERSON_SCHEMA,
+};
 ---
 <BaseLayout
   title="Vlad Golovinの経歴：B2B営業と海外市場参入の実績"
-  description="ヴラド・ゴロヴィンの経歴：20年以上、約20カ国、$10M+のB2B成約、The Gap Partnershipでの交渉研修、Shell LNG、Hilti、LexxPlussでの実務をまとめています。石油・ガスからSaaS、ロボティクスまで、現場で売上を動かしてきた記録です。具体的な数字で示します。"
+  description="20年以上・約20カ国・$10M+のB2B成約実績。The Gap Partnershipの交渉研修、Shell LNG、Hilti、LexxPlussの米国立ち上げなど、現場で売上を動かしてきた記録。"
   ogImage="/og/about.png"
-  schemas={[breadcrumbSchema]}
+  schemas={[breadcrumbSchema, profilePageSchema]}
   locale="ja"
 >
   <section class="sec about-hero">

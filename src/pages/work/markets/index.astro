@@ -50,7 +50,13 @@ const serviceSchema = buildServiceSchema({
           <li><b>First-revenue plan:</b> the 90-day sequence to the first paid deal, not the first office</li>
           <li><b>Failure pre-mortem:</b> the three ways this entry usually dies, priced in upfront</li>
         </ul>
-        <a class="btn btn-primary" href={SITE.ctaHref}>{UI.ctaLabel} →</a>
+        <a
+          class="btn btn-primary"
+          href={SITE.ctaHref}
+          data-umami-event="cta-email"
+          data-umami-event-locale="en"
+          data-umami-event-location="service-box"
+        >{UI.ctaLabel} →</a>
       </div>
 
       <ProofStrip
