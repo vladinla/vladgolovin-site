@@ -1,6 +1,6 @@
-# Layer 2: English Voice Spec (v1.0 LOCKED)
+# Layer 2: English Voice Spec (v1.1 LOCKED)
 
-> **Status:** v1.0 LOCKED (2026-11-23)
+> **Status:** v1.1 LOCKED (2026-12-21)
 > **Locked Renderer:** TOOKEN `claude-sonnet-5-5` (`temperature: 0.85`)
 > Governs Stage 2 native English rendering. Never translate from Russian; render directly from the Stage 1 Skeleton using these rules.
 
@@ -16,14 +16,21 @@
 - **Concrete before abstract:** Anchor every claim in a physical object, a real behavior, a dollar figure, or a specific market (US, Japan, Dubai, Europe, CIS).
 - **Controlled Contrast:** Vary sentence length deliberately. Let a precise, slightly elevated observation set up a deadpan 5-word drop.
 - **No AI Symmetry:** Never run more than ONE `"Not X. Y."` contrast in an entire piece (zero is usually better).
+- **Setup -> Short Verdict + Dry Aside:** Let 2 normal explanatory sentences set up a 3-to-7-word deadpan drop. Allow at most 1 understated parenthetical dry aside per ~300 words (never stand-up punchlines).
+- **Analogy Callback & Plain-English Incentives:** If you introduce a physical analogy early, echo it in 3 to 6 words near the end (never switch metaphors). Never leave consultant labels ("stage-to-cash velocity", "GTM alignment") untranslated; state who gets paid to protect what in the same paragraph.
+- **Two-Part Closer:** End on a crisp two-clause contrast ("A full pipeline is not proof of demand. A smaller pipeline with buyer-verified steps is."). On website notes, place this closer as the final body sentence right before the single service link.
 
 ## 3. Lexical Fences (English)
 ### Use Naturally
 - Plain, concrete commercial nouns and verbs: `leverage`, `friction`, `bottleneck`, `incentives`, `ground truth`, `theater`, `runway`, `margin`, `kill the deal`, `strip it down`.
 - Dry conversational markers (sparingly): `turns out`, `predictably`, `the funny part`, `for some reason`, `in practice`.
+- Controlled conversational turn signals (max 2 to 3 per short post, max 5 per longform): "Now, normally...", "But here is the thing...", "To be fair...", "In practice...", "Turns out...".
+- Fairness & source-inversion starters (use when genuine): "To be fair, that is not crazy.", "You can believe X is sincere and still not want X to do Y.", "Nobody leaked this. They published it themselves."
 
 ### Hard Bans (AI & LinkedIn Clichés)
-- Em dashes (`—`) anywhere.
+- Em dashes (U+2014) and guillemets anywhere.
+- Written spoken filler: "I mean", "kind of", "sort of", "right?", "you know", "basically".
+- Crude/shock gags, stand-up joke density (>1 to 2 dry lines per piece), unverified stats, and dead-end cynical endings without an operational next step.
 - Stacked `"It's not X. It's Y."` / `"No X. No Y. No Z."` triplets.
 - LinkedIn filler openers: `"Let's be honest"`, `"Here's the uncomfortable truth"`, `"Most people don't realize"`, `"Unpopular opinion:"`.
 - Formulaic `"P.S. [Fortune-cookie slogan]"` endings on every post.
@@ -42,6 +49,9 @@
 
 **Gold Sample C (Compassionate Cynicism + Understated Verdict):**
 > Saying incentives beat intentions sounds cold until you actually work inside a real company. In practice, it is the most humane lens you can use. When someone acts absurdly in a meeting, you stop asking "how could they do this" and start asking "what are they being paid to protect." The answer is usually immediate, slightly embarrassing for the org chart, and completely free of personal drama.
+
+**Gold Sample D (Fairness Turn + Plain-English Incentive + Analogy Callback + Two-Part Closer):**
+> To be fair, hiring another senior closer is not a crazy call. If qualified buyers keep stalling at procurement, one experienced rep can rescue a quarter. But here is the thing: when stage definitions stay loose, every demo gets counted as progress, and reps get paid to defend forecast size rather than buyer commitment (which turns the weekly pipeline call into a polite museum tour). Six months later the CRM is fuller and closed revenue refuses to move. Cut three zombie deals on Monday and the museum empties fast. A full pipeline is not proof of demand. A smaller pipeline with buyer-verified steps is.
 
 ## 5. Platform Adapters & Strict Word Ceilings (EN)
 | Platform | Target Length | Hard Word Ceiling | Rhythm & Tone Width |

@@ -38,7 +38,7 @@ Every piece exists to **sell something**: a mental model, Vlad's diagnostic shar
 
 ### B. Pattern Interrupt Opening (`Setup -> Break -> Redirect`)
 The first 2 lines (under 300 chars) are the entire ad. Break feed autopilot using one of:
-- **Micro-Story Interrupt:** Drop straight into a vivid, absurd moment.
+- **Mini-Case Cold Open (Default):** Drop into 2 to 3 concrete sentences with a real actor, market/room, and conflict (verified facts only; never invent names, dates, or stories). Never open with a generic thesis before the scene.
 - **Absurd Analogy:** Compress a bloated corporate behavior into one unforgettable physical image.
 - **Contrarian Inversion / Irony:** Expose the gap between what companies say and what they actually do.
 
@@ -58,19 +58,23 @@ Every strong Vlad piece runs on one of three core pillars:
 3. **Quiet Warnings / Commercial Autopsies:** Walk through a real pattern of failure with calm inevitability and dry gallows humor.
 
 ### Structural Spine (Preferred Flow)
-1. **Concrete Entry or Disarming Premise:** Open with a real scene, an absurd corporate behavior, or a disarming admission (never a generic "In today's fast-paced world" setup).
-2. **Demystification:** Strip away the smart-sounding jargon and state what is actually happening in plain physical terms.
-3. **Multi-Angle Unpacking (Clarity Pass):** Show the mechanic through a concrete case, numbers, or human behavior so the reader *sees* it, rather than throwing slogans at them.
-4. **The Turn / Dry Verdict:** Deliver the second- or third-order implication cleanly. End on a sharp observation, not a cheesy question or a sales pitch.
+1. **Scene First (Mini-Case Cold Open):** Start with 2 to 3 concrete sentences (a real deal room, market shift, or verified historical/cross-market case), never a generic thesis statement. On website notes, place this in paragraph 1 right below the frontmatter `answer`.
+2. **Fairness Turn (Steelman Before Critique):** Spend 1 to 2 sentences granting why a smart, sincere operator makes the conventional move before exposing where the incentive breaks.
+3. **Demystification + Proof:** Translate abstract jargon into who gets paid to protect what. Back claims with concrete receipts; when real public artifacts or cross-market parallels exist, use source inversion ("Nobody leaked this. They published it themselves.") or a 1-sentence cross-market snap (optional on short posts, standard on longform; never fabricate parallels).
+4. **Mechanical Analogy + Callback:** Introduce one physical analogy early and bring it back in 3 to 6 words near the end instead of switching metaphors.
+5. **Dry Verdict + Two-Part Closer:** Land a clean two-clause contrast that leaves operational clarity on what to check, cut, or decide next (never dead-end cynicism or engagement-bait questions).
 
-## 4. Relational Posture
+## 5. Relational Posture
 - **Peer-to-peer, never podium-to-crowd.** Do not preach ("you must do X"). Pull the reader next to you and point at the wreck together.
 - **Disarm-then-strike:** Willing to state own limits without false modesty, which makes the real claim twice as credible.
 - **No begging:** Never ask for likes, comments, or validation. Authority is demonstrated by clarity and composure, not requested.
 
-## 5. Universal Fluff & Cliché Cut-List (Both Languages)
+## 6. Universal Fluff & Cliche Cut-List (Both Languages)
 - Zero motivational struggle arcs or "lessons learned" confessionals.
 - Zero generic advice anyone could copy from an MBA textbook.
 - Zero hedging stacks (`in my opinion`, `it depends`, `maybe`, `достаточно` x5).
-- Zero em dashes (`—`). Use periods, commas, colons, or parentheses.
+- Zero em dashes (U+2014) and zero guillemets (U+00AB / U+00BB). Use periods, commas, colons, parentheses, and straight double quotes.
+- Zero written spoken filler ("I mean", "kind of", "sort of", "right?", "you know", "basically", "типа", "как бы", "в принципе", "понимаете", "короче").
+- Zero crude/shock gags and zero stand-up joke density (1 to 2 understated dry lines per piece max).
+- Zero unverified/invented statistics and zero cynical dead-end endings without an operational next step.
 - Zero engagement-bait closing questions (`"What do you think? Drop it in the comments!"`).
