@@ -78,6 +78,8 @@ Choose the support by the work that has to change, not by the title on the invoi
 
 Before choosing, write down the recurring decision that keeps landing on your desk. That sentence is a better brief than any provider's highlight reel, and it will survive the second meeting.
 
+When revenue is already leaking and the cash clock is running, the [turnaround buying decision](/notes/independent-operator-turnaround/) narrows the same choice to who can actually change the next deal.
+
 ## How do you measure whether the work is moving?
 
 A scorecard only helps if it shows where work stops rather than how busy everyone was.
