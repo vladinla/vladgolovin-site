@@ -29,14 +29,14 @@ const navAria = d ? d.navAria : 'Main navigation';
 const menuAria = d ? d.menuAria : 'Toggle menu';
 
 const enPath = enPathFrom(Astro.url.pathname);
-const switchTargets = hasAlternate(enPath)
-  ? otherLocales(locale).map((l) => ({
-      locale: l,
-      href: pathForLocale(l, enPath),
-      label: LOCALE_LABEL[l],
-      name: LOCALE_NAME[l],
-    }))
-  : [];
+// Pages without a translated twin (English-only articles) send visitors to the localized homepage.
+const switchPath = hasAlternate(enPath) ? enPath : '/';
+const switchTargets = otherLocales(locale).map((l) => ({
+  locale: l,
+  href: pathForLocale(l, switchPath),
+  label: LOCALE_LABEL[l],
+  name: LOCALE_NAME[l],
+}));
 
 const englishCorePaths = [
   '/',
