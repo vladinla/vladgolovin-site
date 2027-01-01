@@ -1,16 +1,33 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { FACTS, SITE, UI } from '../config/site';
+import { FACTS, SITE, UI, type ClusterKey } from '../config/site';
 
 export const GET: APIRoute = async () => {
-  const notes = (await getCollection('notes'))
-    .sort((a, b) => b.data.datePublished.localeCompare(a.data.datePublished))
-    .slice(0, 20);
+  const allNotes = (await getCollection('notes')).sort((a, b) =>
+    b.data.datePublished.localeCompare(a.data.datePublished)
+  );
+
+  const clusterOrder: ClusterKey[] = ['revenue', 'markets', 'systems'];
+  const notesByClusterLines: string[] = [];
+
+  for (const cluster of clusterOrder) {
+    const clusterNotes = allNotes.filter((n) => n.data.cluster === cluster);
+    notesByClusterLines.push(
+      `### ${UI.clusters[cluster].title} (${clusterNotes.length} notes)`,
+      ...clusterNotes.map(
+        (n) => `- [${n.data.h1}](${SITE.domain}/notes/${n.data.noteSlug}/): ${n.data.answer}`
+      ),
+      ''
+    );
+  }
 
   const lines = [
     `# ${FACTS.entity.name} (${FACTS.entity.brand})`,
     '',
     `> ${FACTS.entity.bio}`,
+    '',
+    '## Complete Text Corpus for LLMs',
+    `- [Full Markdown Corpus](${SITE.domain}/llms-full.txt): Complete entity record, verified career facts, service scopes, and full text of all ${allNotes.length} published business notes`,
     '',
     '## Core Pages',
     `- [Home](${SITE.domain}/): Commercial operator positioning and diagnostic router`,
@@ -47,12 +64,9 @@ export const GET: APIRoute = async () => {
     `- [プロフィール](${SITE.domain}/ja/about/): 経歴と実績`,
     `- [お問い合わせ](${SITE.domain}/ja/contact/): 直接の相談`,
     '',
-    '## Published Business Notes',
-    ...notes.map(
-      (n) =>
-        `- [${n.data.h1}](${SITE.domain}/notes/${n.data.noteSlug}/): ${n.data.answer}`
-    ),
+    `## Published Business Notes (${allNotes.length} total)`,
     '',
+    ...notesByClusterLines,
     '## Contact & Identity',
     `- Canonical Name: ${FACTS.entity.name}`,
     `- Email: ${FACTS.entity.email}`,

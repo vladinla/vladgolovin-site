@@ -125,7 +125,7 @@
   },
   "/notes/sales-marketing-alignment-ownership/": {
     "hash": "3de4f870ea077c4b32cc899b339d90d4c81c5d7983a41215b9966bdfde83a103",
-    "lastmod": "2026-12-19"
+    "lastmod": "2027-01-01"
   },
   "/notes/seat-pricing-usage-pricing-verdict/": {
     "hash": "2df25ff2e24fb1580b47c59d4441a69cf1fc23a93c60033c9b309226340adef5",
@@ -168,8 +168,8 @@
     "lastmod": "2026-12-19"
   },
   "/notes/difference-between-sales-and-gtm/": {
-    "hash": "92d3db35ad2332e60dc0bdf7f0890aedd4ca00ed99c0f6f9cc67358d5a0261bc",
-    "lastmod": "2026-12-19"
+    "hash": "d18f439a5f43187da9c707a63c548219445a11b17437c2f36aaef0289facab4a",
+    "lastmod": "2027-01-01"
   },
   "/notes/b2b-distributor-vetting-exclusivity/": {
     "hash": "d1048ecd1687b62c59bb1adddddef717fde7265a841f3ccbcd23d2060c3bd104",
@@ -214,5 +214,9 @@
   "/notes/international-b2b-gtm-architecture/": {
     "hash": "c35d7c8a26a48cda4b3b25041312bee7634366e3b3125486b4ecae1fc6330a23",
     "lastmod": "2026-12-26"
+  },
+  "/notes/sales-marketing-business-development-integration/": {
+    "hash": "e208119d71c461b4728bf57e17178f48e82db358d3fad0ed2e77b810d2721e25",
+    "lastmod": "2026-12-28"
   }
 }

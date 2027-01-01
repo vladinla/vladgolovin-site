@@ -15,11 +15,74 @@ const { entry, allNotes } = Astro.props;
 const { Content } = await entry.render();
 const clusterInfo = UI.clusters[entry.data.cluster];
 
-const sameCluster = allNotes.filter(
-  (n) => n.data.cluster === entry.data.cluster && n.data.noteSlug !== entry.data.noteSlug
-);
-const otherNotes = allNotes.filter((n) => n.data.cluster !== entry.data.cluster);
-const siblings = [...sameCluster, ...otherNotes].slice(0, 2);
+const STOP_WORDS = new Set([
+  'a', 'an', 'and', 'are', 'as', 'at', 'b2b', 'be', 'before', 'between', 'by',
+  'for', 'from', 'how', 'in', 'is', 'it', 'not', 'of', 'on', 'or', 'that',
+  'the', 'to', 'verdict', 'vs', 'what', 'when', 'why', 'with', 'without',
+]);
+
+function tokenize(slug: string, h1: string): Set<string> {
+  const words = `${slug.replace(/-/g, ' ')} ${h1}`
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length > 2 && !STOP_WORDS.has(w));
+  return new Set(words);
+}
+
+const clusterSorted = allNotes
+  .filter((n) => n.data.cluster === entry.data.cluster)
+  .sort((a, b) => a.data.noteSlug.localeCompare(b.data.noteSlug));
+
+const currentIdx = clusterSorted.findIndex((n) => n.data.noteSlug === entry.data.noteSlug);
+const currentTokens = tokenize(entry.data.noteSlug, entry.data.h1);
+
+const pickedSlugs = new Set<string>([entry.data.noteSlug]);
+const siblings = [];
+
+// 1. Deterministic circular neighbors in the sorted cluster guarantee balanced inbound links for every note
+if (clusterSorted.length > 1) {
+  for (const offset of [1, 2]) {
+    if (siblings.length >= 2) break;
+    const candidate = clusterSorted[(currentIdx + offset) % clusterSorted.length];
+    if (candidate && !pickedSlugs.has(candidate.data.noteSlug)) {
+      pickedSlugs.add(candidate.data.noteSlug);
+      siblings.push(candidate);
+    }
+  }
+}
+
+// 2. Topically closest remaining note in the same cluster
+const remainingSameCluster = clusterSorted
+  .filter((n) => !pickedSlugs.has(n.data.noteSlug))
+  .map((n) => {
+    const tokens = tokenize(n.data.noteSlug, n.data.h1);
+    let overlap = 0;
+    for (const t of tokens) {
+      if (currentTokens.has(t)) overlap++;
+    }
+    return { note: n, overlap };
+  })
+  .sort((a, b) => b.overlap - a.overlap || a.note.data.noteSlug.localeCompare(b.note.data.noteSlug));
+
+if (remainingSameCluster.length > 0) {
+  pickedSlugs.add(remainingSameCluster[0].note.data.noteSlug);
+  siblings.push(remainingSameCluster[0].note);
+}
+
+// 3. One cross-cluster bridge note (deterministic rotation)
+const otherNotes = allNotes
+  .filter((n) => n.data.cluster !== entry.data.cluster)
+  .sort((a, b) => a.data.noteSlug.localeCompare(b.data.noteSlug));
+
+if (otherNotes.length > 0) {
+  const crossIdx = (currentIdx >= 0 ? currentIdx : 0) % otherNotes.length;
+  const crossCandidate = otherNotes[crossIdx];
+  if (crossCandidate && !pickedSlugs.has(crossCandidate.data.noteSlug)) {
+    pickedSlugs.add(crossCandidate.data.noteSlug);
+    siblings.push(crossCandidate);
+  }
+}
 
 const related = [
   ...siblings.map((n) => ({

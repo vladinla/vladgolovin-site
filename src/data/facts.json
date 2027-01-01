@@ -14,8 +14,27 @@
     "ctaHref": "mailto:hello@vladgolovin.com",
     "image": "https://vladgolovin.com/assets/vlad-golovin.jpg",
     "knowsLanguage": ["en", "ru", "ja"],
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Nagoya University",
+      "url": "https://en.nagoya-u.ac.jp/",
+      "sameAs": "https://www.wikidata.org/wiki/Q1191132"
+    },
+    "knowsAbout": [
+      "B2B Sales",
+      "Go-to-Market Strategy",
+      "International Market Entry",
+      "Enterprise Negotiation",
+      "B2B Pricing Strategy",
+      "Revenue Operations",
+      "Commercial Systems",
+      "US Market Entry",
+      "Japan Market Entry"
+    ],
     "sameAs": [
       "https://linkedin.com/in/golovin",
+      "https://www.amazon.com/Vlad-Golovin/e/B00H7PXCKQ",
+      "https://www.smashwords.com/profile/view/golovin",
       "https://www.crunchbase.com/organization/strategy-implementation",
       "https://www.producthunt.com/@vladislav_golovin",
       "https://x.com/OnPurposeWrong",

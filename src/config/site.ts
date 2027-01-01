@@ -26,6 +26,8 @@ export const PERSON_SCHEMA = {
   description: facts.entity.bio,
   url: facts.entity.url,
   image: facts.entity.image,
+  alumniOf: facts.entity.alumniOf,
+  knowsAbout: facts.entity.knowsAbout,
   sameAs: facts.entity.sameAs,
   knowsLanguage: facts.entity.knowsLanguage,
 } as const;
