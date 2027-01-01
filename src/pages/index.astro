@@ -1,10 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ClosingCta from '../components/ClosingCta.astro';
 import ProofStrip from '../components/ProofStrip.astro';
 import Testimonials from '../components/Testimonials.astro';
-import { FACTS, SITE, UI } from '../config/site';
+import Icons from '../components/Icons.astro';
+import { FACTS, SITE, UI, buildServiceSchema } from '../config/site';
+
+const DIAGNOSTIC_MAILTO = `${SITE.ctaHref}?subject=${encodeURIComponent('2-week diagnostic')}&body=${encodeURIComponent(
+  'What is stuck:\n\nWhat we have tried:\n\nThe decision in front of us:\n'
+)}`;
 
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -18,27 +22,34 @@ const websiteSchema = {
   publisher: { '@id': FACTS.entity.id },
 };
 
+const diagnosticSchema = buildServiceSchema({
+  name: 'B2B Revenue Engine Diagnostic',
+  serviceType: 'B2B Sales and Pipeline Diagnostic Advisory',
+  description:
+    'Two-week fixed-scope B2B pipeline diagnostic covering lost-deal autopsy, positioning and pricing check, constraint mapping, rebuilt stage exit criteria, and a 90-day execution plan.',
+  href: '/work/revenue/',
+  areaServed: ['United States', 'Europe', 'Japan', 'United Arab Emirates'],
+});
+
 const notes = (await getCollection('notes'))
   .sort((a, b) => b.data.datePublished.localeCompare(a.data.datePublished))
   .slice(0, 3);
-
-const clusterIcon = { revenue: 'chart', markets: 'pin', systems: 'wrench' } as const;
 ---
 <BaseLayout
-  title="Vlad Golovin: B2B Commercial Operator (Revenue & Markets)"
-  description="Vlad Golovin fixes stalled B2B pipelines, opens new geographies, and rebuilds sales systems. 20+ years and $10M+ closed across USA, Japan, and Europe."
+  title="Vlad Golovin: B2B Revenue Diagnostic in Two Weeks"
+  description="Vlad Golovin fixes stalled B2B pipelines. The two-week fixed-scope diagnostic finds the constraint, rebuilds the deal process, and leaves a 90-day plan."
   ogImage="/og/home.png"
-  schemas={[websiteSchema]}
+  schemas={[websiteSchema, diagnosticSchema]}
 >
-  <header class="hero">
+  <header class="hero home-v2-hero">
     <div class="wrap">
       <div class="hero-grid">
         <div>
           <div class="kicker">Commercial field manual / global</div>
           <h1>Revenue is rarely <em>lazy.</em> Usually it is badly designed.</h1>
           <p class="lede">
-            I am Vlad Golovin, a hands-on commercial operator for companies stuck between
-            <b>"we have a product"</b> and <b>"we have revenue."</b> I open markets, close complex deals, and make the machinery move.
+            I am Vlad Golovin. I fix B2B revenue that gets stuck between <b>"we have a product"</b> and <b>"we have revenue."</b>
+            Start with the two-week diagnostic: one constraint, fixed scope, a 90-day plan you can run.
           </p>
           <div class="hero-chips" aria-label="Profile highlights">
             <span>$10M+ closed deals</span>
@@ -49,13 +60,20 @@ const clusterIcon = { revenue: 'chart', markets: 'pin', systems: 'wrench' } as c
           <div class="cta-row">
             <a
               class="btn btn-primary"
+              href="#diagnostic"
+              data-umami-event="cta-diagnostic"
+              data-umami-event-locale="en"
+              data-umami-event-location="hero"
+            >See the 2-week diagnostic <span aria-hidden="true">↓</span></a>
+            <a
+              class="hero-mail"
               href={SITE.ctaHref}
               data-umami-event="cta-email"
               data-umami-event-locale="en"
-              data-umami-event-location="hero"
-            >{UI.ctaLabel} <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-ghost" href="/work/">Explore the work</a>
+              data-umami-event-location="hero-direct"
+            >Or email me directly ↗</a>
           </div>
+          <p class="hero-offer-line">Two weeks. Fixed scope. You leave with the constraint, a rebuilt pipeline, and a 90-day plan.</p>
         </div>
         <div class="portrait-card">
           <div class="portrait-frame">
@@ -76,11 +94,147 @@ const clusterIcon = { revenue: 'chart', markets: 'pin', systems: 'wrench' } as c
     </div>
   </header>
 
+  <section class="sec diag-section" id="diagnostic" aria-labelledby="diagnostic-heading">
+    <div class="wrap">
+      <div class="price-box diag-box">
+        <div class="diag-main">
+          <div class="kicker">01 / Start here</div>
+          <h2 id="diagnostic-heading">Two weeks. One <em>constraint.</em> A 90-day plan.</h2>
+          <p class="diag-lede">
+            The Revenue Engine Diagnostic is a fixed-scope audit for B2B companies doing $1M to $20M with a pipeline that keeps stalling. I find where revenue is leaking, with evidence, and rebuild the deal process around it.
+          </p>
+          <div class="diag-facts">
+            <div><span>For</span>B2B, $1M to $20M</div>
+            <div><span>Format</span>Remote, two weeks</div>
+            <div><span>Output</span>Constraint map and 90-day plan</div>
+          </div>
+        </div>
+        <div class="diag-side">
+          <span class="diag-label">What you leave with</span>
+          <ul class="diag-list">
+            <li><b>Deal autopsy:</b> what actually happened in your last 10 lost or stalled deals</li>
+            <li><b>Constraint map:</b> the single bottleneck across demand, handoff, or closing, located with evidence</li>
+            <li><b>Rebuilt pipeline:</b> stages, exit criteria, and owner map</li>
+            <li><b>90-day execution plan:</b> walked through live with your leadership</li>
+          </ul>
+          <div class="diag-price">
+            <div class="amount">Fixed fee <span>/ one payment, quoted up front</span></div>
+            <p class="diag-credit">A single agreed fee, never hourly. Credited toward any follow-on engagement.</p>
+          </div>
+          <a
+            class="btn btn-primary"
+            href={DIAGNOSTIC_MAILTO}
+            data-umami-event="cta-email"
+            data-umami-event-locale="en"
+            data-umami-event-location="diagnostic"
+          >Start the diagnostic <span aria-hidden="true">↗</span></a>
+          <a
+            class="diag-more"
+            href="/work/revenue/"
+            data-umami-event="cta-service"
+            data-umami-event-locale="en"
+            data-umami-event-location="diagnostic"
+          >See how the diagnostic runs <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure class="diag-quote">
+        <blockquote>
+          <p>"Vlad built our US market entry from scratch: the commercial structure, sales pipeline, and first customers. He runs the commercial side like an owner, because he thinks like an owner."</p>
+        </blockquote>
+        <figcaption><strong>Rizo Itakura</strong> COO, LexxPluss</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <ProofStrip
     cluster="revenue"
-    heading="Evidence, not adjectives"
-    factIds={['career-totals', 'shell-lng', 'hilti-se-asia', 'lexxpluss-us-entry']}
+    heading="Relevant proof: pipelines rebuilt, complex deals closed"
+    factIds={['powering-leadership', 'diy-retailer-turnaround', 'shell-lng']}
   />
+
+  <section class="sec problem-section" aria-labelledby="problem-heading">
+    <div class="wrap">
+      <div class="section-intro">
+        <div>
+          <div class="kicker">02 / start with the symptom</div>
+          <h2 id="problem-heading">The company says it has a <em>people problem.</em></h2>
+        </div>
+        <p>The numbers often point somewhere else. Find the sentence that sounds familiar, then follow it to the work that addresses it.</p>
+      </div>
+      <div class="problem-grid">
+        <a class="problem-card" href="/work/revenue/"><span class="problem-no">01 / pipeline</span><h3>Pipeline full. Revenue thin.</h3><p>Activity is visible. The constraint may sit in qualification, deal control, offer clarity, or decision-making.</p><span class="problem-link">Start with the 2-week diagnostic ↗</span></a>
+        <a class="problem-card" href="/work/markets/"><span class="problem-no">02 / market</span><h3>Product works. Market shrugs.</h3><p>A new geography needs a local route to buyers, not just a translated homepage and a map.</p><span class="problem-link">Plan the market entry ↗</span></a>
+        <a class="problem-card" href="/work/systems/"><span class="problem-no">03 / execution</span><h3>Team is busy. Nothing moves.</h3><p>When outcomes depend on heroics, inspect the handoffs, incentives, tools, and decision rights.</p><span class="problem-link">Rebuild the operating system ↗</span></a>
+      </div>
+      <p class="problem-note">Start with the constraint, not the cosmetics.</p>
+    </div>
+  </section>
+
+  <section class="sec doors-section" aria-labelledby="doors-heading">
+    <div class="wrap">
+      <div class="section-intro">
+        <div>
+          <div class="kicker">03 / other doors</div>
+          <h2 id="doors-heading">Different constraint? Two more fixed-scope <em>engagements.</em></h2>
+        </div>
+        <p>If the problem is not a stalled pipeline, the diagnostic is the wrong door. Start with the one that matches.</p>
+      </div>
+      <div class="diag-doors">
+        <a class="door door-markets" href="/work/markets/">
+          <Icons name="globe" />
+          <span class="num">02 / Market entry</span>
+          <h3>Open a new geography properly</h3>
+          <p>Distribution theory, partner map, pricing logic, and a first-revenue plan. Built from the US, Japan, and SE Asia trenches.</p>
+          <span class="go">See market entry →</span>
+        </a>
+        <a class="door door-systems" href="/work/systems/">
+          <Icons name="gear" />
+          <span class="num">03 / Systems</span>
+          <h3>Make the machine run without you</h3>
+          <p>Sales process, CRM, enablement, and automation. The founder stops being the bottleneck by design, not by heroism.</p>
+          <span class="go">See the systems rebuild →</span>
+        </a>
+      </div>
+      <p class="diag-doors-all"><a href="/work/">Compare all engagements →</a></p>
+    </div>
+  </section>
+
+  <section class="sec industries-section" aria-labelledby="industries-heading">
+    <div class="wrap">
+      <div class="section-intro">
+        <div>
+          <div class="kicker">04 / the field record</div>
+          <h2 id="industries-heading">Different industries. Same commercial <em>crime scene.</em></h2>
+        </div>
+        <p>Energy, industrial products, robotics, and enterprise services look different from the outside. The work is finding how decisions, distribution, and execution actually move.</p>
+      </div>
+      <div class="industry-grid">
+        <article class="industry-card">
+          <span class="industry-label">Industrial / energy</span><h3>Markets are entered in the field.</h3>
+          <p>ENEOS from Japan into US channels, distribution built in Brazil, and Hilti's energy business across six Southeast Asian countries.</p>
+          <div class="industry-proof">NIPPON OIL / HILTI</div>
+        </article>
+        <article class="industry-card industry-dark">
+          <span class="industry-label">Enterprise deals</span><h3>Complexity is commercial work.</h3>
+          <p>Shell LNG commercial and technical alignment, contract negotiations, and a $20B project budget navigated commercially.</p>
+          <div class="industry-proof">SHELL / LNG</div>
+        </article>
+        <article class="industry-card">
+          <span class="industry-label">Robotics / market entry</span><h3>A product still needs a buyer.</h3>
+          <p>Led zero-to-one US market entry for Japanese industrial hybrid AMRs across sales, marketing, hiring, and partnerships.</p>
+          <div class="industry-proof">LEXXPLUSS / USA</div>
+        </article>
+        <article class="industry-card">
+          <span class="industry-label">Sales systems / services</span><h3>Effort needs a working system.</h3>
+          <p>Sales leadership, CRM, enablement, and a solo-led six-branch commercial turnaround under competitive pressure.</p>
+          <div class="industry-proof">POWERING / CIS</div>
+        </article>
+      </div>
+      <p class="industry-footnote">Selected examples from the verified record. See the <a href="/about/">full track record</a>.</p>
+    </div>
+  </section>
+
+  <Testimonials surface />
 
   <section class="sec latest-notes-band" aria-labelledby="latest-notes-heading">
     <div class="wrap">
@@ -100,70 +254,36 @@ const clusterIcon = { revenue: 'chart', markets: 'pin', systems: 'wrench' } as c
     </div>
   </section>
 
-  <section class="sec problem-section" aria-labelledby="problem-heading">
+  <section>
     <div class="wrap">
-      <div class="section-intro">
-        <div>
-          <div class="kicker">01 / start with the symptom</div>
-          <h2 id="problem-heading">The company says it has a <em>people problem.</em></h2>
+      <div class="closing closing-dark">
+        <div class="closing-copy">
+          <h2>Two weeks. One constraint.</h2>
+          <p>Fixed scope, fixed fee. You leave with the constraint, a rebuilt pipeline, and a 90-day plan your team can run.</p>
+          <div class="cta-reassurance">
+            <p class="cta-reassurance-main">No polished brief needed. Send the problem as it stands. Direct email is fastest; I usually reply within 48 hours.</p>
+            <p class="cta-reassurance-filter">Best for founders and commercial leaders facing a live revenue, market-entry, or sales-system bottleneck.</p>
+          </div>
         </div>
-        <p>The numbers often point somewhere else. Find the sentence that sounds familiar, then follow it to the work that addresses it.</p>
-      </div>
-      <div class="problem-grid">
-        <a class="problem-card" href="/work/revenue/"><span class="problem-no">01 / pipeline</span><h3>Pipeline full. Revenue thin.</h3><p>Activity is visible. The constraint may sit in qualification, deal control, offer clarity, or decision-making.</p><span class="problem-link">Diagnose the revenue engine ↗</span></a>
-        <a class="problem-card" href="/work/markets/"><span class="problem-no">02 / market</span><h3>Product works. Market shrugs.</h3><p>A new geography needs a local route to buyers, not just a translated homepage and a map.</p><span class="problem-link">Plan the market entry ↗</span></a>
-        <a class="problem-card" href="/work/systems/"><span class="problem-no">03 / execution</span><h3>Team is busy. Nothing moves.</h3><p>When outcomes depend on heroics, inspect the handoffs, incentives, tools, and decision rights.</p><span class="problem-link">Rebuild the operating system ↗</span></a>
-      </div>
-      <p class="problem-note">Start with the constraint, not the cosmetics.</p>
-    </div>
-  </section>
-
-  <section class="sec industries-section" aria-labelledby="industries-heading">
-    <div class="wrap">
-      <div class="section-intro">
-        <div>
-          <div class="kicker">02 / the field record</div>
-          <h2 id="industries-heading">Different industries. Same commercial <em>crime scene.</em></h2>
+        <div class="closing-actions">
+          <a
+            class="btn btn-chat"
+            href={DIAGNOSTIC_MAILTO}
+            data-umami-event="cta-email"
+            data-umami-event-locale="en"
+            data-umami-event-location="closing"
+          >Start the diagnostic <span aria-hidden="true">↗</span></a>
+          <a
+            class="btn btn-ghost"
+            href={SITE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-umami-event="cta-linkedin"
+            data-umami-event-locale="en"
+            data-umami-event-location="closing"
+          >LinkedIn ↗</a>
         </div>
-        <p>Energy, industrial products, robotics, and enterprise services look different from the outside. The work is finding how decisions, distribution, and execution actually move.</p>
       </div>
-      <div class="industry-grid">
-        <article class="industry-card">
-          <span class="industry-label">Industrial / energy</span><h3>Markets are entered in the field.</h3>
-          <p>ENEOS from Japan into US channels, distribution built in Brazil, and Hilti's energy business across six Southeast Asian countries.</p>
-          <div class="industry-proof">NIPPON OIL / HILTI</div>
-        </article>
-        <article class="industry-card industry-dark">
-          <span class="industry-label">Enterprise deals</span><h3>Complexity is commercial work.</h3>
-          <p>Shell LNG commercial and technical alignment, contract negotiations, and a $20B project budget navigated commercially.</p>
-          <div class="industry-proof">SHELL / LNG</div>
-        </article>
-        <article class="industry-card">
-          <span class="industry-label">Robotics / market entry</span><h3>A product still needs a buyer.</h3>
-          <p>Led zero-to-one US market entry for Japanese industrial hybrid AMRs across sales, marketing, hiring, and partnerships.</p>
-          <div class="industry-proof">LEXXPLUS / USA</div>
-        </article>
-        <article class="industry-card">
-          <span class="industry-label">Sales systems / services</span><h3>Effort needs a working system.</h3>
-          <p>Sales leadership, CRM, enablement, and a solo-led six-branch commercial turnaround under competitive pressure.</p>
-          <div class="industry-proof">POWERING / CIS</div>
-        </article>
-      </div>
-      <p class="industry-footnote">Selected examples from the verified record. See the <a href="/about/">full track record</a>.</p>
     </div>
   </section>
-
-  <section class="sec home-services-link">
-    <div class="wrap home-services-panel">
-      <div><div class="kicker">How the work works</div><h2>Strategy is only useful when it survives contact with the <em>calendar.</em></h2></div>
-      <div><p>Diagnose the actual break. Build what ships. Operate across borders. See the fixed-scope engagements and how each one runs.</p><a class="btn btn-primary" href="/work/">See services <span aria-hidden="true">↗</span></a></div>
-    </div>
-  </section>
-
-  <Testimonials surface />
-
-  <ClosingCta
-    heading="Bring the mess."
-    body="Stalled pipeline, a market that refuses to open, or a team working hard inside a system designed to waste their time. We will find the constraint."
-  />
 </BaseLayout>

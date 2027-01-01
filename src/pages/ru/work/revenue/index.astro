@@ -44,7 +44,7 @@ const serviceSchema = buildServiceSchema({
 
       <div class="price-box">
         <span class="mono" style="font-size:12px;color:var(--ink-3)">ДИАГНОСТИКА ДВИГАТЕЛЯ ВЫРУЧКИ</span>
-        <div class="amount">2 недели <span>/ фиксированный объём</span></div>
+        <div class="amount">2 недели <span>/ фиксированный объём и цена, согласованная заранее</span></div>
         <ul>
           <li><b>Разбор сделок:</b> что реально произошло в последних 10 проигранных или застрявших сделках</li>
           <li><b>Проверка позиционирования и предложения:</b> где слабый фокус на ICP, сообщения или цены заставляют давать лишние скидки</li>
@@ -52,13 +52,14 @@ const serviceSchema = buildServiceSchema({
           <li><b>Перестроенный процесс:</b> этапы воронки, критерии выхода и карта ответственных</li>
           <li><b>План на 90 дней и разбор:</b> последовательный план действий плюс живая рабочая сессия с руководством</li>
         </ul>
+        <p class="diag-credit" style="margin-bottom:18px">Одна понятная сумма, без почасовой оплаты. Засчитывается в стоимость любого следующего проекта.</p>
         <a
           class="btn btn-primary"
-          href={SITE.ctaHref}
+          href={`${SITE.ctaHref}?subject=${encodeURIComponent('Диагностика за 2 недели')}&body=${encodeURIComponent('Что застряло:\n\nЧто уже пробовали:\n\nКакое решение сейчас перед нами:\n')}`}
           data-umami-event="cta-email"
           data-umami-event-locale="ru"
           data-umami-event-location="service-box"
-        >{RU.ctaLabel} →</a>
+        >Запустить диагностику →</a>
       </div>
 
       <ProofStrip

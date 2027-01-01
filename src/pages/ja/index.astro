@@ -1,11 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ClosingCta from '../../components/ClosingCta.astro';
 import ProofStrip from '../../components/ProofStrip.astro';
 import Testimonials from '../../components/Testimonials.astro';
-import { FACTS, SITE } from '../../config/site';
+import Icons from '../../components/Icons.astro';
+import { FACTS, SITE, buildServiceSchema } from '../../config/site';
 import { JA } from '../../i18n/locale';
+
+const DIAGNOSTIC_MAILTO = `${SITE.ctaHref}?subject=${encodeURIComponent('2週間の売上エンジン診断')}&body=${encodeURIComponent(
+  '現在止まっている点:\n\nこれまでに試したこと:\n\n目の前にある意思決定:\n'
+)}`;
 
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -17,31 +21,38 @@ const websiteSchema = {
   description:
     '20年以上・約20カ国・$10M+の成約実績を持つB2B営業・GTM実務家。止まったパイプラインの診断、米国・海外市場参入、営業の仕組み再構築を支援。',
   inLanguage: 'ja',
-  publisher: {
-    '@id': FACTS.entity.id,
-  },
+  publisher: { '@id': FACTS.entity.id },
 };
+
+const diagnosticSchema = buildServiceSchema({
+  name: 'B2B売上エンジン診断',
+  serviceType: 'B2B営業およびパイプライン診断',
+  description:
+    '2週間・固定範囲のB2Bパイプライン診断。失注案件の解剖、ポジショニングと価格の点検、制約マップ、ステージ退出基準の再設計、90日実行計画を作成します。',
+  href: '/ja/work/revenue/',
+  areaServed: ['米国', '欧州', '日本', 'UAE'],
+});
 
 const notes = (await getCollection('notes'))
   .sort((a, b) => b.data.datePublished.localeCompare(a.data.datePublished))
   .slice(0, 3);
 ---
 <BaseLayout
-  title="Vlad Golovin：止まったB2Bの売上と海外進出を立て直す"
-  description="止まったB2Bパイプラインを動かし、新市場を開き、営業の仕組みを再構築。20年以上・約20カ国・$10M+の成約実績を持つ実務家が、米国・日本・欧州で売上の制約を取り除きます。"
+  title="Vlad Golovin：2週間のB2B売上エンジン診断"
+  description="止まったB2Bパイプラインの制約を2週間・固定範囲で特定し、商談プロセスを再設計して90日実行計画を作成。20年以上・$10M+成約の実務家が直接対応します。"
   ogImage="/og/home.png"
-  schemas={[websiteSchema]}
+  schemas={[websiteSchema, diagnosticSchema]}
   locale="ja"
 >
-  <header class="hero">
+  <header class="hero home-v2-hero">
     <div class="wrap">
       <div class="hero-grid">
         <div>
           <div class="kicker">商業フィールドマニュアル / グローバル</div>
           <h1>売上はめったに<em>怠慢</em>ではない。たいてい設計が悪い。</h1>
           <p class="lede">
-            ヴラド・ゴロヴィン（Vlad Golovin）です。市場を開き、複雑な商談をまとめ、
-            <b>「製品はある」</b>と<b>「売上がある」</b>の間にある仕組みを直します。
+            ヴラド・ゴロヴィン（Vlad Golovin）です。<b>「製品はある」</b>と<b>「売上がある」</b>の間で止まったB2Bの仕組みを直します。
+            まずは2週間の診断から。制約を1つに絞り、固定範囲で90日実行計画まで仕上げます。
           </p>
           <div class="hero-chips" aria-label="プロフィールの要点">
             <span>$10M+ の成約</span>
@@ -52,13 +63,20 @@ const notes = (await getCollection('notes'))
           <div class="cta-row">
             <a
               class="btn btn-primary"
+              href="#diagnostic"
+              data-umami-event="cta-diagnostic"
+              data-umami-event-locale="ja"
+              data-umami-event-location="hero"
+            >2週間診断を見る <span aria-hidden="true">↓</span></a>
+            <a
+              class="hero-mail"
               href={SITE.ctaHref}
               data-umami-event="cta-email"
               data-umami-event-locale="ja"
-              data-umami-event-location="hero"
-            >{JA.ctaLabel} <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-ghost" href="/ja/work/">サービスを見る</a>
+              data-umami-event-location="hero-direct"
+            >直接メールする ↗</a>
           </div>
+          <p class="hero-offer-line">2週間・固定範囲。制約の特定、パイプライン再設計、90日実行計画をお持ち帰りいただけます。</p>
         </div>
         <div class="portrait-card">
           <div class="portrait-frame">
@@ -79,12 +97,148 @@ const notes = (await getCollection('notes'))
     </div>
   </header>
 
+  <section class="sec diag-section" id="diagnostic" aria-labelledby="diagnostic-heading">
+    <div class="wrap">
+      <div class="price-box diag-box">
+        <div class="diag-main">
+          <div class="kicker">01 / ここから始める</div>
+          <h2 id="diagnostic-heading">2週間。<em>1つの制約。</em>90日実行計画。</h2>
+          <p class="diag-lede">
+            売上エンジン診断は、パイプラインが停滞している売上$1Mから$20MのB2B企業向け固定範囲監査です。売上が漏れている箇所を証拠で特定し、その周囲で商談プロセスを作り直します。
+          </p>
+          <div class="diag-facts">
+            <div><span>対象</span>B2B、売上$1Mから$20M</div>
+            <div><span>形式</span>リモート、2週間</div>
+            <div><span>成果物</span>制約マップと90日実行計画</div>
+          </div>
+        </div>
+        <div class="diag-side">
+          <span class="diag-label">お持ち帰りいただくもの</span>
+          <ul class="diag-list">
+            <li><b>商談の解剖：</b>直近10件の失注・停滞案件で実際に何が起きたか</li>
+            <li><b>制約マップ：</b>需要、引き継ぎ、クロージングのどこにあるか、証拠で1つに特定</li>
+            <li><b>パイプライン再設計：</b>ステージ、退出基準、担当者マップ</li>
+            <li><b>90日実行計画：</b>経営陣とのライブ作業セッションで読み合わせ</li>
+          </ul>
+          <div class="diag-price">
+            <div class="amount">固定料金 <span>/ 一括払い、開始前に明示</span></div>
+            <p class="diag-credit">時間課金なし。1回の固定費用で、あらゆる後続プロジェクトに充当できます。</p>
+          </div>
+          <a
+            class="btn btn-primary"
+            href={DIAGNOSTIC_MAILTO}
+            data-umami-event="cta-email"
+            data-umami-event-locale="ja"
+            data-umami-event-location="diagnostic"
+          >診断を始める <span aria-hidden="true">↗</span></a>
+          <a
+            class="diag-more"
+            href="/ja/work/revenue/"
+            data-umami-event="cta-service"
+            data-umami-event-locale="ja"
+            data-umami-event-location="diagnostic"
+          >診断の進め方を見る <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure class="diag-quote">
+        <blockquote>
+          <p>「ヴラドは当社の米国市場参入をゼロから作り上げた。商業体制、営業パイプライン、最初の顧客まで。オーナーのように考えるからこそ、オーナーのように商業面を動かしてくれる。」</p>
+        </blockquote>
+        <figcaption><strong>Rizo Itakura</strong> COO, LexxPluss</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <ProofStrip
     locale="ja"
     cluster="revenue"
-    heading="形容詞ではなく、事実で"
-    factIds={['career-totals', 'shell-lng', 'hilti-se-asia', 'lexxpluss-us-entry']}
+    heading="関連実績：パイプライン再構築と複雑な商談"
+    factIds={['powering-leadership', 'diy-retailer-turnaround', 'shell-lng']}
   />
+
+  <section class="sec problem-section" aria-labelledby="problem-heading">
+    <div class="wrap">
+      <div class="section-intro">
+        <div>
+          <div class="kicker">02 / 症状から始める</div>
+          <h2 id="problem-heading">会社は<em>人の問題</em>だと言う。</h2>
+        </div>
+        <p>数字は別の場所を指していることが多い。見覚えのある一文を選び、その先の仕事へ進む。</p>
+      </div>
+      <div class="problem-grid">
+        <a class="problem-card" href="/ja/work/revenue/"><span class="problem-no">01 / パイプライン</span><h3>パイプラインは埋まっている。売上は薄い。</h3><p>活動は見える。制約は、資格確認、商談の主導、オファーの明確さ、意思決定のどこかにある。</p><span class="problem-link">2週間診断から始める ↗</span></a>
+        <a class="problem-card" href="/ja/work/markets/"><span class="problem-no">02 / 市場</span><h3>製品は動く。市場は反応しない。</h3><p>新しい地域には、翻訳されたトップページと地図だけではなく、購買担当者への現地ルートが必要だ。</p><span class="problem-link">海外市場参入を設計 ↗</span></a>
+        <a class="problem-card" href="/ja/work/systems/"><span class="problem-no">03 / 実行</span><h3>チームは忙しい。何も進まない。</h3><p>成果が個人の頑張りに依存しているなら、引き継ぎ、インセンティブ、道具、決定権を点検する。</p><span class="problem-link">オペレーティングシステムを再構築 ↗</span></a>
+      </div>
+      <p class="problem-note">見た目ではなく、制約から始める。</p>
+    </div>
+  </section>
+
+  <section class="sec doors-section" aria-labelledby="doors-heading">
+    <div class="wrap">
+      <div class="section-intro">
+        <div>
+          <div class="kicker">03 / その他の入口</div>
+          <h2 id="doors-heading">別の制約なら、ほかに2つの固定範囲<em>支援。</em></h2>
+        </div>
+        <p>課題が停滞パイプラインでないなら、診断は別の入口です。状況に合う支援から始めてください。</p>
+      </div>
+      <div class="diag-doors">
+        <a class="door door-markets" href="/ja/work/markets/">
+          <Icons name="globe" />
+          <span class="num">02 / 市場参入</span>
+          <h3>新しい地域を正しく開く</h3>
+          <p>流通設計、パートナー地図、価格ロジック、初回売上計画。米国、日本、東南アジアの現場で磨いたやり方で進めます。</p>
+          <span class="go">市場参入支援を見る →</span>
+        </a>
+        <a class="door door-systems" href="/ja/work/systems/">
+          <Icons name="gear" />
+          <span class="num">03 / 営業の仕組み</span>
+          <h3>創業者がいなくても回る仕組みにする</h3>
+          <p>営業プロセス、CRM、現場支援、自動化。個人の頑張りではなく設計によって、創業者がボトルネックにならない体制を作ります。</p>
+          <span class="go">仕組みの再構築を見る →</span>
+        </a>
+      </div>
+      <p class="diag-doors-all"><a href="/ja/work/">すべてのサービスを比較する →</a></p>
+    </div>
+  </section>
+
+  <section class="sec industries-section" aria-labelledby="industries-heading">
+    <div class="wrap">
+      <div class="section-intro">
+        <div>
+          <div class="kicker">04 / 現場の実績</div>
+          <h2 id="industries-heading">業界は違う。だが商業の<em>失敗の現場</em>は同じ。</h2>
+        </div>
+        <p>エネルギー、産業製品、ロボティクス、企業向けサービスは外からは違って見える。仕事は、意思決定、流通、実行が実際にどう動くかを見抜くことだ。</p>
+      </div>
+      <div class="industry-grid">
+        <article class="industry-card">
+          <span class="industry-label">産業 / エネルギー</span><h3>市場は現場で開かれる。</h3>
+          <p>米国のチャネルにENEOSを投入し、ブラジルで流通を構築。東南アジア6カ国でHiltiのエネルギー事業を担当。</p>
+          <div class="industry-proof">NIPPON OIL / HILTI</div>
+        </article>
+        <article class="industry-card industry-dark">
+          <span class="industry-label">企業間取引</span><h3>複雑さも商業の仕事だ。</h3>
+          <p>Shell LNGでの商業と技術の調整、契約交渉、$20Bのプロジェクト予算を商業の視点で進めた。</p>
+          <div class="industry-proof">SHELL / LNG</div>
+        </article>
+        <article class="industry-card">
+          <span class="industry-label">ロボティクス / 市場参入</span><h3>製品には買い手が必要だ。</h3>
+          <p>日本の産業用ハイブリッドAMRの米国市場参入をゼロから主導。営業、マーケティング、採用、パートナーシップを担当。</p>
+          <div class="industry-proof">LEXXPLUSS / USA</div>
+        </article>
+        <article class="industry-card">
+          <span class="industry-label">営業の仕組み / サービス</span><h3>努力には働く仕組みが必要だ。</h3>
+          <p>営業のリーダーシップ、CRM、現場支援、そして競争の厳しい環境で6拠点を単独で立て直した経験。</p>
+          <div class="industry-proof">POWERING / CIS</div>
+        </article>
+      </div>
+      <p class="industry-footnote">確認済みの実績から選んだ例です。<a href="/ja/about/">詳しい経歴</a>もご覧ください。</p>
+    </div>
+  </section>
+
+  <Testimonials surface locale="ja" kicker={JA.testimonials.kicker} heading={JA.testimonials.heading} note={JA.testimonials.note} />
 
   <section class="sec latest-notes-band" aria-labelledby="latest-notes-heading">
     <div class="wrap">
@@ -104,71 +258,36 @@ const notes = (await getCollection('notes'))
     </div>
   </section>
 
-  <section class="sec problem-section" aria-labelledby="problem-heading">
+  <section>
     <div class="wrap">
-      <div class="section-intro">
-        <div>
-          <div class="kicker">01 / 症状から始める</div>
-          <h2 id="problem-heading">会社は<em>人の問題</em>だと言う。</h2>
+      <div class="closing closing-dark">
+        <div class="closing-copy">
+          <h2>2週間、1つの制約。</h2>
+          <p>固定範囲、固定料金。制約の特定、再設計したパイプライン、チームが実行できる90日計画をお持ち帰りいただけます。</p>
+          <div class="cta-reassurance">
+            <p class="cta-reassurance-main">整った資料は不要です。現状の課題をそのままお送りください。直接のメールが最速で、通常48時間以内に返信します。</p>
+            <p class="cta-reassurance-filter">売上、海外市場参入、営業の仕組みにいま直面している創業者・商業責任者向けです。</p>
+          </div>
         </div>
-        <p>数字は別の場所を指していることが多い。見覚えのある一文を選び、その先の仕事へ進む。</p>
-      </div>
-      <div class="problem-grid">
-        <a class="problem-card" href="/ja/work/revenue/"><span class="problem-no">01 / パイプライン</span><h3>パイプラインは埋まっている。売上は薄い。</h3><p>活動は見える。制約は、資格確認、商談の主導、オファーの明確さ、意思決定のどこかにある。</p><span class="problem-link">売上エンジン診断 ↗</span></a>
-        <a class="problem-card" href="/ja/work/markets/"><span class="problem-no">02 / 市場</span><h3>製品は動く。市場は反応しない。</h3><p>新しい地域には、翻訳されたトップページと地図だけではなく、購買担当者への現地ルートが必要だ。</p><span class="problem-link">海外市場参入を設計 ↗</span></a>
-        <a class="problem-card" href="/ja/work/systems/"><span class="problem-no">03 / 実行</span><h3>チームは忙しい。何も進まない。</h3><p>成果が個人の頑張りに依存しているなら、引き継ぎ、インセンティブ、道具、決定権を点検する。</p><span class="problem-link">オペレーティングシステムを再構築 ↗</span></a>
-      </div>
-      <p class="problem-note">見た目ではなく、制約から始める。</p>
-    </div>
-  </section>
-
-  <section class="sec industries-section" aria-labelledby="industries-heading">
-    <div class="wrap">
-      <div class="section-intro">
-        <div>
-          <div class="kicker">02 / 現場の実績</div>
-          <h2 id="industries-heading">業界は違う。だが商業の<em>失敗の現場</em>は同じ。</h2>
+        <div class="closing-actions">
+          <a
+            class="btn btn-chat"
+            href={DIAGNOSTIC_MAILTO}
+            data-umami-event="cta-email"
+            data-umami-event-locale="ja"
+            data-umami-event-location="closing"
+          >診断を始める <span aria-hidden="true">↗</span></a>
+          <a
+            class="btn btn-ghost"
+            href={SITE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-umami-event="cta-linkedin"
+            data-umami-event-locale="ja"
+            data-umami-event-location="closing"
+          >LinkedIn ↗</a>
         </div>
-        <p>エネルギー、産業製品、ロボティクス、企業向けサービスは外からは違って見える。仕事は、意思決定、流通、実行が実際にどう動くかを見抜くことだ。</p>
       </div>
-      <div class="industry-grid">
-        <article class="industry-card">
-          <span class="industry-label">産業 / エネルギー</span><h3>市場は現場で開かれる。</h3>
-          <p>米国のチャネルにENEOSを投入し、ブラジルで流通を構築。東南アジア6カ国でHiltiのエネルギー事業を担当。</p>
-          <div class="industry-proof">NIPPON OIL / HILTI</div>
-        </article>
-        <article class="industry-card industry-dark">
-          <span class="industry-label">企業間取引</span><h3>複雑さも商業の仕事だ。</h3>
-          <p>Shell LNGでの商業と技術の調整、契約交渉、$20Bのプロジェクト予算を商業の視点で進めた。</p>
-          <div class="industry-proof">SHELL / LNG</div>
-        </article>
-        <article class="industry-card">
-          <span class="industry-label">ロボティクス / 市場参入</span><h3>製品には買い手が必要だ。</h3>
-          <p>日本の産業用ハイブリッドAMRの米国市場参入をゼロから主導。営業、マーケティング、採用、パートナーシップを担当。</p>
-          <div class="industry-proof">LEXXPLUS / USA</div>
-        </article>
-        <article class="industry-card">
-          <span class="industry-label">営業の仕組み / サービス</span><h3>努力には働く仕組みが必要だ。</h3>
-          <p>営業のリーダーシップ、CRM、現場支援、そして競争の厳しい環境で6拠点を単独で立て直した経験。</p>
-          <div class="industry-proof">POWERING / CIS</div>
-        </article>
-      </div>
-      <p class="industry-footnote">確認済みの実績から選んだ例です。<a href="/ja/about/">詳しい経歴</a>もご覧ください。</p>
     </div>
   </section>
-
-  <section class="sec home-services-link">
-    <div class="wrap home-services-panel">
-      <div><div class="kicker">仕事の考え方</div><h2>戦略は、<em>カレンダー</em>と接触して耐えて初めて役に立つ。</h2></div>
-      <div><p>本当の断絶を見つける。出荷できるものを作る。国境を越えて動く。固定範囲のプロジェクトと進め方をご覧ください。</p><a class="btn btn-primary" href="/ja/work/">サービスを見る <span aria-hidden="true">↗</span></a></div>
-    </div>
-  </section>
-
-  <Testimonials surface locale="ja" kicker={JA.testimonials.kicker} heading={JA.testimonials.heading} note={JA.testimonials.note} />
-
-  <ClosingCta
-    locale="ja"
-    heading="面倒ごとを、そのまま持ってきてください。"
-    body="止まったパイプライン、開かない市場、あるいは時間を無駄にする仕組みの中で頑張っているチーム。制約を見つけます。"
-  />
 </BaseLayout>

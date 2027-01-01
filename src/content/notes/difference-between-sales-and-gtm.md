@@ -86,7 +86,7 @@ Predictably, the unowned decisions get made by accident. Price is set by the las
 
 The practical fix is a decision list, not a reorganisation. Write down every choice that determines whether a deal is winnable, then attach one name and one review date to each. Most leadership teams find that pricing gets reviewed by finance once a year, segmentation by nobody, and the channel mix never at all.
 
-Two or three of those gaps explain a thin pipeline that no amount of sales effort fills. That pattern is [the ownership dispute behind the marketing and sales handoff](/notes/sales-marketing-alignment-ownership/), and it is settled with a decision list rather than a workshop.
+Two or three gaps explain a thin pipeline. That is [the marketing-sales ownership dispute](/notes/sales-marketing-alignment-ownership/), and why [sales, marketing, and BD need one commercial strategy](/notes/sales-marketing-business-development-integration/).
 
 ## How is GTM different from sales when a deal stalls?
 

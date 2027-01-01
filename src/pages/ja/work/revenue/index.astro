@@ -44,7 +44,7 @@ const serviceSchema = buildServiceSchema({
 
       <div class="price-box">
         <span class="mono" style="font-size:12px;color:var(--ink-3)">売上エンジン診断</span>
-        <div class="amount">2週間 <span>/ 固定範囲</span></div>
+        <div class="amount">2週間 <span>/ 固定範囲・開始前に明示する固定料金</span></div>
         <ul>
           <li><b>商談の解剖：</b>直近10件の失注・停滞案件で実際に何が起きたか</li>
           <li><b>ポジショニングとオファーの点検：</b>弱いICPフォーカス、メッセージ、価格が不要な値引きを強いていないか</li>
@@ -52,13 +52,14 @@ const serviceSchema = buildServiceSchema({
           <li><b>作り直すプロセス：</b>パイプラインのステージ、退出基準、担当者マップ</li>
           <li><b>90日計画と読み合わせ：</b>順序立った実行計画と、経営陣とのライブ作業セッション1回</li>
         </ul>
+        <p class="diag-credit" style="margin-bottom:18px">時間課金なし。1回の固定費用で、あらゆる後続プロジェクトに充当できます。</p>
         <a
           class="btn btn-primary"
-          href={SITE.ctaHref}
+          href={`${SITE.ctaHref}?subject=${encodeURIComponent('2週間の売上エンジン診断')}&body=${encodeURIComponent('現在止まっている点:\n\nこれまでに試したこと:\n\n目の前にある意思決定:\n')}`}
           data-umami-event="cta-email"
           data-umami-event-locale="ja"
           data-umami-event-location="service-box"
-        >{JA.ctaLabel} →</a>
+        >診断を始める →</a>
       </div>
 
       <ProofStrip

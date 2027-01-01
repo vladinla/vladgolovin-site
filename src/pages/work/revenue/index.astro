@@ -42,7 +42,7 @@ const serviceSchema = buildServiceSchema({
 
       <div class="price-box">
         <span class="mono" style="font-size:12px;color:var(--ink-3)">REVENUE ENGINE DIAGNOSTIC</span>
-        <div class="amount">2 weeks <span>/ fixed scope</span></div>
+        <div class="amount">2 weeks <span>/ fixed scope, fixed fee quoted up front</span></div>
         <ul>
           <li><b>Deal autopsy:</b> what actually happened in your last 10 lost or stalled deals</li>
           <li><b>Positioning &amp; offer check:</b> where weak ICP focus, messaging, or pricing forces unnecessary discounting</li>
@@ -50,13 +50,14 @@ const serviceSchema = buildServiceSchema({
           <li><b>Rebuilt process:</b> pipeline stages, exit criteria, and owner map</li>
           <li><b>90-day plan &amp; teardown:</b> sequenced execution plan plus one live working session with your leadership</li>
         </ul>
+        <p class="diag-credit" style="margin-bottom:18px">A single agreed fee, never hourly. Credited toward any follow-on engagement.</p>
         <a
           class="btn btn-primary"
-          href={SITE.ctaHref}
+          href={`${SITE.ctaHref}?subject=${encodeURIComponent('2-week diagnostic')}&body=${encodeURIComponent('What is stuck:\n\nWhat we have tried:\n\nThe decision in front of us:\n')}`}
           data-umami-event="cta-email"
           data-umami-event-locale="en"
           data-umami-event-location="service-box"
-        >{UI.ctaLabel} →</a>
+        >Start the diagnostic →</a>
       </div>
 
       <ProofStrip

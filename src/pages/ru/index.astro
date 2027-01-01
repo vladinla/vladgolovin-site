@@ -1,11 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ClosingCta from '../../components/ClosingCta.astro';
 import ProofStrip from '../../components/ProofStrip.astro';
 import Testimonials from '../../components/Testimonials.astro';
-import { FACTS, SITE } from '../../config/site';
+import Icons from '../../components/Icons.astro';
+import { FACTS, SITE, buildServiceSchema } from '../../config/site';
 import { RU } from '../../i18n/locale';
+
+const DIAGNOSTIC_MAILTO = `${SITE.ctaHref}?subject=${encodeURIComponent('Диагностика за 2 недели')}&body=${encodeURIComponent(
+  'Что застряло:\n\nЧто уже пробовали:\n\nКакое решение сейчас перед нами:\n'
+)}`;
 
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -17,31 +21,38 @@ const websiteSchema = {
   description:
     'Коммерческий оператор и архитектор GTM с 20+ годами опыта в B2B-маркетинге, позиционировании, корпоративных переговорах и продажах ($10M+ закрытых сделок в ~20 странах).',
   inLanguage: 'ru',
-  publisher: {
-    '@id': FACTS.entity.id,
-  },
+  publisher: { '@id': FACTS.entity.id },
 };
+
+const diagnosticSchema = buildServiceSchema({
+  name: 'Диагностика двигателя выручки B2B',
+  serviceType: 'Диагностика B2B-воронки и продаж',
+  description:
+    'Двухнедельная диагностика B2B-воронки с фиксированным объёмом: разбор проигранных сделок, проверка позиционирования и цен, карта ограничений, новые критерии этапов и план на 90 дней.',
+  href: '/ru/work/revenue/',
+  areaServed: ['США', 'Европа', 'Япония', 'ОАЭ'],
+});
 
 const notes = (await getCollection('notes'))
   .sort((a, b) => b.data.datePublished.localeCompare(a.data.datePublished))
   .slice(0, 3);
 ---
 <BaseLayout
-  title="Vlad Golovin: B2B коммерческий оператор"
-  description="Влад Головин разблокирует застрявшие B2B-продажи, открывает рынки и пересобирает коммерческие системы. 20+ лет и $10M+ закрытых сделок в США, Японии и Европе."
+  title="Vlad Golovin: диагностика B2B-продаж за 2 недели"
+  description="Влад Головин находит и убирает узкое место в застрявшей B2B-воронке за 2 недели. Фиксированный объём, перестройка процесса сделок и план на 90 дней."
   ogImage="/og/home.png"
-  schemas={[websiteSchema]}
+  schemas={[websiteSchema, diagnosticSchema]}
   locale="ru"
 >
-  <header class="hero">
+  <header class="hero home-v2-hero">
     <div class="wrap">
       <div class="hero-grid">
         <div>
           <div class="kicker">Коммерческое полевое руководство / глобально</div>
           <h1>Выручка редко <em>ленива.</em> Обычно она плохо спроектирована.</h1>
           <p class="lede">
-            Я Влад Головин, практикующий коммерческий оператор для компаний, застрявших между
-            <b>"у нас есть продукт"</b> и <b>"у нас есть выручка."</b> Я открываю рынки, закрываю сложные сделки и заставляю механику двигаться.
+            Я Влад Головин. Я чиню B2B-выручку, которая застряла между <b>"у нас есть продукт"</b> и <b>"у нас есть выручка."</b>
+            Начните с двухнедельной диагностики: одно ограничение, фиксированный объём, план на 90 дней, который можно запускать сразу.
           </p>
           <div class="hero-chips" aria-label="Ключевые факты">
             <span>$10M+ закрытых сделок</span>
@@ -52,13 +63,20 @@ const notes = (await getCollection('notes'))
           <div class="cta-row">
             <a
               class="btn btn-primary"
+              href="#diagnostic"
+              data-umami-event="cta-diagnostic"
+              data-umami-event-locale="ru"
+              data-umami-event-location="hero"
+            >Смотреть диагностику <span aria-hidden="true">↓</span></a>
+            <a
+              class="hero-mail"
               href={SITE.ctaHref}
               data-umami-event="cta-email"
               data-umami-event-locale="ru"
-              data-umami-event-location="hero"
-            >{RU.ctaLabel} <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-ghost" href="/ru/work/">Смотреть услуги</a>
+              data-umami-event-location="hero-direct"
+            >Или написать напрямую ↗</a>
           </div>
+          <p class="hero-offer-line">Две недели. Фиксированный объём. На выходе: ограничение, перестроенная воронка и план на 90 дней.</p>
         </div>
         <div class="portrait-card">
           <div class="portrait-frame">
@@ -79,12 +97,148 @@ const notes = (await getCollection('notes'))
     </div>
   </header>
 
+  <section class="sec diag-section" id="diagnostic" aria-labelledby="diagnostic-heading">
+    <div class="wrap">
+      <div class="price-box diag-box">
+        <div class="diag-main">
+          <div class="kicker">01 / Начать здесь</div>
+          <h2 id="diagnostic-heading">Две недели. Одно <em>ограничение.</em> План на 90 дней.</h2>
+          <p class="diag-lede">
+            Диагностика двигателя выручки это аудит с фиксированным объёмом для B2B-компаний с выручкой от $1M до $20M, у которых воронка постоянно буксует. Я нахожу на фактах, где утекает выручка, и перестраиваю процесс сделки вокруг этого места.
+          </p>
+          <div class="diag-facts">
+            <div><span>Для кого</span>B2B, от $1M до $20M</div>
+            <div><span>Формат</span>Удалённо, две недели</div>
+            <div><span>Результат</span>Карта ограничений и план на 90 дней</div>
+          </div>
+        </div>
+        <div class="diag-side">
+          <span class="diag-label">Что вы получаете</span>
+          <ul class="diag-list">
+            <li><b>Разбор сделок:</b> что реально произошло в последних 10 проигранных или застрявших сделках</li>
+            <li><b>Карта ограничений:</b> единственное узкое место в спросе, передаче или закрытии, найденное на фактах</li>
+            <li><b>Перестроенная воронка:</b> этапы, критерии выхода и карта ответственных</li>
+            <li><b>План на 90 дней:</b> живой разбор и передача команде руководства</li>
+          </ul>
+          <div class="diag-price">
+            <div class="amount">Фиксированная цена <span>/ один платёж, согласованный заранее</span></div>
+            <p class="diag-credit">Одна понятная сумма, без почасовой оплаты. Засчитывается в стоимость любого следующего проекта.</p>
+          </div>
+          <a
+            class="btn btn-primary"
+            href={DIAGNOSTIC_MAILTO}
+            data-umami-event="cta-email"
+            data-umami-event-locale="ru"
+            data-umami-event-location="diagnostic"
+          >Запустить диагностику <span aria-hidden="true">↗</span></a>
+          <a
+            class="diag-more"
+            href="/ru/work/revenue/"
+            data-umami-event="cta-service"
+            data-umami-event-locale="ru"
+            data-umami-event-location="diagnostic"
+          >Как проходит диагностика <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure class="diag-quote">
+        <blockquote>
+          <p>"Влад построил наш выход на рынок США с нуля: коммерческую структуру, воронку продаж и первых клиентов. Он ведёт коммерческую часть как собственник, потому что мыслит как собственник."</p>
+        </blockquote>
+        <figcaption><strong>Rizo Itakura</strong> COO, LexxPluss</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <ProofStrip
     locale="ru"
     cluster="revenue"
-    heading="Факты вместо прилагательных"
-    factIds={['career-totals', 'shell-lng', 'hilti-se-asia', 'lexxpluss-us-entry']}
+    heading="Релевантный опыт: перестроенные воронки и сложные сделки"
+    factIds={['powering-leadership', 'diy-retailer-turnaround', 'shell-lng']}
   />
+
+  <section class="sec problem-section" aria-labelledby="problem-heading">
+    <div class="wrap">
+      <div class="section-intro">
+        <div>
+          <div class="kicker">02 / начните с симптома</div>
+          <h2 id="problem-heading">Компания говорит, что у неё <em>проблема с людьми.</em></h2>
+        </div>
+        <p>Цифры часто указывают в другое место. Найдите фразу, которая звучит знакомо, и перейдите к работе, которая с ней связана.</p>
+      </div>
+      <div class="problem-grid">
+        <a class="problem-card" href="/ru/work/revenue/"><span class="problem-no">01 / воронка</span><h3>Воронка полна. Выручки мало.</h3><p>Активность видна. Ограничение может быть в квалификации, контроле сделки, ясности предложения или принятии решений.</p><span class="problem-link">Начать с двухнедельной диагностики ↗</span></a>
+        <a class="problem-card" href="/ru/work/markets/"><span class="problem-no">02 / рынок</span><h3>Продукт работает. Рынок пожимает плечами.</h3><p>Новой географии нужен локальный путь к покупателю, а не только переведённая главная страница и карта.</p><span class="problem-link">План выхода на рынок ↗</span></a>
+        <a class="problem-card" href="/ru/work/systems/"><span class="problem-no">03 / исполнение</span><h3>Команда занята. Ничего не движется.</h3><p>Когда результат зависит от героизма, проверьте передачу работы, стимулы, инструменты и права принятия решений.</p><span class="problem-link">Пересборка операционной системы ↗</span></a>
+      </div>
+      <p class="problem-note">Начните с ограничения, а не с косметики.</p>
+    </div>
+  </section>
+
+  <section class="sec doors-section" aria-labelledby="doors-heading">
+    <div class="wrap">
+      <div class="section-intro">
+        <div>
+          <div class="kicker">03 / другие форматы</div>
+          <h2 id="doors-heading">Другое ограничение? Ещё два формата с фиксированным <em>объёмом.</em></h2>
+        </div>
+        <p>Если проблема не в застрявшей воронке, диагностика это не та дверь. Начните с подходящего формата.</p>
+      </div>
+      <div class="diag-doors">
+        <a class="door door-markets" href="/ru/work/markets/">
+          <Icons name="globe" />
+          <span class="num">02 / Выход на рынок</span>
+          <h3>Открыть новую географию правильно</h3>
+          <p>Теория дистрибуции, карта партнёров, логика ценообразования и план первой выручки. Из практики в США, Японии и Юго-Восточной Азии.</p>
+          <span class="go">Выход на рынок →</span>
+        </a>
+        <a class="door door-systems" href="/ru/work/systems/">
+          <Icons name="gear" />
+          <span class="num">03 / Системы</span>
+          <h3>Сделать так, чтобы машина работала без вас</h3>
+          <p>Процесс продаж, CRM, обучение и автоматизация. Основатель перестаёт быть узким местом за счёт конструкции, а не героизма.</p>
+          <span class="go">Пересборка систем →</span>
+        </a>
+      </div>
+      <p class="diag-doors-all"><a href="/ru/work/">Сравнить все форматы работы →</a></p>
+    </div>
+  </section>
+
+  <section class="sec industries-section" aria-labelledby="industries-heading">
+    <div class="wrap">
+      <div class="section-intro">
+        <div>
+          <div class="kicker">04 / полевой послужной список</div>
+          <h2 id="industries-heading">Разные отрасли. Один и тот же коммерческий <em>сбой.</em></h2>
+        </div>
+        <p>Энергетика, промышленные продукты, робототехника и корпоративные услуги выглядят по-разному. Работа в том, чтобы понять, как на самом деле движутся решения, дистрибуция и исполнение.</p>
+      </div>
+      <div class="industry-grid">
+        <article class="industry-card">
+          <span class="industry-label">Промышленность / энергетика</span><h3>Рынок открывают в поле.</h3>
+          <p>ENEOS из Японии в каналы США, дистрибуция в Бразилии и энергетический бизнес Hilti в шести странах Юго-Восточной Азии.</p>
+          <div class="industry-proof">NIPPON OIL / HILTI</div>
+        </article>
+        <article class="industry-card industry-dark">
+          <span class="industry-label">Корпоративные сделки</span><h3>Сложность это коммерческая работа.</h3>
+          <p>Согласование коммерческих и технических команд Shell LNG, переговоры по контрактам и бюджет проекта $20B, пройденный коммерчески.</p>
+          <div class="industry-proof">SHELL / LNG</div>
+        </article>
+        <article class="industry-card">
+          <span class="industry-label">Робототехника / выход на рынок</span><h3>Продукту всё равно нужен покупатель.</h3>
+          <p>Выход на рынок США с нуля для японских промышленных гибридных AMR: продажи, маркетинг, найм и партнёрства.</p>
+          <div class="industry-proof">LEXXPLUSS / USA</div>
+        </article>
+        <article class="industry-card">
+          <span class="industry-label">Системы продаж / услуги</span><h3>Усилиям нужна работающая система.</h3>
+          <p>Руководство продажами, CRM, обучение и самостоятельный разворот в шести филиалах под конкурентным давлением.</p>
+          <div class="industry-proof">POWERING / CIS</div>
+        </article>
+      </div>
+      <p class="industry-footnote">Избранные примеры из подтверждённого опыта. Смотрите <a href="/ru/about/">полный послужной список</a>.</p>
+    </div>
+  </section>
+
+  <Testimonials surface locale="ru" kicker={RU.testimonials.kicker} heading={RU.testimonials.heading} note={RU.testimonials.note} />
 
   <section class="sec latest-notes-band" aria-labelledby="latest-notes-heading">
     <div class="wrap">
@@ -104,71 +258,36 @@ const notes = (await getCollection('notes'))
     </div>
   </section>
 
-  <section class="sec problem-section" aria-labelledby="problem-heading">
+  <section>
     <div class="wrap">
-      <div class="section-intro">
-        <div>
-          <div class="kicker">01 / начните с симптома</div>
-          <h2 id="problem-heading">Компания говорит, что у неё <em>проблема с людьми.</em></h2>
+      <div class="closing closing-dark">
+        <div class="closing-copy">
+          <h2>Две недели. Одно ограничение.</h2>
+          <p>Фиксированный объём, фиксированная цена. Вы уходите с точным узким местом, перестроенной воронкой и планом на 90 дней.</p>
+          <div class="cta-reassurance">
+            <p class="cta-reassurance-main">Идеальный бриф не нужен. Опишите проблему как есть. Прямой email это самый быстрый способ, обычно отвечаю в течение 48 часов.</p>
+            <p class="cta-reassurance-filter">Для основателей и коммерческих руководителей с живым узким местом в продажах, выходе на рынок или системе.</p>
+          </div>
         </div>
-        <p>Цифры часто указывают в другое место. Найдите фразу, которая звучит знакомо, и перейдите к работе, которая с ней связана.</p>
-      </div>
-      <div class="problem-grid">
-        <a class="problem-card" href="/ru/work/revenue/"><span class="problem-no">01 / воронка</span><h3>Воронка полна. Выручки мало.</h3><p>Активность видна. Ограничение может быть в квалификации, контроле сделки, ясности предложения или принятии решений.</p><span class="problem-link">Диагностика двигателя выручки ↗</span></a>
-        <a class="problem-card" href="/ru/work/markets/"><span class="problem-no">02 / рынок</span><h3>Продукт работает. Рынок пожимает плечами.</h3><p>Новой географии нужен локальный путь к покупателю, а не только переведённая главная страница и карта.</p><span class="problem-link">План выхода на рынок ↗</span></a>
-        <a class="problem-card" href="/ru/work/systems/"><span class="problem-no">03 / исполнение</span><h3>Команда занята. Ничего не движется.</h3><p>Когда результат зависит от героизма, проверьте передачу работы, стимулы, инструменты и права принятия решений.</p><span class="problem-link">Пересборка операционной системы ↗</span></a>
-      </div>
-      <p class="problem-note">Начните с ограничения, а не с косметики.</p>
-    </div>
-  </section>
-
-  <section class="sec industries-section" aria-labelledby="industries-heading">
-    <div class="wrap">
-      <div class="section-intro">
-        <div>
-          <div class="kicker">02 / полевой послужной список</div>
-          <h2 id="industries-heading">Разные отрасли. Один и тот же коммерческий <em>сбой.</em></h2>
+        <div class="closing-actions">
+          <a
+            class="btn btn-chat"
+            href={DIAGNOSTIC_MAILTO}
+            data-umami-event="cta-email"
+            data-umami-event-locale="ru"
+            data-umami-event-location="closing"
+          >Запустить диагностику <span aria-hidden="true">↗</span></a>
+          <a
+            class="btn btn-ghost"
+            href={SITE.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-umami-event="cta-linkedin"
+            data-umami-event-locale="ru"
+            data-umami-event-location="closing"
+          >LinkedIn ↗</a>
         </div>
-        <p>Энергетика, промышленные продукты, робототехника и корпоративные услуги выглядят по-разному. Работа в том, чтобы понять, как на самом деле движутся решения, дистрибуция и исполнение.</p>
       </div>
-      <div class="industry-grid">
-        <article class="industry-card">
-          <span class="industry-label">Промышленность / энергетика</span><h3>Рынок открывают в поле.</h3>
-          <p>ENEOS из Японии в каналы США, дистрибуция в Бразилии и энергетический бизнес Hilti в шести странах Юго-Восточной Азии.</p>
-          <div class="industry-proof">NIPPON OIL / HILTI</div>
-        </article>
-        <article class="industry-card industry-dark">
-          <span class="industry-label">Корпоративные сделки</span><h3>Сложность это коммерческая работа.</h3>
-          <p>Согласование коммерческих и технических команд Shell LNG, переговоры по контрактам и бюджет проекта $20B, пройденный коммерчески.</p>
-          <div class="industry-proof">SHELL / LNG</div>
-        </article>
-        <article class="industry-card">
-          <span class="industry-label">Робототехника / выход на рынок</span><h3>Продукту всё равно нужен покупатель.</h3>
-          <p>Выход на рынок США с нуля для японских промышленных гибридных AMR: продажи, маркетинг, найм и партнёрства.</p>
-          <div class="industry-proof">LEXXPLUS / USA</div>
-        </article>
-        <article class="industry-card">
-          <span class="industry-label">Системы продаж / услуги</span><h3>Усилиям нужна работающая система.</h3>
-          <p>Руководство продажами, CRM, обучение и самостоятельный разворот в шести филиалах под конкурентным давлением.</p>
-          <div class="industry-proof">POWERING / CIS</div>
-        </article>
-      </div>
-      <p class="industry-footnote">Избранные примеры из подтверждённого опыта. Смотрите <a href="/ru/about/">полный послужной список</a>.</p>
     </div>
   </section>
-
-  <section class="sec home-services-link">
-    <div class="wrap home-services-panel">
-      <div><div class="kicker">Как устроена работа</div><h2>Стратегия полезна, только когда выдерживает контакт с <em>календарём.</em></h2></div>
-      <div><p>Найдите настоящий разрыв. Постройте то, что работает. Работайте через границы. Смотрите проекты с фиксированным объёмом и то, как каждый из них устроен.</p><a class="btn btn-primary" href="/ru/work/">Смотреть услуги <span aria-hidden="true">↗</span></a></div>
-    </div>
-  </section>
-
-  <Testimonials surface locale="ru" kicker={RU.testimonials.kicker} heading={RU.testimonials.heading} note={RU.testimonials.note} />
-
-  <ClosingCta
-    locale="ru"
-    heading="Приносите беспорядок."
-    body="Застрявшая воронка, рынок, который не открывается, или команда, которая много работает внутри системы, созданной тратить время впустую. Мы найдём ограничение."
-  />
 </BaseLayout>
